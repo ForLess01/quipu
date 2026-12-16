@@ -12,7 +12,7 @@
 | **Resumen REST EN** | `https://en.wikipedia.org/api/rest_v1/page/summary/{title}` | `200 OK` | `0.59 s` | `1.70 KB` |
 | **Resumen REST ES** | `https://es.wikipedia.org/api/rest_v1/page/summary/{title}` | `200 OK` | `0.42 s` | `2.44 KB` |
 
-Muestras guardadas en `try/offgrid_research/sample_wiki_en_search.json` y `try/offgrid_research/sample_wiki_en_article.json`.
+Muestras verificadas y cosechadas en `data/feature_store/academic_seed_corpus.parquet` (`30` docs EN + `17` docs ES, `100%` útiles) y `data/feature_store/peru_guided_catalog.json` (`15` artículos completos Perú/Altiplano, `566–771` palabras, promedio `8.4` enlaces internos en catálogo).
 
 ---
 
@@ -26,5 +26,8 @@ Muestras guardadas en `try/offgrid_research/sample_wiki_en_search.json` y `try/o
 
 ## 3. Riesgos y mitigaciones
 
-- **Límites de `exintro` vs texto completo:** `prop=extracts` sin `exintro=1` puede devolver artículos de >100 KB; para el previsualizador usar `exintro=1` (~2–6 KB) y descargar texto completo solo al confirmar el paquete offline, midiendo exactamente los bytes antes de guardar en IndexedDB.
+- **Límites reales de MediaWiki `prop=extracts` y `prop=links` (verificados empíricamente el 15-Dic-2026):**
+  1. **`exlimit=1` sin `exintro=1`:** Agrupar múltiples títulos (`titles=A|B|C`) con `prop=extracts` sin `exintro=1` hace que MediaWiki devuelva texto solo para el primer artículo y vacío para el resto. Para búsquedas agrupadas usar siempre **`exintro=1&exlimit=max`**; para descarga de artículos largos, consultar **1 artículo por petición** (con pausa cortés).
+  2. **Tope duro `exchars <= 1200`:** El parámetro `exchars` está limitado por servidor a ~1,200 caracteres (~190 palabras). Para obtener artículos largos multipárrafo (~600–800 palabras), omitir `exchars` y recortar limpiamente por límite de párrafo en el backend.
+  3. **Truncamiento alfabético de `pllimit=500`:** Páginas grandes como `Peru` superan los 500 enlaces; usar **`pltitles=T1|T2|...`** al verificar aristas dentro de un catálogo acotado para obtener recall del 100% en una sola petición.
 - **Idioma de la consulta:** Si la consulta está en inglés, consultar `en.wikipedia.org`; si contiene términos en español o el usuario activa el filtro `ES + EN`, consultar ambos en paralelo (`asyncio.gather`) y deduplicar por tema.

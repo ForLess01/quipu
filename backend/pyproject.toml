@@ -1,0 +1,47 @@
+[project]
+name = "quipu-backend"
+version = "0.1.0"
+description = "Quipu — Predictive Offline Knowledge Engine (FastAPI + ML/RL backend)"
+requires-python = ">=3.11,<3.12"
+# Runtime and versions follow docs/16 §2: Python 3.11; the inventory versions are upper bounds.
+# numpy 2.5.5, scipy 1.18.1 and scikit-learn 1.10.0 require Python >= 3.12, so uv.lock resolves
+# the highest 3.11-compatible releases (numpy 2.4.6, scipy 1.17.1, scikit-learn 1.9.1).
+dependencies = [
+    "fastapi==0.168.1",
+    "uvicorn==0.57.0",
+    "pydantic==2.14.4",
+    "pydantic-settings==2.16.4",
+    "httpx==0.29.0",
+    "scikit-learn>=1.9.1,<=1.10.0",
+    "numpy>=2.4.6,<=2.5.5",
+    "scipy>=1.17.1,<=1.18.1",
+    "pandas==3.1.2",
+    "pyarrow==26.0.1",
+    "pypdf==7.4.0",
+    "psycopg[binary]==3.3.10",
+    "joblib==1.6.0",
+    "python-multipart",
+]
+
+[dependency-groups]
+dev = [
+    "pytest==9.2.0",
+    "pytest-asyncio==1.5.0",
+    "ruff==0.17.7",
+]
+
+[tool.fastapi]
+entrypoint = "app.main:app"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]
+addopts = "-q"
+asyncio_default_fixture_loop_scope = "function"
+
+[tool.ruff]
+line-length = 110
+target-version = "py311"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]

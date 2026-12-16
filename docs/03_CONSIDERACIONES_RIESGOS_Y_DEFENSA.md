@@ -1,24 +1,22 @@
 # 03 — Consideraciones Técnicas, Matriz de Riesgos y Defensa ante el Jurado
 
-> **Propósito:** Anticipar todos los puntos de fallo (técnicos, de infraestructura, de datos y de sustentación) y dejar documentada la mitigación exacta antes de escribir una sola línea de código de producción.
+**Criterio de defensa de Quipu:** distinguir los resultados de investigación de las mitigaciones diseñadas y las pruebas de producto pendientes. Todavía no hay aplicación desplegada ni evidencia de ejecución de los workflows.
 
 ---
 
-## 1. Restricciones reales de plataforma verificadas
+## 1. Restricciones que hay que verificar antes de la demostración
 
-### 1.1 Límites de almacenamiento offline en PWA (Chrome vs Safari)
-- **Chrome en Android:** cuota dinámica de hasta ~60% del espacio libre; política de desalojo LRU cuando el teléfono se queda sin espacio; soporta `navigator.storage.persist()` para proteger paquetes instalados.
-- **Safari en iOS / iPadOS:** **regla crítica de 7 días** — WebKit borra IndexedDB y Cache Storage de sitios **no instalados** tras 7 días sin abrirlos. **Instalar la PWA en la pantalla de inicio** evita esta purga automática.
-- **Reglas obligatorias en el código cliente:**
-  1. Consultar `navigator.storage.estimate()` antes de iniciar una descarga y mostrar espacio usado vs disponible.
-  2. Envolver toda escritura en IndexedDB/Cache en `try/catch` capturando `QuotaExceededError`.
-  3. Confirmar `Ready Offline` **solo** después de verificar integridad (SHA-256 + existencia de todos los archivos del paquete y el shell de la PWA).
+### 1.1 Almacenamiento offline
 
-### 1.2 Límites del stack gratuito en la nube (2026)
-- **Render Free Tier (Backend FastAPI):** `512 MB RAM`, `0.1 CPU`, **se suspende tras 15 minutos sin tráfico** con un *cold start* de **30 a 60 segundos**. Además, PostgreSQL gratuito de Render expira a los 30 días.
-  - **Mitigación:** mantener el backend liviano (<180 MB RAM, sin PyTorch ni modelos pesados; usar `scikit-learn` + `TruncatedSVD` + `Q-Learning` tabular), usar **Supabase** para PostgreSQL y ejecutar `monitoring.yml` + un ping manual a `/api/health` 3 minutos antes de exponer.
-- **Supabase Free Tier (PostgreSQL):** `500 MB` de base de datos, `5 GB` de transferencia mensual, se pausa tras **7 días de inactividad** (no afecta la sustentación).
-- **Cloudflare Pages Free Tier (Frontend PWA):** CDN global **sin cold starts**, `100,000` req/día, `500` despliegues/mes, tamaño máximo por archivo estático `25 MiB`, HTTPS automático obligatorio para Service Workers.
+No se debe prometer retención indefinida: la disponibilidad depende del navegador y del dispositivo. Consultar los [límites de producto](12_LIMITACIONES_Y_RESTRICCIONES.md) y verificar Chrome en Android y Safari en iOS con el dispositivo real.
+
+1. Consultar `navigator.storage.estimate()` antes de descargar y manejar `QuotaExceededError` sin dañar los paquetes previos.
+2. Mostrar `Ready Offline` solo cuando estén presentes el shell de la PWA y todos los archivos del paquete con integridad SHA-256 verificada.
+3. Cerrar y reabrir la PWA en modo avión; una pestaña ya abierta no demuestra el arranque offline.
+
+### 1.2 Disponibilidad y consumo en producción
+
+El stack aprobado es **Vercel + Azure Container Apps + GHCR + Supabase**. Antes de exponer, verificar la URL HTTPS, la revisión activa del backend y `db_ok` en `/api/health`. Las cuotas y límites se consultan en el [scorecard y versiones del stack](16_METRICAS_EVALUACION_Y_VERSIONES_STACK.md); el [plan de despliegue](08_HARDWARE_CLIS_Y_ESTRATEGIA_DEPLOY.md) define la configuración prevista. El arranque en frío, la latencia y la memoria aún no se han medido en producción.
 
 ---
 
@@ -26,31 +24,31 @@
 
 | ID | Categoría | Riesgo concreto | Probabilidad | Impacto | Mitigación obligatoria |
 |---|---|---|---|---|---|
-| **R1** | Infraestructura | **Cold start de 45 s en Render** justo cuando la docente escanea el QR | Alta | Alto | Ejecutar ping de precalentamiento (`/api/health`) 3 min antes de exponer; mostrar indicador elegante *"Waking up ML engine..."* si supera 3 s |
-| **R2** | APIs externas | Caída, rate limit o lentitud de ALICIA, arXiv o DOAJ durante la demo en vivo | Media | Alto | Timeout estricto de `5 s` por conector en `asyncio.gather(return_exceptions=True)` + **Fallback automático a Snapshot Cache** local con etiqueta transparente (`Live` vs `Cached`) |
+| **R1** | Infraestructura | Arranque en frío de Azure Container Apps o Supabase no disponible al abrir el QR | Alta | Alto | Comprobar `/api/health` y la conexión a la base de datos antes de la demo; mantener una réplica lista durante la ventana de exposición según el plan de despliegue |
+| **R2** | APIs externas | Caída, rate limit o lentitud de las fuentes durante la demostración | Media | Alto | Aplicar los límites por conector y usar la instantánea curada de respaldo; distinguir `Live` de `Cached` |
 | **R3** | Datos / ML | Mezcla de idiomas EN+ES degrada NMF y K-Means (agrupa por idioma, no por tema) | Alta (ya observada) | Medio | Lista combinada de *stopwords* **EN + ES** + deduplicación por título normalizado |
 | **R4** | Datos / ML | Envenenamiento de telemetría (reintentos duplicados, bots o pruebas de demo mezcladas) | Media | Alto | Restricción `UNIQUE(event_id)` en DB + separación por `environment` (`demo`/`pilot`/`prod`) + **Isolation Forest Quarantine Gate** |
 | **R5** | Producto | Falso "modo offline": el navegador abre una pestaña cacheada por RAM pero falla al cerrar y reabrir | Media | Crítico | Configurar `vite-plugin-pwa` con precaché completo del App Shell + probar cierre total y reapertura real en modo avión + test automatizado en **Playwright (`setOffline(true)`)** |
-| **R6** | Móvil / iOS | La docente prueba en iPhone sin instalar la PWA o bloquea cookies/storage | Media | Medio | Garantizar que el flujo funcione en pestaña normal HTTPS durante la sesión y mostrar aviso breve de *"Add to Home Screen for persistent offline storage"* |
+| **R6** | Móvil / iOS | Safari limita el almacenamiento o el usuario no instala la PWA | Media | Medio | Probar la pestaña HTTPS y la PWA instalada por separado; explicar los límites y no prometer persistencia permanente |
 | **R7** | Legal / Ética | Bloqueo anti-bot al seguir Handles DSpace de universidades desde ALICIA | Alta (ya observada) | Bajo | No hacer scraping de PDFs protegidos; almacenar offline el abstract y metadatos oficiales de la API de ALICIA + enlace externo |
 | **R8** | Rúbrica | Olvidar que la UI debe estar **en inglés** o dejar textos mezclados en español | Media | Alto (3 pts) | Auditar 100% de cadenas de UI en inglés; el contenido académico de ALICIA puede aparecer en español con etiqueta `ES` dentro de la interfaz en inglés |
-| **R9** | Tiempo | Sobredimensionar funcionalidades y llegar sin deploy o sin video mañana (Puesto 1) | Alta | Crítico | Construir por **cortes verticales**: primero MVP offline + ML/RL + CI/CD/CT desplegados; pulido visual al final; reservar 1 hora fija para grabar video y revisar informe |
+| **R9** | Tiempo | Llegar a la [exposición](01_REQUISITOS_Y_RUBRICA.md) sin despliegue, pruebas o grabación | Alta | Crítico | Secuenciar el trabajo por flujos completos y reservar tiempo para comprobar la grabación y el informe. No recortar pruebas, umbrales ni requisitos por la fecha; informar qué evidencia queda pendiente |
 
 ---
 
 ## 3. Banco de preguntas difíciles del jurado (y respuestas técnicas)
 
 ### P1: *"¿Pero esto no es simplemente Google o Moodle con descargas?"*
-**Respuesta:** Google devuelve una lista de enlaces que asumen conectividad continua y presupuesto infinito; sin señal, cada enlace falla. Moodle solo descarga manualmente cursos que un docente ya subió. OFFGRID toma una consulta libre, combina múltiples repositorios abiertos (incluyendo tesis de ALICIA–CONCYTEC y la UNA Puno), organiza el conocimiento automáticamente en subtemas sin intervención humana y usa **Q-Learning** para decidir qué paquete cabe en un presupuesto estricto de MB maximizando relevancia y diversidad — demostrando **+31% más utilidad que un ranking greedy tipo Google** bajo el mismo límite de espacio.
+**Respuesta:** La diferencia que Quipu debe demostrar es el empaquetado predictivo: seleccionar un tema curado, organizar resultados de fuentes abiertas y descargar un paquete verificable que respete el presupuesto de bytes. El comparador es Greedy Top-N bajo el mismo límite, no Google ni Moodle. Los resultados del [scorecard](16_METRICAS_EVALUACION_Y_VERSIONES_STACK.md) son experimentales, no mediciones de la aplicación.
 
 ### P2: *"¿Por qué usan K-Means si en su prueba anterior de Wikispeedia empataba con coocurrencias?"*
-**Respuesta:** Excelente observación. En Wikispeedia teníamos 35,000 rutas históricas previas sobre los mismos 4,600 artículos, por eso las coocurrencias ya capturaban casi toda la señal. Pero en búsqueda libre sobre papers nuevos de arXiv o tesis de ALICIA (**cold-start**), las coocurrencias son cero. Ahí K-Means, Clustering Jerárquico y NMF son indispensables para descubrir subtemas y definir los estados de diversidad sobre los que opera Q-Learning.
+**Respuesta:** Son usos distintos. El benchmark de Wikispeedia aprovecha rutas históricas para predecir navegación. En la recuperación académica por temas curados puede haber documentos sin historial de navegación; el agrupamiento y NMF organizan esos documentos por contenido. Se evalúa cada tarea con su propia línea base.
 
 ### P3: *"¿Qué pasa si un estudiante o un fallo de red manda datos basura o repetidos? ¿No se malogra el modelo?"*
-**Respuesta:** Lo demostramos experimentalmente: repetir un lote 20 veces bajó la precisión Top-5 de `64.30%` a `63.78%`. Por eso implementamos **tres defensas en cascada**: (1) idempotencia por `event_id` único en PostgreSQL, (2) **Isolation Forest** como puerta de cuarentena que detecta sesiones anómalas (`30/30` detectadas en pruebas), y (3) puerta **Champion–Challenger** que rechaza cualquier candidato que empeore el promedio, degrade un segmento más de 2 pp o aumente desperdicio de bytes. Además, el panel TI permite **rollback en un clic** y el teléfono offline nunca sobreescribe una versión estable sin verificar SHA-256.
+**Respuesta:** El scorecard documenta la degradación experimental de Top-5 al duplicar un lote. Las defensas previstas son la idempotencia por `event_id`, la cuarentena de sesiones anómalas y las compuertas Champion–Challenger antes de promover un candidato. La prueba de extremo a extremo debe confirmar que el lote bloqueado no cambia la versión activa; la reversión y la integridad SHA-256 se verifican por separado.
 
 ### P4: *"¿Cómo garantizan que no violan la privacidad del estudiante?"*
-**Respuesta:** La telemetría viene **desactivada por defecto** (opt-in explícito). OFFGRID funciona al 100% sin compartir datos ni crear cuentas. Si el usuario acepta colaborar, nunca se envían apuntes, texto libre de búsquedas, GPS ni IP; solo identificadores seudónimos de decisiones y clics dentro del catálogo, con retención limitada y opción de purga local inmediata.
+**Respuesta:** La búsqueda libre se queda en el dispositivo. Para la búsqueda federada, `POST /api/search` identifica el tema únicamente por el `topic_id` seleccionado de uno de los [cinco temas curados](10_METODOS_CRITERIOS_Y_TEMAS_DEMO.md). La telemetría se diseña desactivada por defecto (`OFF`) y requiere consentimiento; no incluye apuntes, texto libre, GPS ni IP en los payloads de la aplicación. Los eventos usan `elapsed_ms` relativo al inicio de la sesión, no la hora de recepción del servidor. Los filtros y el formato de eventos se definen en el [contrato API](06_CONTRATOS_API_Y_BASE_DE_DATOS.md).
 
 ### P5: *"¿Dónde está el Aprendizaje por Refuerzo realmente?"*
-**Respuesta:** En la formulación MDP de selección de paquete (`backend/app/ml/q_learning.py`): el estado es `(máscara_de_subtemas_cubiertos, tramo_de_presupuesto_restante)`, la acción elige de qué cluster temático incorporar el próximo documento óptimo en valor/byte, y la recompensa combina relevancia, cobertura de subtemas nuevos, diversidad de fuentes y penalización por costo en bytes. Lo demostramos en vivo comparando el paquete de Q-Learning contra Greedy Top-N.
+**Respuesta:** En el [MDP de selección de paquetes](15_ARQUITECTURA_MODELO_ML_MLOPS.md): el estado combina los subtemas cubiertos con el tramo de presupuesto restante; la acción selecciona el siguiente documento desde un grupo temático y la recompensa pondera relevancia, cobertura, diversidad y costo en bytes. La demostración prevista compara Q-Learning y Greedy Top-N con el mismo presupuesto.

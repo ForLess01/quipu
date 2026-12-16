@@ -1,0 +1,58 @@
+[
+ {
+  "source": "crossref",
+  "source_id": "10.36390/telos213.03",
+  "lang": "es",
+  "title": "TIC para la educación: sistema adaptativo basado en mecanismos de aprendizaje automático para la apropiación de tecnologías en estudiantes de educación media",
+  "text": "The research presents an approach based on data analytics and automatic learning mechanisms integrated into one of the most widely used digital learning platforms in the world (open EDX) as a contribution to the improvement of learning processes in middle school students in municipalities of Colombia. Methodologically, according to Creswell y Plano Clark (2007), and Clements et al. (2017) a system was created to recommend educational contents adapted to the individual characteristics of students considering the limitations in the use of technologies in educational institutions; we developed interviews with teachers and focus groups with students of 10º and 11º grade; as a result, a functional architecture proposal was generated that allows the generation of initial recommendations of contents managed according to the students' performance and the characteristics of the territory.",
+  "url": "https://doi.org/10.36390/telos213.03"
+ },
+ {
+  "source": "crossref",
+  "source_id": "10.31637/epsir-2025-1307",
+  "lang": "es",
+  "title": "Modelo Predictivo basado en Aprendizaje Automático para la retención Estudiantil en Educación Superior",
+  "text": "Introducción: Tradicionalmente, se ha considerado el rendimiento académico la garantía para no abandonar los estudios. En los últimos años, se ha masificado el uso de métodos de análisis de datos a partir de diferentes indicadores y variables que la educación maneja para medir los niveles de abandono. Metodología: Sin embargo, la analítica del aprendizaje es menos conocida, pero más útil, integral y se centra en los estudiantes, convirtiéndola en una herramienta más eficaz. Resultados: Los datos conseguidos permiten una visión más precisa de cómo se comporta el modelo a diferentes umbrales, mostrando su capacidad para diferenciar entre los estudiantes que desertan y los que continúan. Discusión: A través de este trabajo se brinda a las instituciones una comprensión más profunda de los estudiantes, permitiéndoles identificar dificultades de manera precoz y aportando apoyo personalizado. Conclusiones: Por lo anterior, la analítica del aprendizaje permite la identificación temprana de estudiantes en riesgos con la personalización del aprendizaje, aplicado a través de dashboards e informes, con métodos específicos tales como, la regresión logística y redes neuronales, análisis de redes sociales, evaluación de sentimiento y análisis de secuencias, personalizando el monitoreo en tiempo real, proporcionando intervenciones efectivas y adaptables a las necesidades de los estudiantes.",
+  "url": "https://doi.org/10.31637/epsir-2025-1307"
+ },
+ {
+  "source": "crossref",
+  "source_id": "10.71068/tpt0ht37",
+  "lang": "es",
+  "title": "Gamificación en la educación secundaria: una estrategia didáctica para fomentar el aprendizaje activo y significativo.",
+  "text": "This article presents a systematic documentary review on the use of gamification as a pedagogical strategy in Latin American secondary education, with an emphasis on its constructivist foundation and its practical application in the classroom. Based on the analysis of eighteen recent academic sources, five analytical axes were identified: theoretical foundations, classroom experiences, technological tools, perceptions of educational stakeholders, and pedagogical challenges. The findings show that gamification, when applied in a planned manner and with a constructivist approach, improves motivation, participation, and the development of cognitive and digital skills in students. However, it is also noted that some proposals, although presented as innovative, reproduce behaviorist logics focused on reward and repetition. This tension reveals a weak appropriation of the principles of active learning in various school contexts. Finally, the paper reflects on the role of gamification in the transition to higher education, highlighting its potential to strengthen academic trajectories, provided it is implemented with a solid pedagogical foundation. It is concluded that gamification can be a transformative tool in secondary education, but its effectiveness depends on teacher training, didactic planning, and its coherent integration into the curriculum.",
+  "url": "https://doi.org/10.71068/tpt0ht37"
+ },
+ {
+  "source": "crossref",
+  "source_id": "10.58859/rael.v21i1.504",
+  "lang": "es",
+  "title": "Desarrollo de un sistema de aprendizaje automático supervisado para la desambiguación léxica automática utilizando DAMIEN (Data Mining Encountered)",
+  "text": "Uno de los mayores desafíos que se nos presentan a la hora de acometer tareas relacionadas con el procesamiento del lenguaje natural y, en particular, con el tratamiento de recursos lingüísticos informatizados, es la ambigüedad léxica. En este trabajo abordamos el tratamiento de la desambiguación léxica dentro del entorno informático DAMIEN (Data Mining ENcountered), una herramienta que integra técnicas de múltiples disciplinas dentro de análisis de texto (i.e. lingüística de corpus, estadística y minería textual) para ayudar en tareas de investigación lingüística (i.e. recolección de datos, extracción de información, clasificación de textos, entre otras). A modo de experimento ilustrativo, llevamos a cabo un estudio de las unidades léxicas polisémicas “cabeza”, “cara” y “carta”, y presentamos los resultados del sistema de desambiguación automática desarrollado con la herramienta DAMIEN. Dentro de los modelos que ofrece el entorno, hemos elegido el método de aprendizaje automático supervisado mediante algoritmo bayesiano ingenuo por tratarse del método que mejores resultados ha dado para la desambiguación léxica automática. Se trata de un modelo matemático que consiste en extraer información de un corpus a partir de conjuntos de datos previamente etiquetados (corpus de entrenamiento) para que la máquina pueda clasificar automáticamente conjuntos de datos nuevos (corpus de prueba). Es importante resaltar la flexibilidad y riqueza del entorno DAMIEN tanto para el tratamiento de recursos lingüísticos informatizados como para el montaje de experimentos del procesamiento del lenguaje natural.",
+  "url": "https://doi.org/10.58859/rael.v21i1.504"
+ },
+ {
+  "source": "crossref",
+  "source_id": "10.70577/reg.v5i3.951",
+  "lang": "es",
+  "title": "Modelo de aprendizaje automático para predecir dificultades de aprendizaje en estudiantes de Educación General Básica",
+  "text": "La identificación temprana de dificultades de aprendizaje en estudiantes de Educación General Básica constituye un desafío fundamental para las instituciones educativas, debido a que estas dificultades pueden afectar el rendimiento académico, la motivación, la participación escolar y el desarrollo integral del estudiante. Los procesos tradicionales de evaluación suelen detectar los problemas cuando ya existen evidencias significativas de rezago académico, limitando la aplicación de estrategias preventivas. En este contexto, los modelos de aprendizaje automático representan una alternativa tecnológica para analizar grandes cantidades de información educativa y establecer patrones relacionados con dificultades de aprendizaje. Estas herramientas permiten integrar variables académicas, cognitivas, conductuales y contextuales con el propósito de generar predicciones que apoyen la intervención docente. El presente artículo tiene como objetivo diseñar un modelo de aprendizaje automático para predecir dificultades de aprendizaje en estudiantes de Educación General Básica. La investigación se desarrolló mediante un enfoque mixto, combinando revisión documental sobre inteligencia artificial educativa, minería de datos educativos y modelos predictivos, junto con la aplicación de instrumentos dirigidos a docentes y directivos. Los resultados evidencian que las principales variables asociadas a dificultades de aprendizaje corresponden al rendimiento académico previo, comprensión lectora, resolución de problemas matemáticos, asistencia, participación en clase y hábitos de estudio. Asimismo, se identifica que los docentes requieren herramientas inteligentes que permitan anticipar dificultades y orientar estrategias pedagógicas personalizadas. Se concluye que un modelo de aprendizaje automático puede fortalecer la detección temprana de dificultades educativas al proporcionar información predictiva para la toma de decisiones docentes, siempre que su aplicación considere criterios éticos, supervisión profesional y contextualización pedagógica.",
+  "url": "https://doi.org/10.70577/reg.v5i3.951"
+ },
+ {
+  "source": "crossref",
+  "source_id": "10.24215/18509959.38.e3",
+  "lang": "es",
+  "title": "CatBoost: Aprendizaje automático de conjunto para la analítica de los factores socioeconómicos que inciden en el rendimiento escolar",
+  "text": "El rendimiento académico de los niños es una importante tarea para las escuelas y es de atracción desde el campo de la ciencia de datos que atiende esta problemática multifactorial con diversas técnicas de minería de datos sobre conjuntos de datos cada vez más completos que abordan factores socioeconómicos como posibles condicionantes. Presentamos un método que mejora la Exactitud de la predicción del rendimiento escolar combinando la aplicación del modelo de aprendizaje automático en conjunto CatBoost con la explicación y mejora de la transparencia de la clasificación que efectúa, mediante la puntuación de las características con base en los valores SHAP (SHapley Additive exPlanations). Se dispone de cuatro tipos de promedios: Domina los aprendizajes requeridos (DAR), Alcanza los aprendizajes requeridos (AAR), Próximo a alcanzar los aprendizajes requeridos (PAAR) y No alcanza los aprendizajes requeridos (NAAR). Cómo los tipos de promedios PAAR y NAAR constituyen clases minoritarias fueron balanceados respecto de las clases mayoritarias DAR y AAR. Se alcanzó una Exactitud y Precisión del 91%. Las características de mayor impacto en la predicción son las habilidades sociales, la ocupación del padre, ingreso familiar, género, posible discapacidad, comportamiento, estructura familiar, número de hermanos, entre otros.",
+  "url": "https://doi.org/10.24215/18509959.38.e3"
+ },
+ {
+  "source": "crossref",
+  "source_id": "10.22206/cyed.2021.v5i1.pp55-74",
+  "lang": "es",
+  "title": "Estrategias pedagógicas para el aprendizaje de las operaciones matemáticas básicas sin calculadora",
+  "text": "El presente trabajo tiene como objetivo presentar una experiencia de investigación acción, de corte cualitativo, en la que se diseñaron y ejecutaron secuencias didácticas enfocadas en la resolución de problemas de la vida cotidiana y el empleo de recursos lúdicos, para que los estudiantes de secundaria desarrollen la capacidad de efectuar las operaciones matemáticas básicas sin la necesidad de utilizar la calculadora. Se seleccionó una muestra de 33 estudiantes del 6to grado de secundaria, de un centro educativo ubicado en Los Alcarrizos, República Dominicana. La intervención consistió en el desarrollo de 20 actividades formativas que incluyeron: talleres de aprendizaje por descubrimiento, resolución de problemas, juegos educativos y elaboración de diario reflexivo. En los resultados se evidencia el aumento del nivel de dominio del estudiantado y mayor independencia del uso de la calculadora mientras resuelven problemas.",
+  "url": "https://doi.org/10.22206/cyed.2021.v5i1.pp55-74"
+ }
+]

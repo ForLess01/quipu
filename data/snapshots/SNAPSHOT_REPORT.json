@@ -1,0 +1,497 @@
+{
+ "files_written": 35,
+ "license_audit": "LICENSE_AUDIT.json removed 133 docs without an explicit CC license and 3 files left empty; 32 files committed",
+ "max_results": 20,
+ "results": [
+  {
+   "docs": 0,
+   "lang": "en",
+   "source": "wikipedia",
+   "status": "empty",
+   "topic_id": "quinoa_frost_altiplano"
+  },
+  {
+   "docs": 0,
+   "lang": "en",
+   "source": "wikibooks",
+   "status": "empty",
+   "topic_id": "quinoa_frost_altiplano"
+  },
+  {
+   "docs": 20,
+   "lang": "en",
+   "source": "arxiv",
+   "status": "live",
+   "topic_id": "quinoa_frost_altiplano"
+  },
+  {
+   "docs": 0,
+   "lang": "en",
+   "source": "alicia",
+   "status": "unavailable",
+   "topic_id": "quinoa_frost_altiplano"
+  },
+  {
+   "docs": 0,
+   "lang": "en",
+   "source": "la_referencia",
+   "status": "empty",
+   "topic_id": "quinoa_frost_altiplano"
+  },
+  {
+   "docs": 0,
+   "lang": "en",
+   "source": "doaj",
+   "status": "empty",
+   "topic_id": "quinoa_frost_altiplano"
+  },
+  {
+   "docs": 19,
+   "lang": "en",
+   "source": "crossref",
+   "status": "live",
+   "topic_id": "quinoa_frost_altiplano"
+  },
+  {
+   "docs": 1,
+   "lang": "es",
+   "source": "wikipedia",
+   "status": "live",
+   "topic_id": "quinoa_frost_altiplano"
+  },
+  {
+   "docs": 0,
+   "lang": "es",
+   "source": "wikibooks",
+   "status": "empty",
+   "topic_id": "quinoa_frost_altiplano"
+  },
+  {
+   "docs": 0,
+   "lang": "es",
+   "source": "arxiv",
+   "status": "empty",
+   "topic_id": "quinoa_frost_altiplano"
+  },
+  {
+   "docs": 0,
+   "lang": "es",
+   "source": "alicia",
+   "status": "unavailable",
+   "topic_id": "quinoa_frost_altiplano"
+  },
+  {
+   "docs": 0,
+   "lang": "es",
+   "source": "la_referencia",
+   "status": "empty",
+   "topic_id": "quinoa_frost_altiplano"
+  },
+  {
+   "docs": 0,
+   "lang": "es",
+   "source": "doaj",
+   "status": "empty",
+   "topic_id": "quinoa_frost_altiplano"
+  },
+  {
+   "docs": 19,
+   "lang": "es",
+   "source": "crossref",
+   "status": "live",
+   "topic_id": "quinoa_frost_altiplano"
+  },
+  {
+   "docs": 20,
+   "lang": "en",
+   "source": "wikipedia",
+   "status": "live",
+   "topic_id": "automation_peru"
+  },
+  {
+   "docs": 1,
+   "lang": "en",
+   "source": "wikibooks",
+   "status": "live",
+   "topic_id": "automation_peru"
+  },
+  {
+   "docs": 20,
+   "lang": "en",
+   "source": "arxiv",
+   "status": "live",
+   "topic_id": "automation_peru"
+  },
+  {
+   "docs": 0,
+   "lang": "en",
+   "source": "alicia",
+   "status": "unavailable",
+   "topic_id": "automation_peru"
+  },
+  {
+   "docs": 20,
+   "lang": "en",
+   "source": "la_referencia",
+   "status": "live",
+   "topic_id": "automation_peru"
+  },
+  {
+   "docs": 1,
+   "lang": "en",
+   "source": "doaj",
+   "status": "live",
+   "topic_id": "automation_peru"
+  },
+  {
+   "docs": 20,
+   "lang": "en",
+   "source": "crossref",
+   "status": "live",
+   "topic_id": "automation_peru"
+  },
+  {
+   "docs": 20,
+   "lang": "es",
+   "source": "wikipedia",
+   "status": "live",
+   "topic_id": "automation_peru"
+  },
+  {
+   "docs": 2,
+   "lang": "es",
+   "source": "wikibooks",
+   "status": "live",
+   "topic_id": "automation_peru"
+  },
+  {
+   "docs": 0,
+   "lang": "es",
+   "source": "arxiv",
+   "status": "empty",
+   "topic_id": "automation_peru"
+  },
+  {
+   "docs": 0,
+   "lang": "es",
+   "source": "alicia",
+   "status": "unavailable",
+   "topic_id": "automation_peru"
+  },
+  {
+   "docs": 12,
+   "lang": "es",
+   "source": "la_referencia",
+   "status": "live",
+   "topic_id": "automation_peru"
+  },
+  {
+   "docs": 1,
+   "lang": "es",
+   "source": "doaj",
+   "status": "live",
+   "topic_id": "automation_peru"
+  },
+  {
+   "docs": 20,
+   "lang": "es",
+   "source": "crossref",
+   "status": "live",
+   "topic_id": "automation_peru"
+  },
+  {
+   "docs": 19,
+   "lang": "en",
+   "source": "wikipedia",
+   "status": "live",
+   "topic_id": "solar_andes"
+  },
+  {
+   "docs": 0,
+   "lang": "en",
+   "source": "wikibooks",
+   "status": "empty",
+   "topic_id": "solar_andes"
+  },
+  {
+   "docs": 20,
+   "lang": "en",
+   "source": "arxiv",
+   "status": "live",
+   "topic_id": "solar_andes"
+  },
+  {
+   "docs": 0,
+   "lang": "en",
+   "source": "alicia",
+   "status": "unavailable",
+   "topic_id": "solar_andes"
+  },
+  {
+   "docs": 0,
+   "lang": "en",
+   "source": "la_referencia",
+   "status": "empty",
+   "topic_id": "solar_andes"
+  },
+  {
+   "docs": 0,
+   "lang": "en",
+   "source": "doaj",
+   "status": "empty",
+   "topic_id": "solar_andes"
+  },
+  {
+   "docs": 20,
+   "lang": "en",
+   "source": "crossref",
+   "status": "live",
+   "topic_id": "solar_andes"
+  },
+  {
+   "docs": 20,
+   "lang": "es",
+   "source": "wikipedia",
+   "status": "live",
+   "topic_id": "solar_andes"
+  },
+  {
+   "docs": 0,
+   "lang": "es",
+   "source": "wikibooks",
+   "status": "empty",
+   "topic_id": "solar_andes"
+  },
+  {
+   "docs": 0,
+   "lang": "es",
+   "source": "arxiv",
+   "status": "empty",
+   "topic_id": "solar_andes"
+  },
+  {
+   "docs": 0,
+   "lang": "es",
+   "source": "alicia",
+   "status": "unavailable",
+   "topic_id": "solar_andes"
+  },
+  {
+   "docs": 1,
+   "lang": "es",
+   "source": "la_referencia",
+   "status": "live",
+   "topic_id": "solar_andes"
+  },
+  {
+   "docs": 0,
+   "lang": "es",
+   "source": "doaj",
+   "status": "empty",
+   "topic_id": "solar_andes"
+  },
+  {
+   "docs": 20,
+   "lang": "es",
+   "source": "crossref",
+   "status": "live",
+   "topic_id": "solar_andes"
+  },
+  {
+   "docs": 11,
+   "lang": "en",
+   "source": "wikipedia",
+   "status": "live",
+   "topic_id": "lake_titicaca_water"
+  },
+  {
+   "docs": 0,
+   "lang": "en",
+   "source": "wikibooks",
+   "status": "empty",
+   "topic_id": "lake_titicaca_water"
+  },
+  {
+   "docs": 20,
+   "lang": "en",
+   "source": "arxiv",
+   "status": "live",
+   "topic_id": "lake_titicaca_water"
+  },
+  {
+   "docs": 0,
+   "lang": "en",
+   "source": "alicia",
+   "status": "unavailable",
+   "topic_id": "lake_titicaca_water"
+  },
+  {
+   "docs": 1,
+   "lang": "en",
+   "source": "la_referencia",
+   "status": "live",
+   "topic_id": "lake_titicaca_water"
+  },
+  {
+   "docs": 0,
+   "lang": "en",
+   "source": "doaj",
+   "status": "empty",
+   "topic_id": "lake_titicaca_water"
+  },
+  {
+   "docs": 20,
+   "lang": "en",
+   "source": "crossref",
+   "status": "live",
+   "topic_id": "lake_titicaca_water"
+  },
+  {
+   "docs": 6,
+   "lang": "es",
+   "source": "wikipedia",
+   "status": "live",
+   "topic_id": "lake_titicaca_water"
+  },
+  {
+   "docs": 0,
+   "lang": "es",
+   "source": "wikibooks",
+   "status": "empty",
+   "topic_id": "lake_titicaca_water"
+  },
+  {
+   "docs": 0,
+   "lang": "es",
+   "source": "arxiv",
+   "status": "empty",
+   "topic_id": "lake_titicaca_water"
+  },
+  {
+   "docs": 0,
+   "lang": "es",
+   "source": "alicia",
+   "status": "unavailable",
+   "topic_id": "lake_titicaca_water"
+  },
+  {
+   "docs": 4,
+   "lang": "es",
+   "source": "la_referencia",
+   "status": "live",
+   "topic_id": "lake_titicaca_water"
+  },
+  {
+   "docs": 0,
+   "lang": "es",
+   "source": "doaj",
+   "status": "empty",
+   "topic_id": "lake_titicaca_water"
+  },
+  {
+   "docs": 19,
+   "lang": "es",
+   "source": "crossref",
+   "status": "live",
+   "topic_id": "lake_titicaca_water"
+  },
+  {
+   "docs": 20,
+   "lang": "en",
+   "source": "wikipedia",
+   "status": "live",
+   "topic_id": "offline_ml_education"
+  },
+  {
+   "docs": 7,
+   "lang": "en",
+   "source": "wikibooks",
+   "status": "live",
+   "topic_id": "offline_ml_education"
+  },
+  {
+   "docs": 20,
+   "lang": "en",
+   "source": "arxiv",
+   "status": "live",
+   "topic_id": "offline_ml_education"
+  },
+  {
+   "docs": 0,
+   "lang": "en",
+   "source": "alicia",
+   "status": "unavailable",
+   "topic_id": "offline_ml_education"
+  },
+  {
+   "docs": 0,
+   "lang": "en",
+   "source": "la_referencia",
+   "status": "empty",
+   "topic_id": "offline_ml_education"
+  },
+  {
+   "docs": 0,
+   "lang": "en",
+   "source": "doaj",
+   "status": "empty",
+   "topic_id": "offline_ml_education"
+  },
+  {
+   "docs": 20,
+   "lang": "en",
+   "source": "crossref",
+   "status": "live",
+   "topic_id": "offline_ml_education"
+  },
+  {
+   "docs": 20,
+   "lang": "es",
+   "source": "wikipedia",
+   "status": "live",
+   "topic_id": "offline_ml_education"
+  },
+  {
+   "docs": 1,
+   "lang": "es",
+   "source": "wikibooks",
+   "status": "live",
+   "topic_id": "offline_ml_education"
+  },
+  {
+   "docs": 0,
+   "lang": "es",
+   "source": "arxiv",
+   "status": "empty",
+   "topic_id": "offline_ml_education"
+  },
+  {
+   "docs": 0,
+   "lang": "es",
+   "source": "alicia",
+   "status": "unavailable",
+   "topic_id": "offline_ml_education"
+  },
+  {
+   "docs": 0,
+   "lang": "es",
+   "source": "la_referencia",
+   "status": "empty",
+   "topic_id": "offline_ml_education"
+  },
+  {
+   "docs": 0,
+   "lang": "es",
+   "source": "doaj",
+   "status": "empty",
+   "topic_id": "offline_ml_education"
+  },
+  {
+   "docs": 20,
+   "lang": "es",
+   "source": "crossref",
+   "status": "live",
+   "topic_id": "offline_ml_education"
+  }
+ ]
+}

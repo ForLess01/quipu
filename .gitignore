@@ -4,14 +4,21 @@ Thumbs.db
 .vscode/
 .idea/
 
-# Environment & Secrets (NEVER commit)
+# Environment & Secrets (NEVER commit or push)
 .env
 .env.*
 !.env.example
 *.pem
 *.key
 
-# Scratch & Knowledge Graph Artifacts (NEVER commit)
+# Local Agent State & Knowledge Graph Artifacts (local-only, NEVER push to remote)
+.atl/
+.engram/
+.sdd/
+.claude/
+.codex/
+.cursor/
+.gemini/
 try/
 graphify-out/
 .graphify/
@@ -36,6 +43,8 @@ node_modules/
 dist/
 build/
 .vercel/
+package-lock.json
+yarn.lock
 playwright-report/
 test-results/
 blob-report/

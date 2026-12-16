@@ -1,0 +1,18 @@
+{
+  "snapshot_id": "quipu-fs-2026-12-16-v2",
+  "created_at": "2026-12-16T12:00:00Z",
+  "files": {
+    "academic_seed_corpus.parquet": {
+      "bytes": 143816,
+      "sha256": "2319e8af195047af2ae6bab73bce82942445bbb16421028cbc23683214b1d284"
+    },
+    "clickstream_es_2026_11.parquet": {
+      "bytes": 1167280,
+      "sha256": "e352ced81a94cdec926e70a63ff6cb8f92daf9947cb100192dc1661901e04579"
+    },
+    "peru_guided_catalog.json": {
+      "bytes": 76653,
+      "sha256": "137da27c7b7647948b5b69a804861f9dd357e0aa106ee2fff7c077155d621164"
+    }
+  }
+}

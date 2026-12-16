@@ -1,0 +1,162 @@
+[
+ {
+  "source": "wikipedia",
+  "source_id": "Offline mobile learning",
+  "lang": "en",
+  "title": "Offline mobile learning",
+  "text": "Offline mobile learning is the ability to access learning materials on a mobile device without requiring an Internet connection.\nGenerally, web-based applications functionalities are dependent on ability to access the Web. While there are many practical reasons for an application to access data on a server, not every feature of an application may necessarily need to have such access. Offline access to such features may enhance the user experience and increase access where networks are unavailable, unaffordable (such as in Educational psychologist), rural areas, and those with limited data plans.\nVarious technologies used to develop education technology support offline functionality such as Progressive web apps and Mobile apps.",
+  "url": "https://en.wikipedia.org/wiki/Offline_mobile_learning"
+ },
+ {
+  "source": "wikipedia",
+  "source_id": "Distance education",
+  "lang": "en",
+  "title": "Distance education",
+  "text": "Distance education, also known as distance learning, is the education of students who may not always be physically present at school, or where the learner and the teacher are separated in both time and distance; today, it usually involves online education (also known as online learning, remote learning or remote education) through an online school. A distance learning program can either be completely online, or a combination of both online and traditional in-person (also known as, offline) classroom instruction (called hybrid or blended).\nMassive open online courses (MOOCs), offering large-scale interactive participation and open access through the World Wide Web or other network technologies, are recent educational modes in distance education. A number of other terms (distributed learning, e-learning, m-learning, virtual classroom, etc.) are used roughly synonymously with distance education. E-learning has shown to be a useful educational tool. E-learning should be an interactive process with multiple learning modes for all learners at various levels of learning. The distance learning environment is an exciting place to learn new things, collaborate with others, and retain self-discipline.\nHistorically, it involved correspondence courses wherein the student corresponded with the school via mail, but with the evolution of different technologies it has evolved to include video conferencing, TV, and the Internet.",
+  "url": "https://en.wikipedia.org/wiki/Distance_education"
+ },
+ {
+  "source": "wikipedia",
+  "source_id": "Artificial intelligence in education",
+  "lang": "en",
+  "title": "Artificial intelligence in education",
+  "text": "Artificial intelligence in education (often abbreviated as AIEd) is a subfield of educational technology that examines the integration, impact, and ethical boundaries of artificial intelligence (AI) in learning environments. This includes ongoing debates over how, when, and whether AI tools should be used in educational settings, alongside broader conversations of data-driven decision-making, AI ethics, data privacy, and AI literacy.\nOriginating with computer-based instruction systems in the 1960s and 1970s, the field expanded rapidly in the 2020s with the release of generative AI and large language models. AI platforms used in educational settings include OpenAI’s ChatGPT, Anthropic’s Claude, Google’s Gemini, and Microsoft Copilot, as well as specialized tutoring software and interactive textbooks.\nClassroom applications and usage includes tools for both teachers and students. Some teachers use AI for personalized studying, automated assessments, and Q&As. Some students use AI for tutoring, brainstorming ideas, learning languages, and accessibility support.\nThe widespread use of AI has raised concerns about cheating, fairness for all students, and hidden bias in AI tools. In response, schools, universities, and governments have taken different approaches, including bans, AI detectors and official rules for classroom use.",
+  "url": "https://en.wikipedia.org/wiki/Artificial_intelligence_in_education"
+ },
+ {
+  "source": "wikipedia",
+  "source_id": "M-learning",
+  "lang": "en",
+  "title": "M-learning",
+  "text": "M-learning, or mobile learning, is defined as \"learning across multiple contexts, through social and content interactions, using personal electronic devices\" It is a form of distance education or technology-enhanced active learning where learners use portable devices such as mobile phones to learn anywhere and anytime. Reviews of 97 studies published between 2014 and 2023 show that well-planned mobile learning can improve engagement, knowledge, and skills at different education levels. The portability that mobile devices provide allows for learning anywhere, hence the term \"mobile\" in \"mobile learning\". M-learning devices include computers, MP3 players, mobile phones, and tablets. M-learning can be an important part of informal learning.\nM-learning allows educational content to be accessed from a wide range of locations, depending on network availability. It allows for the instant sharing of feedback and tips since mobile devices are often connected to the internet. M-learning also offers strong portability by replacing books and notes with small devices filled with tailored learning content. Moreover, it has the added benefit of being cost-effective, as the price of digital content on tablets is falling sharply compared to traditional media such as books, CDs, DVDs, etc. For example, a digital textbook costs one-third to half the price of a paper textbook, with zero marginal cost.\nAccording to Fombona, Pascual-Sevillana, and González-Videgaray, this methodology offers various possibilities, including greater and different access to information. It also introduces significant innovations, such as the increase in informal and playful activities, iconic virtual membership, and networks of friendly interaction within new scales of values.",
+  "url": "https://en.wikipedia.org/wiki/M-learning"
+ },
+ {
+  "source": "wikipedia",
+  "source_id": "Education in India",
+  "lang": "en",
+  "title": "Education in India",
+  "text": "Education in India is primarily managed through the state-run public education system, which falls under the command of the government at three levels: central, state, and local. Under various articles of the Indian Constitution and the Right of Children to Free and Compulsory Education Act, 2009, free and compulsory education is provided as a fundamental right to children aged 6 to 14. Educational access and quality vary significantly based on factors such as location (urban or rural), gender, caste, language, and socioeconomic status.\nSchooling is divided into four main levels: primary education, secondary education, higher education, and vocational education, and can be completed in publicly funded or private schools. The approximate ratio of the total number of public schools to private schools in India is 10:3.\nIssues including grade inflation, corruption, fraudulent institutions, and poor employment prospects frequently affect students in India. Half of all graduates in India are considered unemployable. It has also been argued that this system has been associated with an emphasis on rote learning and external perspectives.\nEnglish is used as a major medium of instruction in higher education, however is often poorly taught due to the lack of proficient English-speaking teachers, placing underprivileged students at a disadvantage in higher education and professional domains.\n\n",
+  "url": "https://en.wikipedia.org/wiki/Education_in_India"
+ },
+ {
+  "source": "wikipedia",
+  "source_id": "List of datasets for machine-learning research",
+  "lang": "en",
+  "title": "List of datasets for machine-learning research",
+  "text": "These datasets are used in machine learning (ML) research and have been cited in peer-reviewed academic journals. Datasets are an integral part of the field of machine learning. Major advances in this field can result from advances in learning algorithms (such as deep learning), computer hardware, and, less intuitively, the availability of high-quality training datasets. High-quality labeled training datasets for supervised and semi-supervised machine-learning algorithms are usually difficult and expensive to produce because of the large amount of time needed to label the data. Although they do not need to be labeled, high-quality unlabeled datasets for unsupervised learning can also be difficult and costly to produce.\nMany organizations, including governments, publish and share their datasets, often using common metadata formats (such as Croissant). The datasets are classified, based on the licenses, into two groups: open data and non-open data.\nThe datasets from various governmental-bodies are presented in List of open government data sites. The datasets are ported on open data portals. They are made available for searching, depositing and accessing through interfaces like Open API. The datasets are made available as various sorted types and subtypes.",
+  "url": "https://en.wikipedia.org/wiki/List_of_datasets_for_machine-learning_research"
+ },
+ {
+  "source": "wikipedia",
+  "source_id": "Education in Puntland",
+  "lang": "en",
+  "title": "Education in Puntland",
+  "text": "Education in Puntland refers to the academic system within Puntland, Somalia. The Ministry of Education and Higher Education is officially responsible for education in Puntland, with about 15% of the government's budget allocated to scholastic instruction.",
+  "url": "https://en.wikipedia.org/wiki/Education_in_Puntland"
+ },
+ {
+  "source": "wikipedia",
+  "source_id": "WeFarm",
+  "lang": "en",
+  "title": "WeFarm",
+  "text": "Wefarm was a peer-to-peer knowledge sharing social network for smallholder farmers in the developing world. The network enabled users to ask and answer questions and share tips about agriculture and business, via SMS or online, enabling farmers in rural areas without internet access to share information. Wefarm claimed to be the world's largest farmer-to-farmer network. It raised more than $10m in venture capital before going out of business in 2022.\n\n",
+  "url": "https://en.wikipedia.org/wiki/WeFarm"
+ },
+ {
+  "source": "wikipedia",
+  "source_id": "ATM",
+  "lang": "en",
+  "title": "ATM",
+  "text": "An automated teller machine (ATM) is an electronic telecommunications device that enables customers of financial institutions to perform financial transactions, such as cash withdrawals, deposits, funds transfers, balance or account information inquiries, at any time and without the need for direct interaction with bank staff.\nATMs are known by a variety of other names, including automatic teller machines (ATMs) in the United States (sometimes redundantly as \"ATM machine\"). In Canada, the term automated banking machine (ABM) is also used, although ATM is also very commonly used in Canada, with many Canadian organizations using ATM rather than ABM. In British English, the terms cashpoint, cash machine and hole in the wall are also used. ATMs that are not operated by a financial institution are known as \"white-label\" ATMs.\nUsing an ATM, customers can access their bank deposit or credit accounts in order to make a variety of financial transactions, most notably cash withdrawals and balance checking, as well as transferring credit to and from mobile phones. ATMs can also be used to withdraw cash in a foreign country. If the currency being withdrawn from the ATM is different from that in which the bank account is denominated, the money will be converted at the financial institution's exchange rate. Customers are typically identified by inserting a plastic ATM card (or some other acceptable payment card) into the ATM, with authentication being by the customer entering a personal identification number (PIN), which must match the PIN stored in the chip on the card (if the card is so equipped), or in the issuing financial institution's database.\nAccording to the ATM Industry Association (ATMIA), as of 2015, there were close to 3.5 million ATMs installed worldwide. However, the use of ATMs is gradually declining with the increase in cashless payment systems.\n\n",
+  "url": "https://en.wikipedia.org/wiki/ATM"
+ },
+ {
+  "source": "wikipedia",
+  "source_id": "History of virtual learning environments",
+  "lang": "en",
+  "title": "History of virtual learning environments",
+  "text": "A Virtual Learning Environment (VLE) is a system specifically designed to facilitate the management of educational courses by teachers for their students. It predominantly relies on computer hardware and software, enabling distance learning. In North America, this concept is commonly denoted as a \"Learning Management System\" (LMS).",
+  "url": "https://en.wikipedia.org/wiki/History_of_virtual_learning_environments"
+ },
+ {
+  "source": "wikipedia",
+  "source_id": "African Storybook",
+  "lang": "en",
+  "title": "African Storybook",
+  "text": "The African Storybook (ASb) is a multilingual literacy initiative that works with educators and children to publish openly licensed picture storybooks for early reading in the languages of Africa. An initiative of Saide, the ASb has an interactive website that enables users to read, create, download, translate, and adapt storybooks. The initiative addresses the dire shortage of children's storybooks in African languages, crucial for children's literacy development. As of March 2023, the website had 3 800 original titles, 7 266 translations and 236 languages represented.\n\n",
+  "url": "https://en.wikipedia.org/wiki/African_Storybook"
+ },
+ {
+  "source": "wikipedia",
+  "source_id": "Massive open online course",
+  "lang": "en",
+  "title": "Massive open online course",
+  "text": "A massive open online course (MOOC ) or an open online course is an online course aimed at unlimited participation and open access via the Web. In addition to traditional course materials, such as filmed lectures, readings, and problem sets, many MOOCs provide interactive courses with user forums or social media discussions to support community interactions among students, professors, and teaching assistants (TAs), as well as immediate feedback to quick quizzes and assignments. MOOCs are a widely researched development in distance education, first introduced in 2008, that emerged as a popular mode of learning in 2012.\nEarly MOOCs (cMOOCs: Connectivist MOOCs) often emphasized open-access features, such as open licensing of content, structure and learning goals, to promote the reuse and remixing of resources.  Some later MOOCs (xMOOCs: extended MOOCs) use closed licenses for their course materials while maintaining free access for students.\n\n",
+  "url": "https://en.wikipedia.org/wiki/Massive_open_online_course"
+ },
+ {
+  "source": "wikipedia",
+  "source_id": "Education in Ukraine",
+  "lang": "en",
+  "title": "Education in Ukraine",
+  "text": "Starting in September 2018, children who start school have 12 years of education, while those already in school complete their studying by 11-year system. As a rule, schooling begins at the age of 6, unless your birthday is on or after 1 September.  In 2016/17, the number of students in primary and secondary school reached 3,846,000, in vocational school 285,800, and in higher education 1,586,700 students. According to 2017 EduConf speech of the (then) Minister of Education and Science of Ukraine, Liliya Hrynevych, the amount of budget financing for the sphere of education would reach about ₴53 billion in 2017 (compared to 42 in 2016).\nThe NGO Human Rights Measurement Initiative in the spring of 2022 concluded that Ukraine is fulfilling 84.2% of what they should be fulfilling on the right to education, based on their level of income.",
+  "url": "https://en.wikipedia.org/wiki/Education_in_Ukraine"
+ },
+ {
+  "source": "wikipedia",
+  "source_id": "Artificial intelligence in healthcare",
+  "lang": "en",
+  "title": "Artificial intelligence in healthcare",
+  "text": "Artificial intelligence in healthcare refers to the application of artificial intelligence (AI) to medical and healthcare data in areas including disease diagnosis, treatment planning, patient monitoring, drug development, disease prognosis, and clinical decision support systems.\nThe use of AI in healthcare has also raised ethical, technical, and regulatory concerns on topics related to data privacy, automation of jobs, and amplifying already existing algorithmic bias. Studies have also examined concerns among patients, health professionals, and the public about trust and empathy in care involving AI.",
+  "url": "https://en.wikipedia.org/wiki/Artificial_intelligence_in_healthcare"
+ },
+ {
+  "source": "wikipedia",
+  "source_id": "Teaching English as a second or foreign language",
+  "lang": "en",
+  "title": "Teaching English as a second or foreign language",
+  "text": "Teaching English as a second (TESL) or foreign language (TEFL) and teaching English to speakers of other languages (TESOL) are terms that refer to teaching English to students whose first language is not English. The terms TEFL, TESL, and TESOL distinguish between a class's location and student population, and have become problematic due to their lack of clarity. TEFL refers to English-language programs conducted in countries where English is not the primary language, and may be taught at a language school or by a tutor. For some jobs, the minimum TEFL requirement is a 100-hour course; the 120-hour course is recommended, however, since it may lead to higher-paid teaching positions. TEFL teachers may be native or non-native speakers of English.\nTESL and TESOL include English-language programs conducted in English-speaking countries. These classes often serve populations who have immigrated, temporarily or permanently, or whose families speak another language at home. TESL is considered an outdated term, because students may speak more than one language before they study English. TESOL is an umbrella term that includes TEFL and TESL programs, and is widely accepted in the field of English-language teaching.\nStudents who are learning English in their home country, typically in a school, are EFL (English as a foreign language) students.",
+  "url": "https://en.wikipedia.org/wiki/Teaching_English_as_a_second_or_foreign_language"
+ },
+ {
+  "source": "wikipedia",
+  "source_id": "Sustainable Development Goals",
+  "lang": "en",
+  "title": "Sustainable Development Goals",
+  "text": "Sustainable Development Goals (abbr.  SDGs) were adopted in 2015 by all United Nations (UN) members for the 2030 Agenda for Sustainable Development. The aim of the 17 global goals is \"peace and prosperity for people and the planet\", tackling climate change, and working to preserve oceans and forests. The SDGs also include 169 measurable targets. \nThe SDGs highlight the connections between the environmental, social, and economic aspects of sustainable development. Sustainability (meeting the needs to the present without compromising the ability of future generations to meet theirs) is at the center of the SDGs, as the term sustainable implies, but achieving the goals has been challenging. \nIn 2024, the United Nations released a report stating that only 17% of the SDG targets were on track. In the United Nations' 2025 Sustainability Development Goals Report it was stated that only 35% of the SDG targets \"were on track or making moderate progress\", with nearly half moving \"too slowly\" and 18% of the targets were actually \"in reverse\", warning that the current pace of change is insufficient to fully achieve all of the Goals by the 2030 deadline. The Secretary-General of the United Nations urged international cooperation and stated \"we need to shift into overdrive\" to keep the goals within reach.\nRising inequalities, climate change, and biodiversity loss are topics of concern threatening progress. The COVID-19 pandemic from 2020 to 2023 made the challenges worse, and some regions, such as Latin America, the Middle East, and Asia, have experienced significant setbacks during that time.\nThe burgeoning of AI since 2023 presents opportunities to accelerate progress on some of the SDGs. Opportunities have been noted for specific goals such as renewable energies (SDG7), climate action (SDG13), and health (SDG3) amongst others. At the same time, AI remains a threat to advancement of SDGs, particularly due to its biases, lack of transparency, data privacy issues, and unbalanced access to technologies. Limited research in diverse geopolitical areas presents concerns for SDG advancement, particularly related to reducing inequities (SDG10).\nThere are cross-cutting issues and synergies between the different goals; for example, for SDG 13 (climate action), the Intergovernmental Panel on Climate Change (IPCC) sees robust synergies with SDGs 3 (health), 7 (clean energy), 11 (cities and communities), 12 (responsible consumption and production) and 14 (oceans). On the other hand, critics and observers have also identified trade-offs between the goals,such as between ending hunger and promoting environmental sustainability. Furthermore, concerns have arisen over the high number of goals (compared to the eight Millennium Development Goals), leading to compounded trade-offs, a weak emphasis on environmental sustainability, and difficulties tracking qualitative indicators.\nThe political impact of the SDGs has been rather limited, and the SDGs have struggled to achieve transformative changes in policy and institutional structures. Also, funding remains a critical issue for achieving the SDGs. Significant financial resources would be required worldwide. The role of private investment and a shift towards sustainable financing are also essential for realizing the SDGs. Examples of progress from some countries demonstrate that achieving sustainable development through concerted global action is possible. The global effort for the SDGs calls for prioritizing environmental sustainability, understanding the indivisible nature of the goals, and seeking synergies across sectors.\nThe short titles of the 17 SDGs are: \n\nNo poverty\nZero hunger\nGood health and well-being\nQuality education\nGender equality\nClean water and sanitation\nAffordable and clean energy\nDecent work and economic growth\nIndustry, innovation and infrastructure\nReduced inequalities\nSustainable cities and communities\nResponsible consumption and production\nClimate action\nLife below water\nLife on land\nPeace, justice, and strong institutions\nPartnerships for the goals",
+  "url": "https://en.wikipedia.org/wiki/Sustainable_Development_Goals"
+ },
+ {
+  "source": "wikipedia",
+  "source_id": "Puntland",
+  "lang": "en",
+  "title": "Puntland",
+  "text": "Puntland, officially the Puntland State of Somalia, is a semi-autonomous state located in northeastern Somalia. Despite considering itself as part of Somalia, it has rejected the legitimacy of Somalia's current governing administration since 2024. It was formed in 1998, and is a federal member state of Somalia. Its capital is the city of Garoowe in the Nugal region. The region had a population of 4,334,633 in 2016.\nPuntland is bordered by Somaliland to its west, the Gulf of Aden in the north, the Guardafui Channel in the northeast, the Indian Ocean to the east, Galmudug State in the south, and Ethiopia in the southwest. There are several major geographical apexes in Puntland, including the Cape Guardafui, which forms the tip of the Horn of Africa, Ras Hafun, the easternmost place on the entire African continent, and the beginning of the Karkaar mountain range.\nThe name \"Puntland\" is derived from the Land of Punt mentioned in ancient Egyptian sources, although the exact location of the ancient territory is still unknown. Many studies suggest that the Land of Punt was located in present-day Somalia, whereas others propose that it was situated elsewhere.\nOn 31 March 2024, following changes due to the constitutional crisis in Somalia, the government of Puntland stated that it no longer recognizes the authority of the central federal government in Somalia and would no longer participate in Somali federal institutions. It has declared that it will \"act independently\", or \"exercise powers of an independent state\", until there is a federal government with a constitution agreed upon in a referendum in which Puntland participates.",
+  "url": "https://en.wikipedia.org/wiki/Puntland"
+ },
+ {
+  "source": "wikipedia",
+  "source_id": "Instagram",
+  "lang": "en",
+  "title": "Instagram",
+  "text": "Instagram is an American photo and short-form video sharing social networking service owned by Meta Platforms. It allows users to upload media that can be edited with filters, be organized by hashtags, and be associated with a location via geographical tagging. Posts can be shared publicly or with preapproved followers. Users can browse other users' content by tags and locations, view trending content, like photos, and follow other users to add their content to a personal feed. A Meta-operated image-centric social media platform, it is available on iOS, Android, Windows, and the Web. Users can take photos and edit them using built-in filters and other tools, then share them on other social media platforms like Facebook. It supports 33 languages including English, Hindi, Spanish, French, Japanese, and Korean.\nInstagram was originally distinguished by allowing content to be framed only in a square (1:1) aspect ratio of 640 pixels to match the display width of the iPhone at the time. In 2015, this restriction was eased with an increase to 1080 pixels. It also added messaging features, the ability to include multiple images or videos in a single post, and a Stories feature—similar to its main competitor at the time, Snapchat, which allowed users to post their content to a sequential feed, with each post accessible to others for 24 hours. As of January 2019, Stories was used by 500 million people daily.\n\nInstagram was launched for iOS in October 2010 by Kevin Systrom and the Brazilian software engineer Mike Krieger. It rapidly gained popularity, reaching 1 million registered users in two months, 10 million in a year, and 1 billion in June 2018. In April 2012, Facebook acquired the service for approximately US$1 billion in cash and stock. The Android version of Instagram was released in April 2012, followed by a feature-limited desktop interface in November 2012, a Fire OS app in June 2014, an app for Windows 10 in October 2016, and an app for iPadOS in September 2025. Although often admired for its success and influence, Instagram has also been criticized for negatively affecting teens' mental health, its policy and interface changes, its alleged censorship, and illegal and inappropriate content uploaded by users.",
+  "url": "https://en.wikipedia.org/wiki/Instagram"
+ },
+ {
+  "source": "wikipedia",
+  "source_id": "Digital divide",
+  "lang": "en",
+  "title": "Digital divide",
+  "text": "Digital divide is inequitable access to and use of digital technology, encompassing four interrelated dimensions: motivational, material, skills, and usage access.\nThe digital divide worsens inequality in access to information and resources.\nAccording to 2026 data from the U.S. Census Bureau, a significant 'digital divide' persists, with over 15.8 million Americans lacking access to high-speed broadband.\nStudents from low-income households often face limited access to reliable internet and digital devices, which negatively affects their educational opportunities.\nIn the Information Age, people without access to the Internet and other technology are at a disadvantage, for they are less able to connect with others, find and apply for jobs, shop, and learn.\nPeople living in poverty, in insecure housing or who are homeless, elderly people, and those living in rural communities may have limited access to the Internet; in contrast, urban middle class people have easy access to the Internet. Another divide is between producers and consumers of Internet content, which could be a result of educational disparities. While social media use varies across age groups, a 2010 US study reported no racial divide.\n\n",
+  "url": "https://en.wikipedia.org/wiki/Digital_divide"
+ },
+ {
+  "source": "wikipedia",
+  "source_id": "Community",
+  "lang": "en",
+  "title": "Community",
+  "text": "A community is a social unit (a group of people) that shares one or more socially significant characteristics, such as place, norms, culture, religion, values, customs, or identity. Communities may share a sense of place situated in a given geographical area (e.g. a country, village, town, or neighborhood) or in virtual space through communication platforms. Durable good relations that extend beyond immediate genealogical ties also define a sense of community, important to people's identity, practice, and roles in social institutions such as family, home, work, government, society, or humanity at large. Although communities are usually small relative to personal social ties, \"community\" may also refer to large-group affiliations such as national communities, international communities, and virtual communities.\nIn terms of sociological categories, a community can seem like a sub-set of a social collectivity.\nIn developmental views, a community can emerge out of a collectivity.\nThe English-language word \"community\" derives from the Old French comuneté (Modern French: communauté), which comes from the Latin communitas \"community\", \"public spirit\" (from Latin communis, \"common\").\nHuman communities may have intent, belief, resources, preferences, needs, and risks in common, affecting the identity of the participants and their degree of cohesiveness.",
+  "url": "https://en.wikipedia.org/wiki/Community"
+ }
+]

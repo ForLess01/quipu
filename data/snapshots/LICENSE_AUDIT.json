@@ -1,0 +1,839 @@
+{
+  "audit_date": "2026-12-16",
+  "scope": "data/snapshots/*.json: Snapshot Fallback documents redistributed in a public repository",
+  "method": {
+    "CrossRef": "GET https://api.crossref.org/works/{doi}, field `license` (content-version != tdm)",
+    "LA_Referencia": "GET https://www.lareferencia.info/vufind/api/v1/record?id={id}&field[]=rawData, field `enr_license_l2_str_mv`",
+    "DOAJ": "GET https://doaj.org/api/articles/{id}, field `bibjson.license` (fallback `bibjson.journal.license`)",
+    "Wikipedia_Wikibooks": "CC BY-SA 4.0 by site license; each document keeps its original `url` for attribution",
+    "arXiv": "arXiv metadata, including abstracts, is distributed under CC0 1.0; each document keeps its abs `url`",
+    "ALICIA": "no documents: all 10 requests unavailable (timeouts, consistent with docs/12:24); no anti-bot bypass"
+  },
+  "policy": "Same as data/feature_store/LICENSE_AUDIT.json: keep only documents with an explicit Creative Commons license; remove the rest without replacement.",
+  "requests": {
+    "crossref": 196,
+    "doaj": 2,
+    "la_referencia": 34
+  },
+  "removed_count": 133,
+  "removed": [
+    {
+      "file": "automation_peru__en__crossref.json",
+      "source_id": "10.55131/jphd/2022/200211",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__en__crossref.json",
+      "source_id": "10.54216/ijns.240425",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__en__crossref.json",
+      "source_id": "10.54216/ijns.240426",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__en__crossref.json",
+      "source_id": "10.37791/2687-0649-2025-20-2-38-52",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__en__crossref.json",
+      "source_id": "10.1115/detc2005-84214",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__en__crossref.json",
+      "source_id": "10.1115/detc2005-85428",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__en__crossref.json",
+      "source_id": "10.2139/ssrn.6748319",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__en__crossref.json",
+      "source_id": "10.7591/cornell/9781501776991.003.0026",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__en__crossref.json",
+      "source_id": "10.54414/qtcu1059",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__en__crossref.json",
+      "source_id": "10.2139/ssrn.4356243",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__en__doaj.json",
+      "source_id": "c1bad988a108485098c39b2379746845",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__en__la_referencia.json",
+      "licenses": [],
+      "http": 200,
+      "source_id_sha256": "d76bc34b8f36cb7c78df79ae3b58a0dce6fb8a0d6af980b2e2bac66726e9ce63"
+    },
+    {
+      "file": "automation_peru__en__la_referencia.json",
+      "licenses": [],
+      "http": 200,
+      "source_id_sha256": "ba86e6302e95f0576893ccd8f4fb82ce63a5e48d6e4013decff67ed1df29d9eb"
+    },
+    {
+      "file": "automation_peru__en__la_referencia.json",
+      "licenses": [],
+      "http": 200,
+      "source_id_sha256": "6afd4a7caecc30c0ae89da174b6ae0a66cbae2e8bfbdbcec112d5bd208410243"
+    },
+    {
+      "file": "automation_peru__en__la_referencia.json",
+      "licenses": [],
+      "http": 200,
+      "source_id_sha256": "e4063387bf4d28802aa2db74ca43b162541cc72db801263fc2f548ba4b582cc8"
+    },
+    {
+      "file": "automation_peru__en__la_referencia.json",
+      "licenses": [],
+      "http": 200,
+      "source_id_sha256": "06bc251c4f3f4ed7dc0bba366d450ab4a94c0ee8903cc63e1bb7b79cde54a777"
+    },
+    {
+      "file": "automation_peru__en__la_referencia.json",
+      "licenses": [],
+      "http": 200,
+      "source_id_sha256": "66444d9ef1a114db900682b4cb5054eec6587833ace877baace09b6d442178ea"
+    },
+    {
+      "file": "automation_peru__en__la_referencia.json",
+      "licenses": [],
+      "http": 200,
+      "source_id_sha256": "27e881f2cce96d2f942cf473aa69cb0315f566077ec518f6f0eb2cd531e4b89a"
+    },
+    {
+      "file": "automation_peru__en__la_referencia.json",
+      "licenses": [],
+      "http": 200,
+      "source_id_sha256": "eae6e80b48d4f6b7a4446a53d44236d3a49894d8597ecef3b755f593e4ebaad7"
+    },
+    {
+      "file": "automation_peru__es__crossref.json",
+      "source_id": "10.33017/reveciperu2020.0002/",
+      "licenses": null,
+      "http": 404
+    },
+    {
+      "file": "automation_peru__es__crossref.json",
+      "source_id": "10.21142/ss-0602-2025-e133",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__es__crossref.json",
+      "source_id": "10.19083/tesis/673904",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__es__crossref.json",
+      "source_id": "10.33017/reveciperu2024.0016/",
+      "licenses": null,
+      "http": 404
+    },
+    {
+      "file": "automation_peru__es__crossref.json",
+      "source_id": "10.5821/dissertation-2117-93207",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__es__crossref.json",
+      "source_id": "10.56503/rimf/vol.2(2021)p.1-17",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__es__crossref.json",
+      "source_id": "10.21142/tm.2023.2948",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__es__crossref.json",
+      "source_id": "10.18800/9789972429835.015",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__es__crossref.json",
+      "source_id": "10.16925/2357-5891.2018.02.02",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__es__crossref.json",
+      "source_id": "10.21754/iecos.v18i0.1179",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__es__crossref.json",
+      "source_id": "10.18180/tecciencia.2020.29.2",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__es__crossref.json",
+      "source_id": "10.15332/s2027-3355.2014.0002.04",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__es__crossref.json",
+      "source_id": "10.26495/rtzh1810.125448",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__es__doaj.json",
+      "source_id": "a97a378cf3b348cf8767276d7ceac3f5",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "automation_peru__es__la_referencia.json",
+      "licenses": [],
+      "http": 200,
+      "source_id_sha256": "d65b55a407b2232fae817481baafcad94038b1182e8ed700cc02c660c0516809"
+    },
+    {
+      "file": "automation_peru__es__la_referencia.json",
+      "licenses": [],
+      "http": 200,
+      "source_id_sha256": "c25b05ec749959b260670d3c2261706bece174aeded7f4d489c7d02a8df36d0e"
+    },
+    {
+      "file": "automation_peru__es__la_referencia.json",
+      "licenses": [],
+      "http": 200,
+      "source_id_sha256": "a12ba9275dc7e2acf031efd6cff8e69a73463566cb647b565ffa85f64bce3cf7"
+    },
+    {
+      "file": "lake_titicaca_water__en__crossref.json",
+      "source_id": "10.5194/egusphere-egu23-11416",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__en__crossref.json",
+      "source_id": "10.56542/wi.jwempo.v2.i2.a11.2025",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__en__crossref.json",
+      "source_id": "10.56542/w.jwempo.v2.i2.a11.2025",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__en__crossref.json",
+      "source_id": "10.2139/ssrn.900485",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__en__crossref.json",
+      "source_id": "10.5194/egusphere-egu24-15301",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__en__crossref.json",
+      "source_id": "10.70675/790f5e80zbd41z4bf9zafabz4d3a375531c3",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__en__crossref.json",
+      "source_id": "10.2166/wqrj.1987.020",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__en__crossref.json",
+      "source_id": "10.5194/egusphere-egu24-14168",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__en__crossref.json",
+      "source_id": "10.53550/pr.2022.v41i01.025",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__en__crossref.json",
+      "source_id": "10.5194/egusphere-egu24-12006",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__es__crossref.json",
+      "source_id": "10.15741/revbio.13.e1949",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__es__crossref.json",
+      "source_id": "10.26512/rbb.v14iedsup.26349",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__es__crossref.json",
+      "source_id": "10.31391/fcwj1428.10",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__es__crossref.json",
+      "source_id": "10.11144/javeriana.10554.21188",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__es__crossref.json",
+      "source_id": "10.21142/tl.2024.3777",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__es__crossref.json",
+      "source_id": "10.15517/isucr.v14i28.12121",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__es__crossref.json",
+      "source_id": "10.29393/tmudec-104fn1ei104",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__es__crossref.json",
+      "source_id": "10.21142/tl.2021.2052",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__es__crossref.json",
+      "source_id": "10.11144/javeriana.10554.15002",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__es__crossref.json",
+      "source_id": "10.20937/rica.21126",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__es__crossref.json",
+      "source_id": "10.31381/paideiaxxi.v12i2.5093",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__es__crossref.json",
+      "source_id": "10.47190/rcsaw.v1i2.3",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__es__crossref.json",
+      "source_id": "10.17561/at.v1i2.1346",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__es__crossref.json",
+      "source_id": "10.30972/fac.310650",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "lake_titicaca_water__es__crossref.json",
+      "source_id": "10.20937/rica.55705",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__en__crossref.json",
+      "source_id": "10.32983/2222-0712-2025-3-312-320",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__en__crossref.json",
+      "source_id": "10.26634/jpr.5.1.14583",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__en__crossref.json",
+      "source_id": "10.67725/ist-africa.2026.ttqv2083",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__en__crossref.json",
+      "source_id": "10.12681/eadd/51942",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__en__crossref.json",
+      "source_id": "10.54254/2755-2721/92/20241706",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__en__crossref.json",
+      "source_id": "10.2139/ssrn.7288921",
+      "licenses": [
+        "https://www.uspto.gov/ip-policy/copyright-policy/copyright-basics"
+      ],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__en__crossref.json",
+      "source_id": "10.22541/essoar.171172075.57288251/v1",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__en__crossref.json",
+      "source_id": "10.70675/9379c20bzc687z4c07zaa9cz12b110517c4f",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__en__crossref.json",
+      "source_id": "10.54254/2753-8818/2025.dl27105",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__es__crossref.json",
+      "source_id": "10.26507/paper.2134",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__es__crossref.json",
+      "source_id": "10.26507/paper.3195",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__es__crossref.json",
+      "source_id": "10.26507/paper.5725",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__es__crossref.json",
+      "source_id": "10.52143/2346139x.808",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__es__crossref.json",
+      "source_id": "10.29035/redes.4.1.7",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__es__crossref.json",
+      "source_id": "10.52501/cc.231.06",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__es__crossref.json",
+      "source_id": "10.24254/cnib.21.62",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__es__crossref.json",
+      "source_id": "10.52278/5102",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__es__crossref.json",
+      "source_id": "10.52501/cc.231",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__es__crossref.json",
+      "source_id": "10.46377/dilemas.v14i1.5029",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__es__crossref.json",
+      "source_id": "10.53287/oape4421ar82c",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__es__crossref.json",
+      "source_id": "10.5771/9788410386976",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "offline_ml_education__es__crossref.json",
+      "source_id": "10.35196/rfm.2024.1.62",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__en__crossref.json",
+      "source_id": "10.17268/sci.agropecu.2026.001",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__en__crossref.json",
+      "source_id": "10.2139/ssrn.6647098",
+      "licenses": [
+        "https://www.uspto.gov/ip-policy/copyright-policy/copyright-basics"
+      ],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__en__crossref.json",
+      "source_id": "10.17268/sci.agropecu.2022.024",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__en__crossref.json",
+      "source_id": "10.1101/2024.06.10.598385",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__en__crossref.json",
+      "source_id": "10.12681/eadd/58619",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__en__crossref.json",
+      "source_id": "10.2139/ssrn.5228561",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__en__crossref.json",
+      "source_id": "10.31273/alternautas.v5i1.1071",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__en__crossref.json",
+      "source_id": "10.25163/agriculture.3110234",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__en__crossref.json",
+      "source_id": "10.55938/wlp.v1i2.103",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__en__crossref.json",
+      "source_id": "10.22214/ijraset.2025.66920",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__es__crossref.json",
+      "source_id": "10.53673/th.v6i3.624",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__es__crossref.json",
+      "source_id": "10.58493/habitat.book.2026.136",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__es__crossref.json",
+      "source_id": "10.58493/habitat.book.2025.136",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__es__crossref.json",
+      "source_id": "10.26507/paper.3411",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__es__crossref.json",
+      "source_id": "10.18273/revuin.v23n4-2024012",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__es__crossref.json",
+      "source_id": "10.52501/cc.379.01",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__es__crossref.json",
+      "source_id": "10.52501/cc.379.05",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__es__crossref.json",
+      "source_id": "10.20868/upm.thesis.89030",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__es__crossref.json",
+      "source_id": "10.24275/uama.10249.13606",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__es__crossref.json",
+      "source_id": "10.13043/dys.54.7",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "quinoa_frost_altiplano__es__crossref.json",
+      "source_id": "10.24054/16927125.v1.n1.2015.1647",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__en__crossref.json",
+      "source_id": "10.2172/1056748",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__en__crossref.json",
+      "source_id": "10.2172/1045732",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__en__crossref.json",
+      "source_id": "10.71443/9789349552517-01",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__en__crossref.json",
+      "source_id": "10.2172/1053501",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__en__crossref.json",
+      "source_id": "10.1002/est2.101",
+      "licenses": [
+        "http://onlinelibrary.wiley.com/termsAndConditions#vor"
+      ],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__en__crossref.json",
+      "source_id": "10.2172/1110458",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__en__crossref.json",
+      "source_id": "10.2172/1221414",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__en__crossref.json",
+      "source_id": "10.2172/1038318",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__en__crossref.json",
+      "source_id": "10.2172/1039698",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__en__crossref.json",
+      "source_id": "10.1115/omae2024-123989",
+      "licenses": [
+        "https://www.asme.org/publications-submissions/publishing-information/legal-policies"
+      ],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__en__crossref.json",
+      "source_id": "10.2172/1040623",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__en__crossref.json",
+      "source_id": "10.2172/1081387",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__en__crossref.json",
+      "source_id": "10.2172/1227799",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__en__crossref.json",
+      "source_id": "10.2172/1039803",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__en__crossref.json",
+      "source_id": "10.2172/1211576",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__en__crossref.json",
+      "source_id": "10.2172/1110456",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__en__crossref.json",
+      "source_id": "10.2172/1078066",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__en__crossref.json",
+      "source_id": "10.2172/1225927",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__es__crossref.json",
+      "source_id": "10.31381/paradigmas.v4i1.557",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__es__crossref.json",
+      "source_id": "10.15174/au.2021.3030",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__es__crossref.json",
+      "source_id": "10.37116/revistaenergia.v12.n1.2016.62",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__es__crossref.json",
+      "source_id": "10.20868/upm.thesis.96204",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__es__crossref.json",
+      "source_id": "10.48209/978-65-5417-468-8",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__es__crossref.json",
+      "source_id": "10.37116/revistaenergia.v7.n1.2011.211",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__es__crossref.json",
+      "source_id": "10.31381/paideia.v3i4.935",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__es__crossref.json",
+      "source_id": "10.24275/uama.6341.2023.09.20",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__es__crossref.json",
+      "source_id": "10.26507/paper.4244",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__es__crossref.json",
+      "source_id": "10.11144/javeriana.10554.1085",
+      "licenses": [],
+      "http": 200
+    },
+    {
+      "file": "solar_andes__es__la_referencia.json",
+      "licenses": [],
+      "http": 200,
+      "source_id_sha256": "47fc4ad0b67f5c47122a4acaf7f330fc5271aafccb12d1c5a38d53c772a8c220"
+    }
+  ],
+  "deleted_files": [
+    "automation_peru__en__doaj.json",
+    "automation_peru__es__doaj.json",
+    "solar_andes__es__la_referencia.json"
+  ],
+  "docs_kept_by_source": {
+    "arxiv": 100,
+    "crossref": 78,
+    "la_referencia": 26,
+    "wikibooks": 11,
+    "wikipedia": 137
+  }
+}

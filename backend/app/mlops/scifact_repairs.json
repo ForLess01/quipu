@@ -1,0 +1,56 @@
+{
+  "dataset": "BEIR/SciFact corpus.jsonl",
+  "corpus_sha256": "dec31c8182f3d744c7d2c09423756fd1d17cbef75808db13ba01cc0aab4d1ac6",
+  "note": "Upstream damage present identically in BEIR and the AllenAI SciFact release. Applied at load time; the raw file is never modified. 12207167 and 36271512 remain damaged (scanned-PDF OCR, no clean source).",
+  "repairs": [
+    {
+      "doc_id": "17415081",
+      "field": "text",
+      "find": "worldâ€™s",
+      "replace": "world’s",
+      "source": "deterministic cp1252->utf-8 round-trip of the damaged token"
+    },
+    {
+      "doc_id": "17415081",
+      "field": "text",
+      "find": "Indiaâ€™s",
+      "replace": "India’s",
+      "source": "deterministic cp1252->utf-8 round-trip of the damaged token"
+    },
+    {
+      "doc_id": "154549459",
+      "field": "text",
+      "find": "changesâ€”in",
+      "replace": "changes—in",
+      "source": "deterministic cp1252->utf-8 round-trip of the damaged token"
+    },
+    {
+      "doc_id": "14615911",
+      "field": "title",
+      "find": "Factor-�B",
+      "replace": "Factor-κB",
+      "source": "Semantic Scholar Graph API batch, fields=title,abstract (data/raw/scifact_s2/batch.json, 2026-12-16); title 'Nuclear Factor-κB Affects Tumor Progression ...'"
+    },
+    {
+      "doc_id": "18447487",
+      "field": "title",
+      "find": "Erythroid Cells �",
+      "replace": "Erythroid Cells",
+      "source": "Semantic Scholar Graph API batch, fields=title,abstract (data/raw/scifact_s2/batch.json, 2026-12-16); title ends '... Gene in Erythroid Cells'"
+    },
+    {
+      "doc_id": "15319019",
+      "field": "text",
+      "find": "(p ¼ 7.7 3 10 � 12 ).",
+      "replace": "(p = 7.7 × 10−12).",
+      "source": "Semantic Scholar Graph API batch, fields=title,abstract (data/raw/scifact_s2/batch.json, 2026-12-16); abstract fragment '(p = 7.7 × 10−12)'"
+    },
+    {
+      "doc_id": "11616424",
+      "field": "title",
+      "find": "Copyright � 1996",
+      "replace": "Copyright © 1996",
+      "source": "contextual edit: copyright sign in publisher boilerplate (U+FFFD also present in AllenAI release and Semantic Scholar)"
+    }
+  ]
+}

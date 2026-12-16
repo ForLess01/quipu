@@ -9,13 +9,13 @@
 | **Origen oficial** | Wikimedia Foundation Analytics — `https://dumps.wikimedia.org/other/clickstream/2026-11/` |
 | **Fecha de publicación del dump** | `03-Dec-2026` (correspondiente al tráfico real de noviembre 2026) |
 | **Archivos verificados** | `clickstream-eswiki-2026-11.tsv.gz` (**42.05 MB**) · `clickstream-enwiki-2026-11.tsv.gz` (**440.88 MB**) |
-| **Muestra descargada** | `try/offgrid_research/clickstream_es_50k.tsv` (primeras 50,000 filas de `eswiki`) |
+| **Dump completo descargado y auditado** | `data/cache/clickstream-eswiki-2026-11.tsv.gz` (**42.05 MB**, ignorado por Git) → subgrafo limpio en `data/feature_store/clickstream_es_2026_11.parquet` (**1.17 MB**, `60,209` aristas, verificado con SHA-256 en `data/feature_store/manifest.json`) |
 | **Autenticación** | Ninguna (descarga pública directa vía HTTPS) |
 | **Licencia** | **CC0 1.0 (Dominio Público)** — Wikimedia protege privacidad eliminando pares `(prev, curr)` con `n <= 10` clics mensuales |
 
 ---
 
-## 2. Esquema y perfil de la muestra (`eswiki`, 50,000 filas)
+## 2. Esquema y perfil del dump completo (`eswiki`, 3,030,701 filas auditadas)
 
 | Columna | Tipo | Descripción |
 |---|---|---|
@@ -24,17 +24,18 @@
 | `type` | enum | `link` (clic en hipervínculo interno entre dos artículos), `external` (entrada desde buscador/sitio externo), `other` (navegación no estándar/spoofed) |
 | `n` | int | Número total de transiciones registradas durante el mes (> 10) |
 
-**Distribución observada en las primeras 50,000 filas de `eswiki`:**
-- `external`: **42,847** (85.7%) — tráfico entrante desde buscadores/redes.
-- `link`: **7,104** (14.2%) — **transiciones internas reales artículo → artículo**.
-- `other`: **49** (0.1%).
+**Distribución real verificada sobre el archivo completo (`3,030,701` filas, `0` malformadas):**
+- `link`: **1,581,094** (`52.17%`) — **transiciones internas reales artículo → artículo** (a diferencia de las primeras 50k filas que estaban sesgadas hacia `external`).
+- `external`: **1,403,953** (`46.32%`) — tráfico entrante desde buscadores/redes.
+- `other`: **45,654** (`1.51%`).
+- **Aristas Perú / Altiplano / académicas encontradas:** **`12,209`** (preservadas al **100%** en el Feature Store).
 
 ---
 
-## 3. Cómo se integra en OFFGRID
+## 3. Cómo se integra en Quipu
 
 1. **Filtrado obligatorio `type == "link"`:** Las filas `external` solo miden popularidad global, no navegación encadenada. Para precarga predictiva se conservan exclusivamente filas con `type == "link"`.
-2. **Construcción de subgrafo liviano (Feature Store):** No se carga el archivo completo de 440 MB en el servidor de producción (Render tiene 512 MB RAM). Un script offline (`ml_pipelines/build_feature_store.py`) filtra el top-K de transiciones `link` para los dominios académicos y regionales (Perú, ingeniería, computación, ciencias) y lo serializa a Parquet comprimido (<5 MB).
+2. **Construcción de subgrafo estratificado (Feature Store):** No se trunca por `head(60000)` global (error detectado en auditoría que descartaba `11,856` de `12,209` aristas de Perú). El pipeline preserva el **100% (`12,209`)** de las aristas Perú/Altiplano/académicas + el top `48,000` general (`n >= 150`), serializado en `data/feature_store/clickstream_es_2026_11.parquet` (**1.17 MB**, `60,209` aristas).
 3. **Actualización mensual natural (MLOps):** Como Wikimedia publica un dump nuevo cada mes (`2026-07` … `2026-11`), Clickstream ofrece una narrativa real de **Continuous Training (CT)** con ventanas temporales auténticas.
 
 ---

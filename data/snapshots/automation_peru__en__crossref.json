@@ -1,0 +1,82 @@
+[
+ {
+  "source": "crossref",
+  "source_id": "10.20944/preprints202407.2444.v1",
+  "lang": "en",
+  "title": "ARIMA Models and Parallel Computing Applied to Anemia Diagnosis in Children Under 36 Months in Juninn Region, Peru",
+  "text": "This research explores the application of ARIMA (Autoregressive Integrated Moving Average) models and parallel computing techniques to analyze and forecast anemia diagnoses in children under 36 months in the Jun&iacute;n region of Peru. Using health data from 2023-2024, including insurance type, patient information, diagnosis dates, hemoglobin levels, and treatment details, we develop predictive models to understand trends and patterns in childhood anemia. The study aims to demonstrate the effectiveness of time series analysis and high-performance computing in addressing this critical public health issue. Results indicate improved forecasting accuracy and computational efficiency, potentially aiding in resource allocation and policy development for anemia prevention and treatment programs.",
+  "url": "https://doi.org/10.20944/preprints202407.2444.v1"
+ },
+ {
+  "source": "crossref",
+  "source_id": "10.15381/rpcs.v7i2.30664",
+  "lang": "en",
+  "title": "Frameworks, Modelos y Métodos Aplicados en la Automatización Robótica de Procesos: Una Revisión Sistemática (2019–2024)",
+  "text": "Today, organizations are improving their processes through Robotic Process Automation (RPA), which is a key technology in the digital transformation of companies. This study aims to conduct a systematic literature review from 2019 to 2024 to identify reference frameworks and models for Robotic Process Automation (RPA) projects, analyzing and comparing their characteristics and capabilities to facilitate optimal technology implementation. The study focuses on identifying approaches that maximize organizational benefits and determining scenarios where RPA implementation might not generate substantial value. The research explores and critically compares existing proposals, presenting frameworks and methodologies for the systematic selection and evaluation of tasks suitable for RPA automation. This work contributes to the growing body of knowledge on RPA implementation strategies and provides practical insights for organizations considering adopting this technology.",
+  "url": "https://doi.org/10.15381/rpcs.v7i2.30664"
+ },
+ {
+  "source": "crossref",
+  "source_id": "10.47982/jfde.2023.2.a2",
+  "lang": "en",
+  "title": "Automation process in data collection for representing façades in building models as part of the renovation process",
+  "text": "A key barrier in building-facade renovation processes is that, contrary to new designs, an initial building model where the design process is based rarely exists, and the technologies usually employed to create it (e.g., based on point cloud scanning) are costly or require modeling skills. This situation is a clear limitation, especially in early decision stages, where the level of detail required is not very high, and the analysis and studies to consider the renovation plan (e.g., simplified energy simulations and renovation potential, or estimation of the number, types, and dimensions of the prefabricated modules incorporating solar panels) highly depend on such digital models. This paper introduces a process that, based on freely available data such as open GIS sources (local Cadasters, OpenStreetMap…) and façade images, can semi-automatically generate the 3D building model of the existing conditions, and in a second step also suggests the prefabricated facades module layout for building upgrades. Additionally, no onsite visit is needed. When the upgrade is focused on the façade, a big opportunity is identified for generating the building model and a realistic representation of its envelope, only using online data sources as input. The process developed consists of a set of easy-to-use software tools that can be used independently or combined in a workflow, depending on the available data and starting conditions. Time saving is very clear and costs can be reduced.",
+  "url": "https://doi.org/10.47982/jfde.2023.2.a2"
+ },
+ {
+  "source": "crossref",
+  "source_id": "10.64972/jaat.2023v1.31",
+  "lang": "en",
+  "title": "Reinforcement Learning Models for Optimizing Emergency Resource Dispatch Strategies: A Review",
+  "text": "With socioeconomic development, emergency resource dispatch plays a critical role in responding to sudden incidents. As an emerging machine learning technique, reinforcement learning offers new avenues for optimizing emergency resource dispatch strategies. This paper systematically reviews reinforcement learning models for optimizing emergency resource dispatch strategies. It first delves into the theoretical foundations of reinforcement learning, including Markov decision processes and the core concepts of reinforcement learning algorithms. Subsequently, relevant models are categorized and reviewed based on two dimensions: reinforcement learning algorithm types and characteristics of emergency resource dispatch problems. Furthermore, key influencing factors of reinforcement learning models in emergency resource dispatch are analyzed, such as state space design, action space definition, reward function design, and environment modeling. Current challenges and future development directions are identified, aiming to provide references for further research.",
+  "url": "https://doi.org/10.64972/jaat.2023v1.31"
+ },
+ {
+  "source": "crossref",
+  "source_id": "10.3390/app16010368",
+  "lang": "en",
+  "title": "Retrieval-Augmented Generation (RAG) and Large Language Models (LLMs) for Enterprise Knowledge Management and Document Automation: A Systematic Literature Review",
+  "text": "The integration of Retrieval-Augmented Generation (RAG) with Large Language Models (LLMs) is rapidly transforming enterprise knowledge management, yet a comprehensive understanding of their deployment in real-world workflows remains limited. This study presents a systematic literature review (SLR) analyzing 63 high-quality primary studies selected after rigorous screening to evaluate how these technologies address practical enterprise challenges. We formulated nine research questions targeting platforms, datasets, algorithms, and validation metrics to map the current landscape. Our findings reveal that enterprise adoption is largely in the experimental phase: 63.6% of implementations utilize GPT based models, and 80.5% rely on standard retrieval frameworks such as FAISS or Elasticsearch. Critically, this review identifies a significant ‘lab-to-market’ gap; while retrieval and classification sub-tasks frequently employ academic validation methods like k-fold cross-validation (93.6%), generative evaluation predominantly relies on static hold-out sets due to computational constraints. Furthermore, fewer than 15% of studies address real-time integration challenges required for production scale deployment. By systematically mapping these disparities, this study offers a data-driven perspective and a strategic roadmap for bridging the gap between academic prototypes and robust enterprise applications.",
+  "url": "https://doi.org/10.3390/app16010368"
+ },
+ {
+  "source": "crossref",
+  "source_id": "10.3390/app13053051",
+  "lang": "en",
+  "title": "Data-Intensive Inventory Forecasting with Artificial Intelligence Models for Cross-Border E-Commerce Service Automation",
+  "text": "Building an adaptative, flexible, resilient, and reliable inventory management system provides a reliable supply of cross-border e-commerce commodities, enhances supply chain members with a flow of products, fulfills ever-changing customer requirements, and enables e-commerce service automation. This study uses an e-commerce company as a case study to collect intensive inventory data. The key process of the AI approach for an intensive data forecasting framework is constructed. The study shows that the AI model’s optimization process needs to be combined with the problems of specific companies and information for analysis and optimization. The study provides optimization suggestions and highlights the key processes of the AI-predicting inventory model. The XGBoost method demonstrates the best performance in terms of accuracy (RMSE = 46.64%) and reasonable computation time (9 min 13 s). This research can be generalized and used as a useful basis for further implementing algorithms in other e-commerce enterprises. In doing so, this study highlights the current trend of logistics 4.0 solutions via the adoption of robust data-intensive inventory forecasting with artificial intelligence models for cross-border e-commerce service automation. As expected, the research findings improve the alleviation of the bullwhip impact and sustainable supply chain development. E-commerce enterprises may provide a better plan for their inventory management so as to minimize excess inventory or stock-outs, and improve their sales strategies and promotional and marketing activities.",
+  "url": "https://doi.org/10.3390/app13053051"
+ },
+ {
+  "source": "crossref",
+  "source_id": "10.64972/jaat.2024v2.267p12e:149-163",
+  "lang": "en",
+  "title": "Application of Genetic Algorithms in Hyperparameter Tuning of Large-Scale Machine Learning Models",
+  "text": "Hyperparameter tuning is a system problem that requires multiple accelerators to be used for an extended period to perform single model evaluation, and the search space includes continuous, discrete, and conditional choices. This paper presents a budget-aware genetic algorithm for large-scale machine learning models and integrates typed chromosome repair, asynchronous multi-fidelity evaluation, uncertainty-adjusted fitness, adaptive mutation, and stagnation-triggered diversity recovery. Random search, Bayesian optimization, Hyperband and a traditional genetic algorithm were used as baselines to compare the results obtained by gradient-boosted trees, a transformer text classifier and a graph neural network under the same compute budget. The mean normalised validation quality of the three workloads in the proposed method reached 0.913, compared with 0.889 for Bayesian optimization and 0.881 for Hyperband. Reduced accelerator-hour consumption by 31.6% compared with the conventional genetic algorithm and shortened wall-clock search time by 27.4% through asynchronous scheduling. The probability of an infeasible configuration after typed repair dropped to 1.7%, and the median quality loss caused by low-fidelity screening was still less than 0.6 percentage points. Based on ablation results, multi-fidelity promotion achieved the largest cost reduction, and adaptive diversity control prevented early convergence in conditional subspaces. Therefore, under the assumption that evolutionary operators, fidelity allocation and cluster scheduling are designed as a single optimization system, genetic search can still be applied to optimize expensive-model tuning.",
+  "url": "https://doi.org/10.64972/jaat.2024v2.267p12e:149-163"
+ },
+ {
+  "source": "crossref",
+  "source_id": "10.17268/sel.mat.2025.01.16",
+  "lang": "en",
+  "title": "La matemática aplicada, su importancia en desarrollarla en el Perú",
+  "text": "The objective of this article is to contribute with some ideas and proposals with the purpose of further developing the study and research in our country of this area of mathematics, given the historical background of how, thanks to it, many countries have achieved their technological development and in this way with the well-being of the respective society.",
+  "url": "https://doi.org/10.17268/sel.mat.2025.01.16"
+ },
+ {
+  "source": "crossref",
+  "source_id": "10.3390/app16084043",
+  "lang": "en",
+  "title": "Scenario-Adaptive Multi-Objective Optimization for Post-Earthquake Shelter Planning in Lima, Peru",
+  "text": "Urban seismic vulnerability poses severe challenges for disaster preparedness in Lima, Peru, where a long-standing seismic gap increases risk to a metropolitan population of approximately ten million residents. This study presents an adaptive multi-objective optimization framework that dynamically adjusts shelter allocation priorities across earthquake intensity scenarios. The methodology integrates spatial data on population distribution, infrastructure vulnerability, and seismic hazard zones to optimize three competing objectives through the NSGA-III algorithm: inter-shelter spacing, population coverage, and safety. Model parameters were calibrated using controlled synthetic scenarios and subsequently validated with real-world data from Lima. Under the high-impact scenario used by the Municipality of Lima, the official set of 356 designated shelters was compared with an optimized configuration selected from 5855 potential sites under identical hazard and demand conditions. The optimized solution increased population coverage by 66.82% and reduced the average distance to critical resources by 24.55%, while reducing service gaps in peripheral districts. Scenario-adaptive optimization improved the robustness of shelter planning by producing configurations that were better aligned with operational priorities as hazard severity escalated, supporting more equitable access in a resource-constrained urban context. This research contributes an evidence-based decision-support tool for emergency management, translating multi-objective trade-offs into actionable shelter layouts for Lima.",
+  "url": "https://doi.org/10.3390/app16084043"
+ },
+ {
+  "source": "crossref",
+  "source_id": "10.2478/amns-2024-1484",
+  "lang": "en",
+  "title": "Application and Performance Analysis of Deep Learning Models in Power Dispatching Automation",
+  "text": "Abstract Amidst the swift advancement of smart grid technology, traditional power dispatching methods have become inadequate in addressing escalating power needs and intricate system management prerequisites. By incorporating a deep learning model, we have refined these methods, facilitating data-driven dispatching decisions and optimizing power resource allocation and dispatching efficiency. Our experimental outcomes reveal that the Long Short-Term Memory network (LSTM) excels in handling intricate time series data, boasting superior accuracy and convergence rates compared to the Recurrent Neural Network (RNN) and Convolutional Neural Network (CNN). Detailed performance evaluations confirm LSTM’s proficiency in capturing long-term dependencies and processing time series traits inherent in power dispatching data. Furthermore, a 10-fold cross-validation underscores the LSTM model’s stability and generalizability. In essence, this study concludes that in the realm of power dispatching automation, the LSTM deep learning model demonstrates remarkable effectiveness and holds vast potential, anticipating crucial support for the reliable operation and optimal dispatching of the electrical power system (EPS).",
+  "url": "https://doi.org/10.2478/amns-2024-1484"
+ }
+]

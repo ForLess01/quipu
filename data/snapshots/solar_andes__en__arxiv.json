@@ -1,0 +1,162 @@
+[
+ {
+  "source": "arxiv",
+  "source_id": "2306.13552v2",
+  "lang": "en",
+  "title": "Techno-economic analysis of renewable energy generation at the South Pole",
+  "text": "Transitioning from fossil-fuel power generation to renewable energy generation and energy storage in remote locations has the potential to reduce both carbon emissions and cost. This study presents a techno-economic analysis for implementation of a hybrid renewable energy system at the South Pole in Antarctica, which currently hosts several high-energy physics experiments with nontrivial power needs. A tailored model of resource availability and economics for solar photovoltaics, wind turbine generators, lithium-ion energy storage, and long-duration energy storage at this site is explored in different combinations with and without existing diesel energy generation. The Renewable Energy Integration and Optimization (REopt) platform is used to determine the optimal system component sizing and the associated system economics and environmental benefit. We find that the least-cost system includes all three energy generation sources and lithium-ion energy storage. For an example steady-state load of 170 kW, this hybrid system includes 180 kW-DC of photovoltaic panels, 570 kW of wind turbines, and a 3.4 MWh lithium-ion battery energy storage system. This system reduces diesel consumption by 95% compared to an all-diesel configuration, resulting in approximately 1200 metric tons of carbon footprint avoided annually. Over the course of a 15-year analysis period the reduced diesel usage leads to a net savings of 57 million United States dollars, with a time to payback of approximately two years. All the scenarios modeled show that the transition to renewables is highly cost effective under the unique economics and constraints of this extremely remote site.",
+  "url": "http://arxiv.org/abs/2306.13552v2"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2008.12554v2",
+  "lang": "en",
+  "title": "An analysis of transverse momentum spectra of various jets produced in high energy collisions",
+  "text": "With the framework of the multi-source thermal model, we analyze the experimental transverse momentum spectra of various jets produced in different collisions at high energies. Two energy sources, a projectile participant quark and a target participant quark, are considered. Each energy source (each participant quark) is assumed to contribute to the transverse momentum distribution to be the TP-like function, i.e. a revised Tsallis--Pareto-type function. The contribution of the two participant quarks to the transverse momentum distribution is then the convolution of two TP-like functions. The model distribution can be used to fit the experimental spectra measured by different collaborations. The related parameters such as the entropy index-related, effective temperature, and revised index are then obtained. The trends of these parameters are useful to understand the characteristic of high energy collisions.",
+  "url": "http://arxiv.org/abs/2008.12554v2"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2410.20945v3",
+  "lang": "en",
+  "title": "On Extracting Thermal Parameters and Scenario in High-Energy Collisions",
+  "text": "In this minireview article, we examine the inconsistent results of thermal parameters derived from various models in high-energy collisions. Through a comprehensive literature review and based on the average transverse momentum or the root-mean-square transverse momentum, we propose model-independent parameters to address these inconsistencies. The relevant parameters include: the initial temperature, the effective temperature, the kinetic freeze-out temperature, and the average transverse velocity. Our findings indicate that these four parameters are larger in central collisions, within central rapidity regions, at higher energies, and in larger collision systems. As collision energy increases, excitation functions for all four parameters rise rapidly (slowly) within ranges below (above) approximately 7.7 GeV. At higher energies (>39) GeV, fluctuations occur in trends for these excitation functions, with only slight changes observed in their growth rates. Additionally, this work reveals a mass-dependent multi-temperature scenario pertaining to both initial states and kinetic freeze-out processes.",
+  "url": "http://arxiv.org/abs/2410.20945v3"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2412.01467v3",
+  "lang": "en",
+  "title": "On the Square Speed of Sound in High-Energy Collisions: Range of Values and How to Understand It",
+  "text": "After reviewing the sound speeds in various forms and conditions of matter, we investigate the sound speed of hadronic matter that has decoupled from the hot and dense system formed during high-energy collisions. We comprehensively consider factors such as energy loss of the incident beam, rapidity shift of leading nucleons, and the Landau hydrodynamic model for hadron production. The sound speed is related to the width or standard deviation of the Gaussian rapidity distribution of hadrons. The extracted square speed of sound lies within a range from 0 to 1/3 in most cases. For scenarios exceeding this limit, we also provide an explanation.",
+  "url": "http://arxiv.org/abs/2412.01467v3"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "1911.07419v2",
+  "lang": "en",
+  "title": "Excitation functions of related parameters from transverse momentum (mass) spectra in high energy collisions",
+  "text": "Transverse momentum (mass) spectra of positively and negatively charged pions, positively and negatively charged kaons, protons and antiprotons produced at mid-(pseudo)rapidity in various collisions at high energies are analyzed in this work. The experimental data measured in central gold-gold, central lead-lead, and inelastic proton-proton collisions by several international collaborations are studied. The (two-component) standard distribution is used to fit the data and extract the excitation function of effective temperature. Then, the excitation functions of kinetic freeze-out temperature, transverse flow velocity, and initial temperature are obtained. In the considered collisions, the four parameters increase with the increase of collision energy in general, and the kinetic freeze-out temperature appears the trend of saturation at the top Relativistic Heavy Ion Collider and the Large Hadron Collider.",
+  "url": "http://arxiv.org/abs/1911.07419v2"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2209.03894v2",
+  "lang": "en",
+  "title": "Random statistical analysis of transverse momentum spectra of strange particles and dependence of related parameters on centrality in high energy collisions at the LHC",
+  "text": "We have studied the transverse momentum ($p_T$) spectra of the final-state strange particles, including $K^{\\pm}$, $φ$, $\\itΞ$, and $\\itΩ$, produced in high energy lead-lead (Pb-Pb), proton-lead ($p$-Pb), xenon-xenon (Xe-Xe) collisions at the Large Hadron Collider (LHC). Taking into account the contribution of multi-quark composition, whose probability density distribution is described by the modified Tsallis-Pareto-type function, we simulate the $p_T$ spectra of the final-state strange particles by a Monte Carlo method, which is shown to be in good agreement with the experimental data in most the cases. The kinetic freeze-out parameters are obtained. The present method provides a new tool for studying the spectra of various particles produced in high energy collisions, reflecting more realistically the collision process, which is of great significance to study the formation and properties of the produced particles.",
+  "url": "http://arxiv.org/abs/2209.03894v2"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2408.02330v1",
+  "lang": "en",
+  "title": "SEP environment in the inner heliosphere from Solar Orbiter and Parker Solar Probe",
+  "text": "The Sun drives a supersonic wind which inflates a giant plasma bubble in our very local interstellar neighborhood, the heliosphere. It is bathed in an extremely variable background of energetic ions and electrons which originate from a number of sources. Solar energetic particles (SEPs) are accelerated in the vicinity of the Sun, whereas shocks driven by solar disturbances are observed to accelerate energetic storm particles (ESPs). Moreover, a dilute population with a distinct composition forms the anomalous cosmic rays (ACRs) which are of a mixed interstellar-heliospheric origin. Particles are also accelerated at planetary bow shocks. We will present recent observations of energetic particles by Solar Orbiter and Parker Solar Probe, as well as other spacecraft that allow us to study the acceleration and transport of energetic particles at multiple locations in the inner heliosphere.",
+  "url": "http://arxiv.org/abs/2408.02330v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2512.03702v3",
+  "lang": "en",
+  "title": "Trapped fireshell (halo) of photons and pairs around black-hole horizon: source for ultra-high-energy particles",
+  "text": "We study the Compton-rocket effect of strong radiation force accelerating electrons in an opaque fireshell (or fire spot) of dense photons and electron-positron pairs, whose temperature is spatially inhomogeneous and exceeds the electron mass. We find the possibility of the charged-particle acceleration and the avalanche runaway process, leading to a non-trivial probability of ultra-high-energy (UHE) electrons and protons, which subsequently produce very-high-energy (VHE) photons and neutrinos. In a simplified one-dimensional model, we qualitatively show such peculiar dynamics using the fireball, Gamma-Ray Burst central engine, whose inner part inflows and forms a gravitationally trapped fireshell (halo) around the horizon of a black hole. The fireshell is metastable, cooling via UHE particle emissions and blackbody radiation. We calculate the UHE particle luminosity varying in time, and discuss the peculiar features of such produced UHE particles, which lead to VHE particles, in connection with possible numerical simulations, observations and experiments.",
+  "url": "http://arxiv.org/abs/2512.03702v3"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "1909.13235v5",
+  "lang": "en",
+  "title": "A new description of transverse momentum spectra of identified particles produced in proton-proton collisions at high energies",
+  "text": "The transverse momentum spectra of identified particles produced in high energy proton-proton ($p+p$) collisions are empirically described by a new method with the framework of participant quark model or the multisource model at the quark level, in which the source itself is exactly the participant quark. Each participant (constituent) quark contributes to the transverse momentum spectrum, which is described by the TP-like function, a revised Tsallis--Pareto-type function. The transverse momentum spectrum of the hadron is the convolution of two or more TP-like functions. For a lepton, the transverse momentum spectrum is the convolution of two TP-like functions due to two participant quarks, e.g. projectile and target quarks, taking part in the collisions. A discussed theoretical approach seems to describe the $p+p$ collisions data at center-of-mass energy $\\sqrt{s}=200$ GeV, 2.76 TeV, and 13 TeV very well.",
+  "url": "http://arxiv.org/abs/1909.13235v5"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "1505.07071v2",
+  "lang": "en",
+  "title": "The climatological relationships between wind and solar energy supply in Britain",
+  "text": "We use reanalysis data to investigate the daily co-variability of wind and solar irradiance in Britain, and its implications for renewable energy supply balancing. The joint distribution of daily-mean wind speeds and irradiances shows that irradiance has a much stronger seasonal cycle than wind, due to the rotational tilt of the Earth. Irradiance is weakly anticorrelated with wind speed throughout the year ($-0.4 \\lesssim ρ\\lesssim -0.2$): there is a weak tendency for windy days to be cloudier. This is particularly true in Atlantic-facing regions (western Scotland, south-west England). The east coast of Britain has the weakest anticorrelation, particularly in winter, primarily associated with a relative increase in the frequency of clear-but-windy days. We also consider the variability in total power output from onshore wind turbines and solar photovoltaic panels. In all months, daily variability in total power is always reduced by incorporating solar capacity. The scenario with the least seasonal variability is approximately 70%-solar to 30%-wind. This work emphasises the importance of considering the full distribution of daily behaviour rather than relying on long-term average relationships or correlations. In particular, the anticorrelation between wind and solar power in Britain cannot solely be relied upon to produce a well-balanced energy supply.",
+  "url": "http://arxiv.org/abs/1505.07071v2"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2111.13433v2",
+  "lang": "en",
+  "title": "Multi-Source Thermal Model Describing Transverse Momentum Spectra of Final-State Particles in High Energy Collisions",
+  "text": "In this mini review article, the transverse momentum spectra of final-state particles produced in high energy hadron-hadron, hadron-nucleus, and nucleus-nucleus collisions described by the multi-source thermal model at the quark or parton level is summarized. In the model, the participant or contributor quarks or partons are considered to contribute together to the transverse momentum distribution of final-state particles with different modes of contributions. The concrete mode of contribution is generally determined by the difference of azimuthal angles of contributor partons in their emissions.",
+  "url": "http://arxiv.org/abs/2111.13433v2"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2509.07585v1",
+  "lang": "en",
+  "title": "Particle Collisions & Quantum Entanglement in High-Energy Collisions",
+  "text": "The exploration of fundamental quantum phenomena, such as entanglement and Bell inequality violations$-$extensively studied in low-energy regimes$-$has recently extended to high-energy particle collisions. Experimentally, Bell inequality violations, which challenge Einstein's principle of local realism, were first observed in low-energy entangled photon systems by A. Aspect, J. F. Clauser, and A. Zeilinger, earning them the 2022 Nobel Prize in Physics. Particle colliders provide a novel setting for probing quantum information theory, operating at energies over ten orders of magnitude higher than previous experiments and in the presence of electroweak and strong interactions. Additionally, collider detectors offer unique advantages for quantum state reconstruction via quantum state tomography. This book chapter reviews key theoretical and experimental advancements in this emerging field, highlighting its challenges, objectives, and potential impact on both quantum information theory and high-energy physics.",
+  "url": "http://arxiv.org/abs/2509.07585v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2209.10689v1",
+  "lang": "en",
+  "title": "The Effects of Electronic and Photonic Coupling on the Performance of a Photothermionic-Photovoltaic Hybrid Solar Device",
+  "text": "This work presents a detailed analysis of the photothermionic-photovoltaic hybrid solar device. The electrons in this hybrid device gain energy from both the solar photons and thermophotons generated within the device, and hence the device has the potential to offer a voltage boost compared to individual photothermionic or photovoltaic devices. We show that the gap size between the photothermionic emitter and the photovoltaic collector crucially affects the device performance due to the strong dependence of the electronic and photonic coupling strengths on this gap size. We also investigate how the current matching constraint between the thermionic and photovoltaic stages can affect the hybrid solar device performance by studying different hybrid device configurations. Moreover, the hybrid devices are compared with the single photothermionic solar device with a metallic collector. Interestingly, we observe that the addition of a photovoltaic stage meant to enable the hybrid device to capture the entire terrestrial solar spectrum does not necessarily lead to higher overall conversion efficiency.",
+  "url": "http://arxiv.org/abs/2209.10689v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2101.08019v2",
+  "lang": "en",
+  "title": "UMG silicon for solar PV: from defects detection to PV module degradation",
+  "text": "Upgraded metallurgical grade silicon (UMG-Si) for photovoltaic (PV) solar applications has been manufactured through the metallurgical route by means of the process developed by Ferrosolar. In an ambitious mass production test, performed in commercial solar cells and modules production lines, the silicon was proven to be appropriate for photovoltaics applications (Fornies et al., 2019 Mass production test of solar cells and modules made of 100% umg silicon. 20.76% record efficiency. Energies 12), reaching, in a conventional production line, up to 20.76% of solar cell efficiency with multicrystalline cells made of 100% UMG silicon. In this paper we present more results from the mentioned massive test. Defect engineering is being applied to improve the bulk lifetime of the UMG wafers and to guide in the identification of the limiting defects in the material. Moreover, the modules produced with 100% UMG silicon solar cells were installed together with the modules produced in the same production line with polysilicon material to assess the degradation of the UMG silicon when compared to polysilicon. After 24 months of outdoor PV generation, the degradation, in terms of Performance Ratio at 25C (25PR) diminution, has been the same for both types of modules. Additionally, a Life Cycle Assessment (LCA) has been performed for this UMG silicon and state-of-the-art Siemens polysilicon to compare the environmental impact of both silicon feedstocks. The results presented in this paper; chemical analysis of wafers, defect engineering, low degradation, average efficiency and environmental assessment, lead to a complete study of UMG silicon, confirming its potential to be used as raw material for PV applications.",
+  "url": "http://arxiv.org/abs/2101.08019v2"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "1909.10715v2",
+  "lang": "en",
+  "title": "Development of a method for determining the search window for solar flare neutrinos",
+  "text": "Neutrinos generated during solar flares remain elusive. However, after $50$ years of discussion and search, the potential knowledge unleashed by their discovery keeps the search crucial. Neutrinos associated with solar flares provide information on otherwise poorly known particle acceleration mechanisms during solar flare. For neutrino detectors, the separation between atmospheric neutrinos and solar flare neutrinos is technically encumbered by an energy band overlap. To improve differentiation from background neutrinos, we developed a method to determine the temporal search window for neutrino production during solar flares. Our method is based on data recorded by solar satellites, such as Geostationary Operational Environmental Satellite (GOES), Reuven Ramaty High Energy Solar Spectroscopic Imager (RHESSI), and GEOTAIL. In this study, we selected 23 solar flares above the X5.0 class that occurred between 1996 and 2018. We analyzed the light curves of soft X-rays, hard X-rays, $γ$-rays, line $γ$-rays from neutron capture as well as the derivative of soft X-rays. The average search windows are determined as follows: $4,178$ s for soft X-ray, $700$ s for derivative of soft X-ray, $944$ s for hard X-ray ($100$-$800$ keV), $1,586$ s for line $γ$-ray from neutron captures, and $776$ s for hard X-ray (above $50$ keV). This method allows neutrino detectors to improve their sensitivity to solar flare neutrinos.",
+  "url": "http://arxiv.org/abs/1909.10715v2"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "astro-ph/0510346v1",
+  "lang": "en",
+  "title": "The Dark Energy Survey",
+  "text": "We describe the Dark Energy Survey (DES), a proposed optical-near infrared survey of 5000 sq. deg of the South Galactic Cap to ~24th magnitude in SDSS griz, that would use a new 3 sq. deg CCD camera to be mounted on the Blanco 4-m telescope at Cerro Telolo Inter-American Observatory (CTIO). The survey data will allow us to measure the dark energy and dark matter densities and the dark energy equation of state through four independent methods: galaxy clusters, weak gravitational lensing tomography, galaxy angular clustering, and supernova distances. These methods are doubly complementary: they constrain different combinations of cosmological model parameters and are subject to different systematic errors. By deriving the four sets of measurements from the same data set with a common analysis framework, we will obtain important cross checks of the systematic errors and thereby make a substantial and robust advance in the precision of dark energy measurements.",
+  "url": "http://arxiv.org/abs/astro-ph/0510346v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2506.13022v2",
+  "lang": "en",
+  "title": "The Properties of Non-Potential Magnetic Field Parameters in a Super-Active Region with Complex Structures and Strong Solar Flares",
+  "text": "In this study, the non-potential magnetic field parameters of active region NOAA 9077 are investigated; this AR experienced a super-strong X5.7 solar flare. Using advanced extrapolation techniques, the 3D magnetic field structure from vector magnetograms is obtained from the Solar Magnetic Field Telescope (SMFT) at Huairou Solar Observing Station (HSOS). Then various non-potential parameters are calculated, including current density, shear angle, quasi-separatrix layers (QSLs), twist, and field line helicity. By analyzing the spatial and temporal distributions of these parameters, we aim to shed light on the relationship between magnetic field properties and solar flare occurrence. Our findings reveal that high twist and complex magnetic field configurations are prevalent before flares, while these features tend to weaken after the eruption. Additionally, we observe decreases in helicity and free energy after the flare, while the free energy peaks approximately 1.5 days prior to the onset of the flare. Furthermore, we investigate the distribution of quasi-separatrix layers and twist, finding high degrees of complexity before flares. Multiple patterns of high current density regions suggest unstable magnetic structures prone to flaring, coinciding with shear angle distribution. Relative field line helicity patterns exhibit distinct characteristics compared to current density, concentrating before flares and diverging afterward. Overall, our results highlight the contrasting nature of current density and relative field line helicity patterns in relation to solar flares, in addition to the aforementioned feature in the set of commonly derived non-potential parameters for this particular event.",
+  "url": "http://arxiv.org/abs/2506.13022v2"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2102.02429v2",
+  "lang": "en",
+  "title": "Upflows in the upper solar atmosphere",
+  "text": "Spectroscopic observations at extreme and far ultraviolet wavelengths have revealed systematic upflows in the solar transition region and corona. These upflows are best seen in the network structures of the quiet Sun and coronal holes, boundaries of active regions, and dimming regions associated with coronal mass ejections. They have been intensively studied in the past two decades because they are highly likely to be closely related to the formation of the solar wind and heating of the upper solar atmosphere. We present an overview of the characteristics of these upflows, introduce their possible formation mechanisms, and discuss their potential roles in the mass and energy transport in the solar atmosphere. Though past investigations have greatly improved our understanding of these upflows, they have left us with several outstanding questions and unresolved issues that should be addressed in the future. New observations from the Solar Orbiter mission, the Daniel K. Inouye Solar Telescope and the Parker Solar Probe will likely provide critical information to advance our understanding of the generation, propagation and energization of these upflows.",
+  "url": "http://arxiv.org/abs/2102.02429v2"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2607.03098v1",
+  "lang": "en",
+  "title": "Integrating Power Electronics-based Energy Storages to Power Systems: A Review on Dynamic Modeling, Analysis, and Future Challenges",
+  "text": "The integration of power electronics-based energy storage systems (PEESs) into power systems introduces potential instabilities. This study reviews efforts in dynamic analysis of both AC and DC power systems integrated with PEESs, covering dynamic modeling, analysis methods, and potential instability risks. Major conclusions are drawn as: 1) Simplified models of PEESs have been widely used for dynamic analysis of power systems. However, it may cause \"error aggregation\" as the scale of PEESs increases, leading to mistakes in results, which induces significant concerns. 2) Traditional stability mechanism analysis methods remain effective for single grid-connected PEES and large-scale PEESs with parallel and series connections. However, they are inadequate for PEESs with distributed connections. To fill in this gap, an idea of mechanism analysis based on \"dynamic reconstruction\" is proposed. 3) Potential instability risks caused by PEESs integration may differ from those caused by renewable energy integration due to differences in functional controls and bidirectional power flow. However, comprehensive investigations in this regard are lacking and require significant attention. To ensure the stable operation of power systems with increasing integration of PEESs, significant challenges are summarized in the end, providing inspirations for future studies.",
+  "url": "http://arxiv.org/abs/2607.03098v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "1801.05840v2",
+  "lang": "en",
+  "title": "The \"FIP Effect\" and the Origins of Solar Energetic Particles and of the Solar Wind",
+  "text": "We find that the element abundances in solar energetic particles (SEPs) and in the slow solar wind (SSW), relative to those in the photosphere, show different patterns as a function of the first ionization potential (FIP) of the elements. Generally, the SEP and SSW abundances reflect abundance samples of the solar corona, where low-FIP elements, ionized in the chromosphere, are more efficiently conveyed upward to the corona than high-FIP elements that are initially neutral atoms. Abundances of the elements, especially C, P, and S show a crossover from low to high FIP at ~10 eV in the SEPs but ~14 eV for the solar wind. Naively this seems to suggest cooler plasma from sunspots beneath active regions. More likely, if the ponderomotive force of Alfvén waves preferentially conveys low-FIP ions into the corona, the source plasma that eventually will be shock-accelerated as SEPs originates in magnetic structures where Alfvén waves resonate with the loop length on closed magnetic field lines. This concentrates FIP fractionation near the top of the chromosphere. Meanwhile, the source of the SSW may lie near the base of diverging open-field lines surrounding, but outside of, active regions, where such resonance does not exist, allowing fractionation throughout the chromosphere. We also find that energetic particles accelerated from the solar wind itself by shock waves at corotating interaction regions (CIRs), generally beyond 1 AU, confirm the FIP pattern of the solar wind.",
+  "url": "http://arxiv.org/abs/1801.05840v2"
+ }
+]

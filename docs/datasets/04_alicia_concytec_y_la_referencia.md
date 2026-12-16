@@ -10,7 +10,10 @@
 | **ALICIA – Consulta UNA Puno** | `https://alicia.concytec.gob.pe/vufind/api/v1/search?lookfor=Universidad+Nacional+del+Altiplano+machine+learning&limit=3&field[]=id&field[]=title&field[]=institutions&field[]=urls&field[]=summary` | **`200 OK`** | **`0.37 s`** | **32** tesis de UNA Puno (`RNAP_...`) |
 | **LA Referencia (Red LatAm)** | `https://www.lareferencia.info/vufind/api/v1/search?lookfor=automatizacion+peru&limit=3` | **`200 OK`** | **`1.08 s`** | **48** registros regionales |
 
-Muestras guardadas en `try/offgrid_research/sample_alicia.json`, `try/offgrid_research/sample_alicia_rich.json` y `try/offgrid_research/api_probes_loop2.json`.
+Muestras cosechadas y auditadas en `data/feature_store/academic_seed_corpus.parquet` (`22` registros limpios de `LA Referencia`, mediana `256` palabras) y `data/feature_store/DATA_QUALITY_REPORT.json`.
+
+> [!WARNING]
+> **Inestabilidad intermitente verificada en vivo en ALICIA–CONCYTEC (15-Dic-2026):** Aunque `alicia.concytec.gob.pe` respondió `200 OK` en `0.34 s` a las `16:39 PET`, entre las `19:26` y `19:34 PET` falló con **5/5 timeouts consecutivos** incluso forzando IPv4. **Descubrimiento clave de resiliencia:** **`LA Referencia` (`www.lareferencia.info`)** es el agregador regional oficial de ALICIA y mantuvo **100% de disponibilidad**, devolviendo directamente **`292` tesis de la Universidad Nacional del Altiplano (UNA Puno)** y **`176` registros del Lago Titicaca (Autoridad Nacional del Agua, Perú)**. En Quipu, ALICIA y LA Referencia se consultan en paralelo con timeout estricto de `5 s` + Snapshot Fallback, garantizando cobertura peruana continua ante caídas estatales.
 
 ---
 

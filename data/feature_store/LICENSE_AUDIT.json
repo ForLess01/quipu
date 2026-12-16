@@ -1,0 +1,78 @@
+{
+  "audit_date": "2026-12-16",
+  "scope": "academic_seed_corpus.parquet: CrossRef and LA Referencia abstracts redistributed in a public repository",
+  "method": {
+    "CrossRef": "GET https://api.crossref.org/works/{doi}, field `license` (19 requests, all 200)",
+    "LA_Referencia": "GET https://www.lareferencia.info/vufind/api/v1/record?id={id}&field[]=rawData, field `enr_license_l2_str_mv` (22 requests, all 200; OAI-PMH endpoint returned 404)"
+  },
+  "policy": "Keep only documents with an explicit Creative Commons license; remove the rest (no replacement needed: T-DATA-02 still holds).",
+  "verified_licenses": {
+    "crossref:10.1007/s11119-023-10057-1": "CC BY 4.0",
+    "crossref:10.1155/2013/746189": "CC BY 3.0",
+    "crossref:10.1186/s40536-026-00292-z": "CC BY 4.0",
+    "crossref:10.18624/e-tech.v19i1.1495": "CC BY-NC 4.0",
+    "crossref:10.25082/amler.2026.02.002": "CC BY-NC 4.0",
+    "crossref:10.3390/w14071021": "CC BY 4.0",
+    "crossref:10.47820/recima21.v7i12.10047": "CC BY 4.0",
+    "crossref:10.51473/rcmos.v1i1.2022.1486": "CC BY 4.0",
+    "crossref:10.5334/wwwj.78": "CC BY 4.0",
+    "crossref:10.70389/pjpb.100005": "CC BY 3.0",
+    "laref:sha256:7c7704ff0973a32f33b85005accc604a0013474ff3c4c8e50132ed07e1db4468": "CC BY-NC-ND 4.0",
+    "laref:sha256:d464aa6cbbb3d61fe73ee0bff90b1b4080303bb39b62a087085003987db29e6f": "CC BY-NC-ND 2.5 PE",
+    "laref:sha256:e93eae410f229671ce1181e76bb09dc7027c2f57630151b79da835d55bb55b88": "CC BY-NC-SA 2.5 PE",
+    "laref:sha256:9e59e2575749108a6f9072aefb0f68881efdc98aa4fe76de505774dbe7188a3d": "CC BY 4.0",
+    "laref:sha256:c54664f3366502be5c78f0e24572feb4d4d7e0d7a7309cd6267f5d18e718c0ee": "CC BY 4.0",
+    "laref:sha256:941832b874d3d93e5bea02f17fd25d5a507c2d41177b261b9e1fbcebbf6859cf": "CC BY 4.0",
+    "laref:sha256:5406f2db90f33037a0d6455d8d0659010bd5621ec40179e4f1ce52f90aa7cdc0": "CC BY 4.0",
+    "laref:sha256:2f8cc2f58bbdf2a9e84e7ba05194849dd3205f84a2646e6edbff318c94c9db7c": "CC BY-NC-ND 4.0",
+    "laref:sha256:29d3073cb041cb65f9c135aacb13b4c7c5d0e0fda25e4774182905315c3634f6": "CC BY-NC-ND 4.0",
+    "laref:sha256:5b149e55842f8c638748be4e6eb605f94422ec922187b31ac96efdf10b4e8ace": "CC BY 4.0",
+    "laref:sha256:77d8d4c2c3897d2dd49930b17515de9dfddd7e3c06ef569187e65a5b159ddb48": "CC BY-NC-ND 4.0",
+    "laref:sha256:06bb1bfb3d5ea6fee0fb99760e8b5b065ff7f07a7197172a56fd06db8005703b": "CC BY 4.0",
+    "laref:sha256:3a9a4c7d8810ca92399f50aaf5a6e0598c5aad384bb09cd974b29dfb5e4ebbd3": "CC BY 4.0",
+    "laref:sha256:a6ae1519cfdd23d045fe381c0853fd85b44118fb513f98773b75de97bcb29088": "CC BY 2.5 PE",
+    "laref:sha256:3da1ea64c51ae2b9cb4d5671f04a1018a25fad2d4878acb7b7f01776fe317f20": "CC BY 4.0",
+    "laref:sha256:9d4edacc77ed04621b8988161c208306e5599153c138b46a3706c69c6832eecb": "CC BY 4.0",
+    "laref:sha256:df50ee7ba27db00d2c458580f0798bfe8575f334c2691bd9fd1185be734297c9": "CC BY 4.0"
+  },
+  "removed": {
+    "crossref:10.2172/1053501": "no license metadata (CrossRef)",
+    "crossref:10.2172/1110458": "no license metadata (CrossRef)",
+    "crossref:10.2172/1221414": "no license metadata (CrossRef)",
+    "crossref:10.32920/19750297": "http://rightsstatements.org/vocab/InC/1.0/",
+    "crossref:10.32983/2222-0712-2025-3-312-320": "no license metadata (CrossRef)",
+    "crossref:10.5194/egusphere-egu23-11416": "no license metadata (CrossRef)",
+    "crossref:10.58459/icce.2013.1224": "no license metadata (CrossRef)",
+    "crossref:10.5871/bacad/9780197265031.003.0012": "no license metadata (CrossRef)",
+    "crossref:10.71443/9789349552074-08": "no license metadata (CrossRef)",
+    "laref:sha256:af20f70a0367b391d67d80b396830342512ffde473204f5bd33d5e7f57e2c2a1": "no enr_license fields in LA Referencia record",
+    "laref:sha256:a2ff0eca35d3d86701520ded6d46c699b9b94e749775846e3daa0d4658821db6": "no enr_license fields in LA Referencia record",
+    "laref:sha256:1184a905c188b5e74c41f7fa852c00103e6a3ae97328a3499a1dbdbfb3e8cf7e": "enr_license_l1_str_mv=NO_LICENSE",
+    "laref:sha256:09200826ebe4fa73f0cf6ca838eced9327f1a9a139528874608911e4f658d631": "enr_license_l1_str_mv=NO_LICENSE",
+    "laref:sha256:5794eded2a53a86d33e3e1dae00287a3d50b5fa9db9c0c7c672083840069696d": "no enr_license fields in LA Referencia record"
+  },
+  "counts_after": {
+    "total_docs": 116,
+    "by_domain": {
+      "automation_peru": 30,
+      "lake_titicaca_water": 26,
+      "quinoa_frost_altiplano": 23,
+      "offline_ml_education": 19,
+      "solar_andes": 18
+    },
+    "by_lang": {
+      "en": 82,
+      "es": 34
+    },
+    "by_source": {
+      "Wikipedia_EN": 30,
+      "arXiv": 30,
+      "LA_Referencia": 17,
+      "Wikipedia_ES": 17,
+      "CrossRef": 10,
+      "DOAJ": 9,
+      "Wikibooks_EN": 3
+    }
+  },
+  "unchanged_note": "harvest_quality_audit.json and DATA_QUALITY_REPORT.json record the original 130-document harvest."
+}

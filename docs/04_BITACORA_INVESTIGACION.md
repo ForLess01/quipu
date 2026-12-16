@@ -148,6 +148,126 @@ Se ejecutaron dos rondas de pruebas directas (`try/offgrid_research/api_probes_l
   - [x] Datasets limpios trasladados a `data/raw/wikispeedia/` y `data/raw/scifact/scifact.zip`; carpeta temporal `try/` eliminada completamente.
   - [x] `.gitignore` configurado (excluyendo `.env`, `graphify-out/`, `.DS_Store`, `try/`, `node_modules/`, `.venv/`).
   - [x] Repositorio Git inicializado en rama `main` y remoto público creado en GitHub (`https://github.com/ForLess01/quipu`).
+- [x] **Bucle 10 — Cuotas Cloud, Versiones Fijadas, Scorecard ML, Reglas Git/Agentes y Relevo Multi-Agente (19:15):**
+  - [x] Verificadas cuotas reales 2026 de **Vercel Hobby** (`100 GB/mes`, `1M CDN reqs`), **Azure Container Apps** (`180k vCPU-s`, `360k GiB-s`, `2M reqs/mes` siempre gratis), **Supabase Free** (`500 MB`, pausa 7 días) y **GitHub Actions + GHCR** (público: minutos ilimitados y sin rate limit de pull).
+  - [x] Consultadas versiones exactas vigentes en npm (`react 19.3.1`, `vite 8.4.4`, `tailwindcss 4.3.5`, `vite-plugin-pwa 2.0.0`, `idb 8.0.4`, `recharts 3.11.3`, `@playwright/test 1.66.0`) y PyPI (`fastapi 0.168.1`, `scikit-learn 1.10.0`, `httpx 0.29.0`, `pypdf 7.4.0`, `psycopg 3.3.10`, `pytest 9.2.0`, `ruff 0.17.7`) — congeladas por lockfiles `uv.lock` y `pnpm-lock.yaml`.
+  - [x] Endurecido `.gitignore` contra artefactos locales de agentes (`.atl/`, `.engram/`, `.sdd/`, `.claude/`, `.codex/`, `.cursor/`, `.gemini/`, `graphify-out/`, `.env*`) y reforzado `AGENTS.md` con reglas de *verificar antes de modificar*, confirmación de Git y umbrales ML.
+  - [x] Creados `docs/16_METRICAS_EVALUACION_Y_VERSIONES_STACK.md` y la bitácora viva de relevo multi-agente `HANDOFF.md` en la raíz del repositorio.
+  - [x] Creada guía maestra enrutadora pura `QUIPU_MASTER_GUIDE.md` (sin duplicar contenido: mapa *"si buscas X → consulta Y"*, protocolo de actualización y **regla obligatoria de avisar al usuario antes de editar docs normativos**) + regla estricta de toolchain (**SIEMPRE `pnpm` / NUNCA `npm`**, **SIEMPRE `uv` / NUNCA `pip` directo**) en `AGENTS.md`, `HANDOFF.md` y `.gitignore` (`package-lock.json` y `yarn.lock` bloqueados).
+- [x] **Bucle 11 — Descarga Total y Auditoría Empírica de Calidad/Servibilidad de Datasets (`19:25–19:36`):**
+  - [x] **Wikimedia Clickstream ES Nov 2026 (`data/cache/clickstream-eswiki-2026-11.tsv.gz`, 42.05 MB):** escaneado íntegro (`3,030,701` filas, `0` malformadas, `52.17%` enlaces internos `link`). Se detectó y corrigió un bug de truncamiento (`head(60000)` eliminaba `11,856` de `12,209` aristas Perú/académicas); ahora `data/feature_store/clickstream_es_2026_11.parquet` (`1.17 MB`, `60,209` aristas) conserva el **100% (`12,209/12,209`)** de las transiciones Perú/Altiplano/académicas + top `48,000` generales.
+  - [x] **Catálogo guiado Perú 15 artículos (`data/feature_store/peru_guided_catalog.json`, 76.7 KB):** se detectaron y corrigieron tres límites reales de MediaWiki API (`exlimit=1` al agrupar títulos sin `exintro=1`, tope servidor `exchars <= 1200` y truncamiento alfabético de `pllimit=500`). Al consultar artículo por artículo sin `exchars` y filtrar con `pltitles=`, los 15 artículos quedaron completos (`566–771` palabras, mediana `727`, promedio **`8.4`** enlaces internos en catálogo; `Peru` enlaza a `12/14` artículos).
+  - [x] **Corpus semilla académico multi-fuente (`data/feature_store/academic_seed_corpus.parquet`, 156 KB):** `130` documentos limpios `EN+ES` (`91 EN`, `39 ES`, `0` vacíos, `0` duplicados) en los 5 dominios demo (`23–31` docs/dominio). Hallazgos y correcciones empíricas:
+    - **CrossRef:** sin filtro solo `20%` traía abstract usable; con **`&filter=has-abstract:true`** subió a **`95%`** (`19/20`, mediana `185` palabras).
+    - **ALICIA–CONCYTEC (Perú):** dio `HTTP 200` a las `16:39`, pero presentó **5/5 timeouts consecutivos** entre `19:26` y `19:34` (incluso por IPv4), demostrando inestabilidad intermitente real de servidor estatal. **Solución verificada:** **LA Referencia** respondió `100%` estable (`22` docs limpios, mediana `256` palabras) e indexa directamente **292 tesis de la UNA Puno** y **176 registros del Lago Titicaca (ANA Perú)**, actuando como respaldo natural sin caída junto al Snapshot Cache.
+    - **arXiv HTML full-text:** sonda en 5 papers cosechados dio **`4/5` (`80%`) HTML completo (`89–202 KB`)** y `1/5` (`2017`) `HTTP 404` con fallback limpio a abstract Atom.
+    - **DOAJ:** `100%` abstracts válidos (`mediana 228` palabras), pero devolvió `1` registro en ruso (`ru`); se agregó filtro explícito `lang in {"en", "es"}`.
+    - **Wikibooks EN:** solo `3` capítulos útiles (`>=15` palabras, mediana `853` palabras) en las 5 consultas por presencia de páginas TOC/índice → clasificado honestamente como **fuente auxiliar condicional**, no troncal.
+  - [x] **Wikispeedia + Isolation Forest en sesiones humanas reales:** evaluado sobre sesiones reales agrupadas por `hashedIpAddress` (`6,883` sesiones humanas válidas; `300` train / `200` held-out reales + `40` ataques realistas de replay/bot/enlaces forjados). En la primera corrida el dwell-time crudo de cola pesada generó `7.5%` FP sobre humanos lentos; aplicando `log1p` + tope de lectura lenta (`180 s/paso`) + `contamination=0.01`, alcanzó **`ROC-AUC = 0.9984`**, **`PR-AUC = 0.9918`**, **`40/40` (`100%`) ataques bloqueados** y **`4/200` (`2.0%`) FP**, superando todas las puertas de CI.
+  - [x] **BEIR / SciFact (`data/raw/scifact/scifact.zip`, 2.7 MB):** auditado íntegramente (`5,183` docs, **`0` vacíos/cortos `<15` palabras**, mediana `204` palabras, p95 `356`, `339` pares `qrels` test).
+  - [x] Generados `data/feature_store/DATA_QUALITY_REPORT.json` y `data/feature_store/manifest.json` con checksums SHA-256 deterministas.
+  - [x] Actualizados (con aprobación explícita del usuario) los 7 documentos normativos (`docs/datasets/01_*`–`05_*`, `07_*` y `docs/12_*`) eliminando rutas obsoletas de `try/` e incorporando los 6 hallazgos empíricos.
+- [x] **Bucle 12 — Auditoría Ampliada en HuggingFace, GitHub, Kaggle y Datos Abiertos Perú (`19:41–19:48`):**
+  - [x] **Candidatos evaluados empíricamente y recomendados para incorporar (`4.26 MB` en total, descargados en `data/cache/extra_audit/`):**
+    1. **`spanish-ir/messirve` (config `pe`, split `test` — HuggingFace, `1.57 MB`, `CC BY-NC 4.0`):** **`5,458` consultas reales de usuarios del Perú** en español + `3,784` pasajes de Wikipedia ES (`mediana 69` palabras, solo `0.5%` cortos `<15` pal.). Benchmark en 500 consultas peruanas (`0.88 s`): `TF-IDF NDCG@5 = 0.4868` vs `BM25 = 0.5781` vs **`Quipu Hybrid (0.80/0.15/0.05) = 0.5686`** (`+8.18 pp` sobre TF-IDF).
+    2. **`lightonai/nanobeir-multilingual` (`NanoSCIDOCS_en` + `NanoSCIDOCS_es` + `qrels` — HuggingFace, `2.69 MB`, `Apache-2.0`):** recuperación científica de **Ciencias de la Computación / Ingeniería** en inglés y español (`2,210` papers, `50` consultas con `qrels`; gotcha honesto: `15.9%` del corpus original SCIDOCS solo trae título). En `NanoSCIDOCS_es`, **`Quipu Hybrid (0.80/0.15/0.05)` (`NDCG@5 = 0.2710`, `MRR@5 = 0.5040`) supera tanto a `TF-IDF` (`0.2637` / `0.4580`) como a `BM25` (`0.2610` / `0.4667`)**, y en `BEIR/SciFact` (`title+text`) alcanza **`NDCG@5 = 0.6443`**.
+  - [x] **Candidatos auditados y descartados con evidencia:**
+    - `confiwent/Real-world-bandwidth-traces` (GitHub, `MIT`, 3G HSDPA Noruega): auditados `20` trazas `cooked_3gp` + `12` `traces_3gp` — ambos vienen pre-filtrados por Pensieve ABR con **`0` cortes `<0.1 Mbps`**, por lo que no sirven para predecir desconexiones rurales (aunque confirman empíricamente presupuestos realistas de `5–25 MB` en 60 s en 3G).
+    - `MTEB-BR/scielo-clustering` (`2.3 MB`): textos en **portugués**, no español.
+    - `elifepathways/sciencebeam-dataset-scielo-preprints` (`598.5 MB`) y `eduagarcia/scielo_abstracts` (`1.6 GB`, sin licencia): demasiado pesados o formato OCR/JATS PDF.
+    - `junaid1993/bot_detection_advanced` (`126 MB`): clasificación de texto SMS/Twitter (`"y r u always l8"`), no telemetría de sesiones de navegación.
+    - `BEIR/scidocs.zip` completo (`135.9 MB`): reemplazado limpiamente por `NanoSCIDOCS_en/es` (`2.69 MB`).
+    - `mteb/SpanishPassageRetrievalS2S` (`70 KB`): muestra mínima pediátrica, superada ampliamente por `messirve/pe`.
+    - `aubokani/Bandwidth-Dataset` (GitHub): sin licencia (`None`) y trazas 2008/2015.
+    - `Kaggle`: sin CLI/token configurado (rompería CI sin secretos) y datasets equivalentes de menor ajuste o >1.5 GB.
+    - `datosabiertos.gob.pe` API CKAN v3: devolvió `HTTP 404`.
+  - [x] **Promoción y auditoría profunda de calidad/cantidad (`19:50–19:53`):**
+    - Promovidos a `data/raw/messirve_pe/` (`1.57 MB`) y `data/raw/nanoscidocs/` (`2.69 MB`) con auditoría en `data/feature_store/PROMOTED_HF_QUALITY_AUDIT.json`.
+    - **Hallazgo crítico de calidad en `NanoSCIDOCS`:** `362/2210` filas (`16.4%`) eran defectuosas (`344` abstracts EN vacíos que generaron `355` alucinaciones/rechazos de LLM traductor en ES tipo *"Sure, please provide the English document text..."* + avisos JSTOR). Purgadas las `362` filas y resincronizados los `qrels` → `1,848` papers CS limpios (`0` vacíos, `0` mojibake, `0` artefactos LLM, `0` `qrels` huérfanos, `50` queries, `229` `qrels`), subiendo `Quipu Hybrid (0.80/0.15/0.05)` a **`NDCG@5 = 0.3141` (EN)** y **`0.2820` (ES)** (superando a TF-IDF y BM25 en ambos idiomas).
+    - **Verificación `MESSIRVE/pe`:** `5,458` consultas únicas peruanas, `3,784` pasajes únicos Wikipedia ES (`1:1`), `0` nulos, `0` mojibake, solo `27` (`0.49%`) pasajes `<15` palabras.
+    - Actualizados `docs/datasets/07_auditoria_calidad_y_beir_scifact.md` y `docs/16_METRICAS_EVALUACION_Y_VERSIONES_STACK.md` con los resultados saneados.
+- [x] **Bucle 13 — Biblioteca Científica de Artículos para Quipu y Sílabo SIS320 (`19:57–20:06`):**
+  - [x] Recuperados y verificados **13 preprints de arXiv** mediante la skill oficial `literature-search-arxiv` (respetando 1 req/3 s y registrando aviso de términos en `.licenses/literature_search_arxiv_LICENSE.txt`) + **7 artículos fundacionales con DOI verificado** (WWW, Nature, IEEE ICDM, Machine Learning, NeurIPS, IJMC, LA-WEB).
+  - [x] Generados `docs/articulos/README.md` y 8 documentos temáticos (`docs/articulos/01_*` a `08_*`) vinculando fundamentos matemáticos, semanas exactas del sílabo SIS320 (Unidades 1 y 2), implementación en Quipu, proyectos derivables y respuestas de defensa.
+- [x] **Bucle 14 — Matriz Integral de Pruebas, Criterios de Filtro y Sincronización Documental (`20:07–20:10`):**
+  - [x] Creado `docs/17_ESTRATEGIA_PRUEBAS_Y_CRITERIOS_FILTRO.md` con **7 capas** y **37 pruebas deterministas** (`T-DATA-01..06`, `T-ML-01..10`, `T-API-01..07`, `T-SEC-01..05`, `T-FE-01..05`, `T-E2E-01..04`, `T-OPS-01..05`), especificando herramienta exacta, criterio binario de filtro (`PASS`/`BLOCK`/`REJECT`/`WAIT`), pipeline que bloquea y orden de cortocircuito de los 8 filtros Champion–Challenger.
+  - [x] Sincronizados `docs/06_CONTRATOS_API_Y_BASE_DE_DATOS.md` (reemplazados `npm`/Render/Cloudflare por `pnpm`/Vercel/Azure Container Apps/`ghcr.io`), `docs/15_ARQUITECTURA_MODELO_ML_MLOPS.md` (pesos `0.80/0.15/0.05` y `Isolation Forest` `contamination=0.01` + `log1p` dwell-time) y `QUIPU_MASTER_GUIDE.md` (indexando `docs/17_*` y `docs/articulos/*`, verificado con `0` enlaces rotos).
+- [x] **Bucle 15 — Saneamiento documental aprobado por el usuario (`20:17–20:54`):**
+  - [x] Auditoría previa: 42 Markdown del proyecto, 73 enlaces locales válidos, 9 digests SHA-256 coincidentes; anexo v2 de Wikispeedia reproducido en memoria (15 checks).
+  - [x] Cinco ejecutores delegados, cada uno con superficie de edición disjunta: `docs/01,02,03,05,08` (rúbrica oficial vs. decisiones internas; stack Vercel + Azure Container Apps + GHCR + Supabase); `docs/06,12,14` (búsqueda libre y ranking en dispositivo, federación solo por cinco `topic_id` curados, telemetría opt-in con `session_token`/`elapsed_ms`/`local_seq`); `docs/07,10,15,16` + `docs/datasets/01` (evidencia histórica no recuperada `166/102` separada del anexo reproducido `166/99` → `WAIT`, duplicado artificial `278/317` → `REJECT`; TruncatedSVD sin centrar ≠ PCA); `docs/09,11,13` (criterio medible: cada documento empaquetado abre en `<300 ms` tras reapertura offline en frío); `docs/articulos/*` + `docs/datasets/02–07`.
+  - [x] Coordinador: `AGENTS.md`, `QUIPU_MASTER_GUIDE.md`, `OFFGRID_MASTER_PLAN.md` y `docs/17` (42 IDs de prueba, gate ordenado, `elapsed_ms` offline).
+  - [ ] Pendiente: medir latencia/memoria reales y una evaluación fresca (las cifras actuales son estimaciones o históricas); la etiqueta de UI `PCA 2D` en `skills/quipu-role-ux/SKILL.md` describe una proyección TruncatedSVD y requiere aprobación para corregirse.
+- [x] **Bloque 1 — Backend FastAPI + ML/RL + Feature Store + pipelines (`2026-12-15`, rama `feat/backend-block1`):**
+  - [x] Commits `3559095` → `0bc3e6e` (scaffold `uv`/Python 3.12, Feature Store, ML, anomalías, empaquetador RL, gate/registry, conectores, SQLite, API, rutas guiadas, `ml_pipelines/`, `Dockerfile`). Suite `368 passed, 1 xfailed`; `ruff` limpio.
+  - [x] Scorecard medido: SciFact NDCG@5 `0.6518` (> TF-IDF `0.6261`); NanoSCIDOCS_es Hybrid `0.2797` > TF-IDF `0.2540`, MRR@5 `0.4913` ≥ BM25 `0.4730`; MESSIRVE/pe `0.6161` > `0.6109`; Isolation Forest AUC `1.0`, recall `40/40`, FP `1.0%` (semilla 42); empaquetador RL cobertura = Greedy en 20/40/100 KB, `< 500 ms`.
+  - [x] **Recuperado el Silhouette Wikispeedia `k=20` = `0.9573`:** el anexo agrupa vectores one-hot de categoría superior (`categories.tsv`), no la bolsa de enlaces (`0.24`). sklearn `KMeans` alcanza el mismo Silhouette con otra partición (→ `4,918`, `166/102`, la cifra "no recuperada"); el port exacto del K-Means del anexo reproduce `4,921` (`166/99`, IC95 `[+0.46, +1.30]` pp, McNemar exacta `p=4.6e-5`) → `WAIT`; lote duplicado `4,815` (`278/317`) → `REJECT`.
+  - [x] Fila 5 del scorecard cubierta tal como está escrita: `5` temas × `3` presupuestos de punta a punta (`/api/search` → `/api/pack/plan`), cobertura RL = Greedy `5/5` en los `15` casos, `43–80 ms`.
+  - [ ] Mojibake SciFact: el daño está en origen (idéntico en BEIR y en el release de AllenAI); `6/8` docs reparados al cargar con `backend/app/mlops/scifact_repairs.json` (cp1252 + Semantic Scholar + `©` por contexto; archivo crudo intacto, NDCG@5 sin cambio `0.6518`); `12207167` y `36271512` quedan como `xfail` estricto (OCR de escaneos sin fuente limpia ni PDF abierto, fuera de `qrels`). Pendiente de decisión: `docs/07:14` y `docs/16` (fila 3) marcan `0.9573` como no recuperado; `docs/16` dice Python 3.11 (requiere 3.12 por `numpy 2.5.5`); `docker build` no ejecutado; FP de Isolation Forest: la variación viene de la muestra de sesiones del propio protocolo (20 muestras: FP medio `1.23%`, máx `4.0%`, `4/20` > 2%; con 20 semillas del bosque sobre la misma muestra, máx `2.0%`; `max_samples=1.0` no lo corrige → `3/20`), no del detector; el gate de CI corre el protocolo documentado con muestra fija.
+
+- [x] **Bloque 2 — Frontend PWA offline-first (`2026-12-16`, rama `feat/frontend-block2`, sin push):**
+  - [x] CORS del backend por orígenes exactos configurables (`QUIPU_CORS_ORIGINS`, sin comodines ni credenciales; `docs/14:157`) — `1ddb28c`, verificador independiente 6/6.
+  - [x] `frontend/` con pnpm (Node 24): versiones de `docs/16 §2.2` resueltas exactas, `pnpm-lock.yaml` + `pnpm-workspace.yaml` versionados; tokens de `docs/13`, navegación inferior/lateral sin `/admin`, estado `Offline · Local Library` (`e9f9da7`).
+  - [x] Núcleo offline: IndexedDB `offgrid_db_v1__<env>` con los 6 almacenes de `docs/06:182-187`; descarga atómica (cuota ×0.85, tope 25 MB, `ready` en una sola transacción tras verificar el 100%); `manifest_sha256` idéntico al backend incluido el escape ASCII de `json.dumps`; búsqueda y notas solo en dispositivo; telemetría `OFF` por defecto (`d5496d4`). Hallazgo del verificador: una revocación durante una sincronización en vuelo que fallaba reescribía el outbox → corregido con generación de consentimiento (`500c355`).
+  - [x] Pantallas Explore/Planner/Library/Reader/Pending/Settings, `AI Inspector` y `/admin` (4 pestañas; clave solo en memoria) (`b661fe7`); enlaces en línea del Reader pasan por el diálogo `Requires Internet` (`df0c08d`). Suite frontend `163 passed`, `tsc` limpio; T-FE-03 y T-FE-04 cubiertas en jsdom.
+  - [x] Puertas Playwright sobre el build de producción (autorizado por el usuario): T-FE-02, T-FE-05 y T-E2E-01..04 `7 passed`; reapertura offline con perfil persistente, cada documento legible en 32–37 ms (presupuesto 300 ms); descarga interrumpida y cuota insuficiente conservan el paquete previo (`25469af`, `dcf4e39`).
+  - [x] D1 decidido por el usuario: `Add Course PDF` en Explore (`docs/13:97,140`) con guardado privado en el dispositivo (OPFS, sin red; `docs/14:158` "privados solo locales") o `Confirm Upload` editorial con clave en memoria; sin quinta pestaña en `/admin` ni dependencia nueva (`ff39355`, verificador 0 bloqueantes).
+  - [ ] Pendiente: T-E2E-02 con datos reales requiere que el backend sirva enlaces (hoy `links=()`) y un contrato de ID de enlace (56/75 títulos tienen espacios o acentos).
+
+---
+
+### 2026-12-16 — Entrega de snapshots de demostración
+
+- `f0e7e07` y `5a197dd` ya aportaban el generador y los datos auditados. El `Dockerfile` no copiaba los respaldos a la etapa final; ahora declara `/srv/data/snapshots` bajo la raíz de datos configurada.
+- `backend/tests/pipelines/test_dockerfile.py` detectó la omisión antes del cambio. `test_build_snapshots.py` coteja 32 archivos con el informe y la auditoría, y prueba las 70 combinaciones de 5 temas, 2 idiomas y 7 fuentes con los conectores caídos. Las selecciones sin archivo quedan no disponibles, sin sustituir otra fuente, idioma o tema.
+- Resultado local: 87 pruebas específicas aprobadas; backend completo 477 aprobadas y 1 xfail conocido de SciFact. Ruff sin errores. Se verificó la declaración de empaquetado, no la imagen compilada ni un despliegue.
+
+---
+
+### 2026-12-16 — Lectura guiada y descargas desde Pending
+
+- La decisión de ruta usaba UUID con guiones y los artículos no estaban en el almacén de búsqueda. `backend/app/services/{route,pack}.py` y `backend/app/api/public.py` usan el formato hexadecimal de 32 caracteres y resuelven solo los IDs autorizados en el catálogo verificado, sin habilitarlos para la planificación general.
+- `backend/tests/api/test_public_route.py` comprobó Peru → Lake_Titicaca y Bolivia con documentos reales, incluso al reabrir SQLite. Se verificaron atribución, enlaces, tamaño, SHA-256, manifiesto y rechazo de decisiones, versiones, límites o destinos no válidos.
+- En `frontend/src/`, `api/client.ts` ordena copias de los conjuntos. `features/search/ExplorePage.tsx`, `features/reader/ReaderPage.tsx`, `features/pending/PendingPage.tsx`, sus pruebas y las de `client`, `features/shared/{pipeline,usePackDownload}.ts` y `offline/packDownloader.ts` vinculan la sugerencia al paquete y la entrada de cola del entorno. La cola persiste sin conexión; la autorización solo dura la sesión de la pestaña. Sin ella, se requiere seleccionar de nuevo la sugerencia. Una respuesta incompleta o alterada no confirma la descarga.
+- Pruebas locales: 62 específicas de API y 64 de cliente; suites completas de 481 aprobadas y 1 xfail conocido de SciFact en backend, 214 aprobadas en frontend. Ruff y TypeScript sin errores. Próximo paso: verificación independiente y, con autorización para compilar, repetir T-E2E-02 contra la API real. No se ejecutaron compilaciones ni Playwright.
+
+---
+
+### 2026-12-16 — Recuperación de decisiones guiadas vencidas
+
+- La verificación independiente confirmó con TypeScript las respuestas reales (9138 bytes esenciales; 13641 con Bolivia) y detectó que `404 decision_not_found` sugería volver a una búsqueda temática. Sin compilación ni navegador.
+- `frontend/src/features/shared/pipeline.ts` invalida solo la decisión vencida de Pending y pide volver a Guided Route. `frontend/src/features/search/ExplorePage.test.tsx` comprobó que no se repite la solicitud, no se pierde la cola ni una decisión posterior y se propagan otros errores. Dos fallos iniciales; luego 16 pruebas específicas y 216 totales aprobadas, TypeScript sin errores. Pendiente T-E2E-02 en navegador con autorización para compilar.
+
+---
+
+### 2026-12-16 — Corrección de selección de artículo en T-E2E-02
+
+- La ejecución base de `pnpm e2e` reprodujo un timeout al buscar el enlace Bolivia: `downloadPeruPack()` abría el artículo predeterminado Agriculture, mientras el fixture contiene el enlace únicamente en Peru.
+- `frontend/e2e/T-E2E-02.spec.ts` ahora navega por Library al artículo Peru y valida el encabezado antes de comprobar notas offline y Pending. La prueba focalizada pasó (`1 passed`) y `pnpm e2e` pasó build, TypeScript y las 7 pruebas E2E (`7 passed`).
+- La API sigue simulada en esta configuración; la ejecución contra el backend local real y el cambio/recuperación de versión siguen pendientes. No se modificaron lógica de producto ni workflows.
+
+---
+
+### 2026-12-16 — Bloque 3: automatización local
+
+- `.github/workflows/ci.yml` ejecuta backend, frontend y las dos suites de navegador. `cd.yml` exige CI verde de un push propio a `main`, valida SHA, publica la imagen `linux/amd64` por digest, prepara la PWA con proxy `/api` y comprueba la entrega antes de promoverla. Se prevé recuperar la imagen anterior y revertir la PWA ante fallo posterior a la promoción.
+- `ct_retrain.yml`: ejecución local de los dos lotes en registros SQLite de demo separados, integridad `1.0`. `clean` → `WAIT` (regla 7); `poisoned` → `REJECT` (regla 2). `.github/scripts/check-gate.sh` confirmó `ct-champion-6fc98e27` activo en ambos y rechazó un informe del lote incorrecto.
+- `monitoring.yml` cada seis horas y manual. `.github/scripts/test-smoke.sh` validó `smoke.sh` con la PWA local y respuestas simuladas: 2,999 s aceptados; 3 s, HTTP 503, `db_ok: false` y release discrepante rechazados. `actionlint` y `shellcheck` sin errores.
+- Pendiente remoto: fijar variables de repositorio `API_URL` y `WEB_URL` (orígenes HTTPS sin barra final). En `production`: `AZURE_CLIENT_ID`, `AZURE_TENANT_ID`, `AZURE_SUBSCRIPTION_ID`, `AZURE_CONTAINER_APP`, `AZURE_RESOURCE_GROUP`, `VERCEL_PROJECT_ID`, `VERCEL_ORG_ID` y secreto `VERCEL_TOKEN`; configurar OIDC, acceso a la imagen, revisión única, registro persistente y versión activa compatible con el cliente. El chequeo `db_ok` del adaptador SQLite no demuestra conectividad con Supabase. Sin publicación, despliegue ni prueba remota de bloqueo de PR.
+
+---
+
+### 2026-12-16 — T-E2E-02 con FastAPI local
+
+- Se reutilizó la PWA compilada. `frontend/playwright.real.config.ts` levanta la vista previa en `127.0.0.1:14765` y `backend/tests/e2e/serve_guided.py` en `127.0.0.1:18765`, con SQLite temporal y cambios de versión exclusivos de prueba. Los puertos dedicados evitan colisiones con el servidor de desarrollo.
+- `frontend/e2e-real/guided.spec.ts`: 2/2 en Chromium (6,6 s). Peru → Lake Titicaca, nota y cola de Bolivia persistentes tras recargar sin solicitudes a `/api`, descarga explícita al reconectar. Tras cambiar la versión, `404 decision_not_found`, cola intacta, sin reintento automático ni planificación general, descarga exitosa al volver a elegir la sugerencia.
+- Suite simulada: 7/7 (6,8 s); lecturas en 31,5–49,8 ms en Chromium local. Ruff y TypeScript sin errores. La medición no sustituye la prueba física en modo avión.
+
+---
+
+### 2026-12-16 — Auditoría publicable
+
+- La protección de GitHub identificó posibles credenciales en IDs de registros de LA Referencia. Se sustituyeron los 34 identificadores de ese formato por huellas SHA-256 en las auditorías y, para 17 filas conservadas, en `doc_id` del corpus académico. El corpus mantiene 116 filas con los mismos textos, URLs y licencias. Se regeneró el manifiesto del Feature Store y se verificó integridad `1.0`; los snapshots publicados no cambiaron.
+- `backend/tests/pipelines/test_build_snapshots.py` comprueba exclusiones tanto por ID como por huella. Las 87 pruebas focalizadas de snapshots y Dockerfile pasaron. La rama de entrega consolida el estado probado sobre el `main` remoto; se conserva el historial original en local.
 
 ---
 

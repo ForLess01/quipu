@@ -1,0 +1,20 @@
+name: Production monitoring
+on:
+  schedule:
+    - cron: "23 */6 * * *"
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  availability:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v6
+      - name: Check API, PWA and release consistency under three seconds
+        env:
+          API_URL: ${{ vars.API_URL }}
+          WEB_URL: ${{ vars.WEB_URL }}
+        run: bash .github/scripts/smoke.sh
+      - if: failure()
+        run: echo "::error::Quipu production check failed. Inspect endpoint latency, database and active release."

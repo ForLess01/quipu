@@ -1,0 +1,162 @@
+[
+ {
+  "source": "arxiv",
+  "source_id": "2402.05882v1",
+  "lang": "en",
+  "title": "GET-Tok: A GenAI-Enriched Multimodal TikTok Dataset Documenting the 2022 Attempted Coup in Peru",
+  "text": "TikTok is one of the largest and fastest-growing social media sites in the world. TikTok features, however, such as voice transcripts, are often missing and other important features, such as OCR or video descriptions, do not exist. We introduce the Generative AI Enriched TikTok (GET-Tok) data, a pipeline for collecting TikTok videos and enriched data by augmenting the TikTok Research API with generative AI models. As a case study, we collect videos about the attempted coup in Peru initiated by its former President, Pedro Castillo, and its accompanying protests. The data includes information on 43,697 videos published from November 20, 2022 to March 1, 2023 (102 days). Generative AI augments the collected data via transcripts of TikTok videos, text descriptions of what is shown in the videos, what text is displayed within the video, and the stances expressed in the video. Overall, this pipeline will contribute to a better understanding of online discussion in a multimodal setting with applications of Generative AI, especially outlining the utility of this pipeline in non-English-language social media. Our code used to produce the pipeline is in a public Github repository: https://github.com/gabbypinto/GET-Tok-Peru.",
+  "url": "http://arxiv.org/abs/2402.05882v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2011.03117v3",
+  "lang": "en",
+  "title": "IFC models for (semi)automating common planning checks for building permits",
+  "text": "To support building permit issuing with automatic digital tools, the reuse of models produced by designers would make the process quicker and more objective. However, current studies and pilots often leave a gap with respect to the models as actually provided by architects, having varying quality and content. In this study, rather than taking a top down approach, we started from the available data and made the necessary inferences, which gave the opportunity to tackle basic and common issues often preventing smooth automatic processing. Specific characteristics of the IFC models were outlined and a tool was developed to extract the necessary information from them to check representative regulations. While the case study is specific in location, regulations and input models, the type of issues encountered are a generally applicable example for automated code compliance checking. This represents a solid base for future works towards the automation of building permits issuing.",
+  "url": "http://arxiv.org/abs/2011.03117v3"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2009.12125v1",
+  "lang": "en",
+  "title": "Towards the Automation of a Chemical Sulphonation Process with Machine Learning",
+  "text": "Nowadays, the continuous improvement and automation of industrial processes has become a key factor in many fields, and in the chemical industry, it is no exception. This translates into a more efficient use of resources, reduced production time, output of higher quality and reduced waste. Given the complexity of today's industrial processes, it becomes infeasible to monitor and optimize them without the use of information technologies and analytics. In recent years, machine learning methods have been used to automate processes and provide decision support. All of this, based on analyzing large amounts of data generated in a continuous manner. In this paper, we present the results of applying machine learning methods during a chemical sulphonation process with the objective of automating the product quality analysis which currently is performed manually. We used data from process parameters to train different models including Random Forest, Neural Network and linear regression in order to predict product quality values. Our experiments showed that it is possible to predict those product quality values with good accuracy, thus, having the potential to reduce time. Specifically, the best results were obtained with Random Forest with a mean absolute error of 0.089 and a correlation of 0.978.",
+  "url": "http://arxiv.org/abs/2009.12125v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2502.09417v1",
+  "lang": "en",
+  "title": "A Survey of Reinforcement Learning for Optimization in Automation",
+  "text": "Reinforcement Learning (RL) has become a critical tool for optimization challenges within automation, leading to significant advancements in several areas. This review article examines the current landscape of RL within automation, with a particular focus on its roles in manufacturing, energy systems, and robotics. It discusses state-of-the-art methods, major challenges, and upcoming avenues of research within each sector, highlighting RL's capacity to solve intricate optimization challenges. The paper reviews the advantages and constraints of RL-driven optimization methods in automation. It points out prevalent challenges encountered in RL optimization, including issues related to sample efficiency and scalability; safety and robustness; interpretability and trustworthiness; transfer learning and meta-learning; and real-world deployment and integration. It further explores prospective strategies and future research pathways to navigate these challenges. Additionally, the survey includes a comprehensive list of relevant research papers, making it an indispensable guide for scholars and practitioners keen on exploring this domain.",
+  "url": "http://arxiv.org/abs/2502.09417v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2309.06635v3",
+  "lang": "en",
+  "title": "Collaborative Dynamic 3D Scene Graphs for Automated Driving",
+  "text": "Maps have played an indispensable role in enabling safe and automated driving. Although there have been many advances on different fronts ranging from SLAM to semantics, building an actionable hierarchical semantic representation of urban dynamic scenes and processing information from multiple agents are still challenging problems. In this work, we present Collaborative URBan Scene Graphs (CURB-SG) that enable higher-order reasoning and efficient querying for many functions of automated driving. CURB-SG leverages panoptic LiDAR data from multiple agents to build large-scale maps using an effective graph-based collaborative SLAM approach that detects inter-agent loop closures. To semantically decompose the obtained 3D map, we build a lane graph from the paths of ego agents and their panoptic observations of other vehicles. Based on the connectivity of the lane graph, we segregate the environment into intersecting and non-intersecting road areas. Subsequently, we construct a multi-layered scene graph that includes lane information, the position of static landmarks and their assignment to certain map sections, other vehicles observed by the ego agents, and the pose graph from SLAM including 3D panoptic point clouds. We extensively evaluate CURB-SG in urban scenarios using a photorealistic simulator. We release our code at http://curb.cs.uni-freiburg.de.",
+  "url": "http://arxiv.org/abs/2309.06635v3"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2309.06611v3",
+  "lang": "en",
+  "title": "Enabling the Deployment of Any-Scale Robotic Applications in Microservice Architectures through Automated Containerization",
+  "text": "In an increasingly automated world -- from warehouse robots to self-driving cars -- streamlining the development and deployment process and operations of robotic applications becomes ever more important. Automated DevOps processes and microservice architectures have already proven successful in other domains such as large-scale customer-oriented web services (e.g., Netflix). We recommend to employ similar microservice architectures for the deployment of small- to large-scale robotic applications in order to accelerate development cycles, loosen functional dependence, and improve resiliency and elasticity. In order to facilitate involved DevOps processes, we present and release a tooling suite for automating the development of microservices for robotic applications based on the Robot Operating System (ROS). Our tooling suite covers the automated minimal containerization of ROS applications, a collection of useful machine learning-enabled base container images, as well as a CLI tool for simplified interaction with container images during the development phase. Within the scope of this paper, we embed our tooling suite into the overall context of streamlined robotics deployment and compare it to alternative solutions. We release our tools as open-source software at https://github.com/ika-rwth-aachen/dorotos.",
+  "url": "http://arxiv.org/abs/2309.06611v3"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2205.05518v2",
+  "lang": "en",
+  "title": "Building Automation System Data Integration with BIM: Data Structure and Supporting Case Study",
+  "text": "Buildings Automation Systems (BAS) are ubiquitous in contemporary buildings, both monitoring building conditions and managing the building system control points. At present, these controls are prescriptive and pre-determined by the design team, rather than responsive to actual building performance. These are further limited by prescribed logic, possess only rudimentary visualizations, and lack broader system integration capabilities. Advances in machine learning, edge analytics, data management systems, and Facility Management-enabled Building Information Models (FM-BIMs) permit a novel approach: cloud-hosted building management. This paper presents an integration technique for mapping the data from a building Internet of Things (IoT) sensor network to an FM-BIM. The sensor data naming convention and timeseries analysis strategies integrated into the data structure are discussed and presented, including the use of a 3D nested list to permit timeseries data to be mapped to the FM-BIM and readily visualized. The developed approach is presented through a case study of an office living lab consisting of a local sensor network mimicking a BAS, which streams to a cloud server via a virtual private network connection. The resultant data structure and key visualizations are presented to demonstrate the value of this approach, which permits the end-user to select the desired timeframe for visualization and readily step through the spatio-temporal building performance data.",
+  "url": "http://arxiv.org/abs/2205.05518v2"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "1712.04283v4",
+  "lang": "en",
+  "title": "Refutation of [Chyba and Hand, Phys. Rev. Applied 6, 014017 (2016)]: No Electric Power can be Generated from Earth's Rotation through its Own Magnetic Field",
+  "text": "In a recent article [Phys. Rev. Applied 6, 014017 (2016)], Chyba and Hand propose a new scheme to generate electric power continuously at the expense of Earth's kinetic energy of rotation, by using an appropriately shaped cylindrical shell of a well chosen conducting ferrite, rigidly attached to the Earth. No experimental confirmation is reported for the new prediction. In the present Refutation, I first use today's standard electromagnetism and essentially the same model as Chyba and Hand to show in a very simple way that no device of the proposed type can produce continuous electric power, whatever its configuration or size, in agreement with widespread expectation. Next, I show that the prediction of non-zero continuous power by Chyba and Hand results from a confusion of frames of reference at a critical step of their derivation. When the confusion is clarified, the prediction becomes exactly zero and the article under discussion appears as pointless. At the end, I comment about the persistent invocation by Chyba and Hand of the misleading legacy notion that quasi-static magnetic fields have an intrinsic velocity, and other questionable concepts.",
+  "url": "http://arxiv.org/abs/1712.04283v4"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2412.20867v2",
+  "lang": "en",
+  "title": "Holistic Construction Automation with Modular Robots: From High-Level Task Specification to Execution",
+  "text": "In situ robotic automation in construction is challenging due to constantly changing environments, a shortage of robotic experts, and a lack of standardized frameworks bridging robotics and construction practices. This work proposes a holistic framework for construction task specification, optimization of robot morphology, and mission execution using a mobile modular reconfigurable robot. Users can specify and monitor the desired robot behavior through a graphical interface. In contrast to existing, monolithic solutions, we automatically identify a new task-tailored robot for every task by integrating \\acf{bim}. Our framework leverages modular robot components that enable the fast adaption of robot hardware to the specific demands of the construction task. Other than previous works on modular robot optimization, we consider multiple competing objectives, which allow us to explicitly model the challenges of real-world transfer, such as calibration errors. We demonstrate our framework in simulation by optimizing robots for drilling and spray painting. Finally, experimental validation demonstrates that our approach robustly enables the autonomous execution of robotic drilling.",
+  "url": "http://arxiv.org/abs/2412.20867v2"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "1809.03941v6",
+  "lang": "en",
+  "title": "Fast calibration of two-factor models for energy option pricing",
+  "text": "Energy companies need efficient procedures to perform market calibration of stochastic models for commodities. If the Black framework is chosen for option pricing, the bottleneck of the market calibration is the computation of the variance of the asset. Energy commodities are commonly represented by multi-factor linear models, whose variance obeys a matrix Lyapunov differential equation. In this paper, analytical and numerical methods to derive the variance are discussed: the Lyapunov approach is shown to be more straightforward than ad-hoc derivations found in the literature and can be readily extended to higher-dimensional models. A case study is presented, where the variance of a two-factor mean-reverting model is embedded into the Black formulae and the model parameters are calibrated against listed options. The analytical and numerical method are compared, showing that the former makes the calibration 14 times faster. A Python implementation of the proposed methods is available as open-source software on GitHub.",
+  "url": "http://arxiv.org/abs/1809.03941v6"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2511.23143v1",
+  "lang": "en",
+  "title": "Automated Generation of MDPs Using Logic Programming and LLMs for Robotic Applications",
+  "text": "We present a novel framework that integrates Large Language Models (LLMs) with automated planning and formal verification to streamline the creation and use of Markov Decision Processes (MDP). Our system leverages LLMs to extract structured knowledge in the form of a Prolog knowledge base from natural language (NL) descriptions. It then automatically constructs an MDP through reachability analysis, and synthesises optimal policies using the Storm model checker. The resulting policy is exported as a state-action table for execution. We validate the framework in three human-robot interaction scenarios, demonstrating its ability to produce executable policies with minimal manual effort. This work highlights the potential of combining language models with formal methods to enable more accessible and scalable probabilistic planning in robotics.",
+  "url": "http://arxiv.org/abs/2511.23143v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2406.02989v2",
+  "lang": "en",
+  "title": "Learning Semantic Traversability with Egocentric Video and Automated Annotation Strategy",
+  "text": "For reliable autonomous robot navigation in urban settings, the robot must have the ability to identify semantically traversable terrains in the image based on the semantic understanding of the scene. This reasoning ability is based on semantic traversability, which is frequently achieved using semantic segmentation models fine-tuned on the testing domain. This fine-tuning process often involves manual data collection with the target robot and annotation by human labelers which is prohibitively expensive and unscalable. In this work, we present an effective methodology for training a semantic traversability estimator using egocentric videos and an automated annotation process. Egocentric videos are collected from a camera mounted on a pedestrian's chest. The dataset for training the semantic traversability estimator is then automatically generated by extracting semantically traversable regions in each video frame using a recent foundation model in image segmentation and its prompting technique. Extensive experiments with videos taken across several countries and cities, covering diverse urban scenarios, demonstrate the high scalability and generalizability of the proposed annotation method. Furthermore, performance analysis and real-world deployment for autonomous robot navigation showcase that the trained semantic traversability estimator is highly accurate, able to handle diverse camera viewpoints, computationally light, and real-world applicable. The summary video is available at https://youtu.be/EUVoH-wA-lA.",
+  "url": "http://arxiv.org/abs/2406.02989v2"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2204.13926v1",
+  "lang": "en",
+  "title": "Cooperative Aerial-Ground Multi-Robot System for Automated Construction Tasks",
+  "text": "In this paper, we study a cooperative aerial-ground robotic team and its application to the task of automated construction. We propose a solution for planning and coordinating the mission of constructing a wall with a predefined structure for a heterogeneous system consisting of one mobile robot and up to three unmanned aerial vehicles. The wall consists of bricks of various weights and sizes, some of which need to be transported using multiple robots simultaneously. To that end, we use hierarchical task representation to specify interrelationships between mission subtasks and employ effective scheduling and coordination mechanism, inspired by Generalized Partial Global Planning. We evaluate the performance of the method under different optimization criteria and validate the solution in the realistic Gazebo simulation environment.",
+  "url": "http://arxiv.org/abs/2204.13926v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2410.16445v3",
+  "lang": "en",
+  "title": "Automated Planning Domain Inference for Task and Motion Planning",
+  "text": "Task and motion planning (TAMP) frameworks address long and complex planning problems by integrating high-level task planners with low-level motion planners. However, existing TAMP methods rely heavily on the manual design of planning domains that specify the preconditions and postconditions of all high-level actions. This paper proposes a method to automate planning domain inference from a handful of test-time trajectory demonstrations, reducing the reliance on human design. Our approach incorporates a deep learning-based estimator that predicts the appropriate components of a domain for a new task and a search algorithm that refines this prediction, reducing the size and ensuring the utility of the inferred domain. Our method is able to generate new domains from minimal demonstrations at test time, enabling robots to handle complex tasks more efficiently. We demonstrate that our approach outperforms behavior cloning baselines, which directly imitate planner behavior, in terms of planning performance and generalization across a variety of tasks. Additionally, our method reduces computational costs and data amount requirements at test time for inferring new planning domains.",
+  "url": "http://arxiv.org/abs/2410.16445v3"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2301.09771v6",
+  "lang": "en",
+  "title": "Automation and AI Technology in Surface Mining With a Brief Introduction to Open-Pit Operations in the Pilbara",
+  "text": "This survey article provides a synopsis on some of the engineering problems, technological innovations, robotic development and automation efforts encountered in the mining industry -- particularly in the Pilbara iron-ore region of Western Australia. The goal is to paint the technology landscape and highlight issues relevant to an engineering audience to raise awareness of AI and automation trends in mining. It assumes the reader has no prior knowledge of mining and builds context gradually through focused discussion and short summaries of common open-pit mining operations. The principal activities that take place may be categorized in terms of resource development, mine-, rail- and port operations. From mineral exploration to ore shipment, there are roughly nine steps in between. These include: geological assessment, mine planning and development, production drilling and assaying, blasting and excavation, transportation of ore and waste, crush and screen, stockpile and load-out, rail network distribution, and ore-car dumping. The objective is to describe these processes and provide insights on some of the challenges/opportunities from the perspective of a decade-long industry-university R&D partnership.",
+  "url": "http://arxiv.org/abs/2301.09771v6"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2507.00236v4",
+  "lang": "en",
+  "title": "Sim2Real Diffusion: Leveraging Foundation Vision Language Models for Adaptive Automated Driving",
+  "text": "Simulation-based design, optimization, and validation of autonomous vehicles have proven to be crucial for their improvement over the years. Nevertheless, the ultimate measure of effectiveness is their successful transition from simulation to reality (sim2real). However, existing sim2real transfer methods struggle to address the autonomy-oriented requirements of balancing: (i) conditioned domain adaptation, (ii) robust performance with limited examples, (iii) modularity in handling multiple domain representations, and (iv) real-time performance. To alleviate these pain points, we present a unified framework for learning cross-domain adaptive representations through conditional latent diffusion for sim2real transferable automated driving. Our framework offers options to leverage: (i) alternate foundation models, (ii) a few-shot fine-tuning pipeline, and (iii) textual as well as image prompts for mapping across given source and target domains. It is also capable of generating diverse high-quality samples when diffusing across parameter spaces such as times of day, weather conditions, seasons, and operational design domains. We systematically analyze the presented framework and report our findings in terms of performance benchmarks and ablation studies. Additionally, we demonstrate its serviceability for autonomous driving using behavioral cloning case studies. Our experiments indicate that the proposed framework is capable of bridging the perceptual sim2real gap by over 40%.",
+  "url": "http://arxiv.org/abs/2507.00236v4"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "1612.01155v1",
+  "lang": "en",
+  "title": "A Multifaceted Panel Data Gravity Model Analysis of Peru's Foreign Trade",
+  "text": "Peru's abundant natural resources and friendly trade policies has made the country a major economic player in both South America and the global community. Consequently, exports are playing an increasingly important role in Peru's national economy. Indeed, growing from 13.1% as of 1994, exports now contribute approximately 21% of the GDP of Peru as of 2015. Given Peru's growing global influence, the time is ripe for a thorough analysis of the most important factors governing its export performance. Thus, within the framework of the augmented gravity model of trade, this paper examines Peru's export performance and attempts to identify the dominant economic factors that should be further developed to increase the value of exports. The analysis was conducted from three different aspects: (1) general economic parameters' effect on Peru's export value, (2) more specific analysis into a major specific trade good, copper, and (3) the impact that regional trade agreements have had on Peru's export performance. Our panel data analysis results for each dataset revealed interesting economic trends and were consistent with the theoretical expectations of the gravity model: namely positive coefficients for economic size and negative coefficients for distance. This report's results can be a reference for the proper direction of Peruvian economic policy so as to enhance economic growth in a sustainable direction.",
+  "url": "http://arxiv.org/abs/1612.01155v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "astro-ph/0501035v1",
+  "lang": "en",
+  "title": "A 32 m Parabolic Antenna in Peru At 3,370m of Altitude",
+  "text": "At the altitude of 3,370 m on the Peruvian Andes, a 32m antenna owned by the telecommunications company Telefonica del Peru will be transformed to a Radio Telescope, it would be transferred to the Geophysical Institute of Peru (IGP). The parabolic antenna was constructed in 1984 by Nippon Electric Co. (NEC) and worked as an INTELSAT station until 2000. A team of the National Observatory of Japan (NAOJ) evaluated the antenna in 2003 and reported its availability to be used as a Radio Telescope. In collaboration of the NAOJ a 6.7 GHz receiver is under construction and will be installed within this year. Initially the telescope as a single dish will monitor and survey Methanol Maser of YSO, higher frequencies equipment and VLBI instruments will be considered. The antenna will be managed by the IGP and used by universities in Peru, becoming a VLBI station will be a grate contribution to astronomy and geodetic community.",
+  "url": "http://arxiv.org/abs/astro-ph/0501035v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2207.05498v1",
+  "lang": "en",
+  "title": "Huqariq: A Multilingual Speech Corpus of Native Languages of Peru for Speech Recognition",
+  "text": "The Huqariq corpus is a multilingual collection of speech from native Peruvian languages. The transcribed corpus is intended for the research and development of speech technologies to preserve endangered languages in Peru. Huqariq is primarily designed for the development of automatic speech recognition, language identification and text-to-speech tools. In order to achieve corpus collection sustainably, we employ the crowdsourcing methodology. Huqariq includes four native languages of Peru, and it is expected that by the end of the year 2022, it can reach up to 20 native languages out of the 48 native languages in Peru. The corpus has 220 hours of transcribed audio recorded by more than 500 volunteers, making it the largest speech corpus for native languages in Peru. In order to verify the quality of the corpus, we present speech recognition experiments using 220 hours of fully transcribed audio.",
+  "url": "http://arxiv.org/abs/2207.05498v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "0708.3545v1",
+  "lang": "en",
+  "title": "Applied statistics: A review",
+  "text": "The main phases of applied statistical work are discussed in general terms. The account starts with the clarification of objectives and proceeds through study design, measurement and analysis to interpretation. An attempt is made to extract some general notions.",
+  "url": "http://arxiv.org/abs/0708.3545v1"
+ }
+]

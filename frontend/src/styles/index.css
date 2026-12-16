@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@import "./tokens.css";
+
+/* Hover effects only on devices that really hover (docs/13, skill rule). */
+@custom-variant hover {
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-canvas: var(--surface-canvas);
+  --color-card: var(--surface-card);
+  --color-subtle: var(--border-subtle);
+  --color-primary: var(--text-primary);
+  --color-muted: var(--text-muted);
+  --color-brand: var(--brand-primary);
+  --color-ready: var(--status-offline-ready);
+  --color-pending: var(--status-pending);
+  --color-danger: var(--status-danger);
+  --font-sans: var(--font-sans);
+  --font-reading: var(--font-reading);
+  --radius-card: var(--radius-card);
+  --radius-badge: var(--radius-badge);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background: var(--surface-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    -webkit-text-size-adjust: 100%;
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--brand-primary);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Brand mark variants swap with the active theme. */
+  .brand-mark-dark {
+    display: none;
+  }
+  :root[data-theme="dark"] .brand-mark-light {
+    display: none;
+  }
+  :root[data-theme="dark"] .brand-mark-dark {
+    display: inline-block;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) .brand-mark-light {
+      display: none;
+    }
+    :root:not([data-theme="light"]) .brand-mark-dark {
+      display: inline-block;
+    }
+  }
+}

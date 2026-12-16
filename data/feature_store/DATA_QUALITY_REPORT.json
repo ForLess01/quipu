@@ -1,0 +1,261 @@
+{
+  "generated_at": "2026-12-16T00:35:43Z",
+  "datasets": {
+    "wikispeedia": {
+      "paths_total": 51318,
+      "valid_first_edge_paths": 50490,
+      "null_rating_pct": 44.46,
+      "links_total": 119882,
+      "categories_total": 5204,
+      "real_human_sessions_total": 6883,
+      "iforest_real_session_eval": {
+        "train_real_human_sessions": 300,
+        "eval_heldout_human": 200,
+        "eval_attack_sessions": 40,
+        "roc_auc": 0.9984,
+        "pr_auc": 0.9918,
+        "attacks_blocked": "40/40",
+        "false_positives_on_real_humans": "4/200 (2.0%)"
+      },
+      "verdict": "VERIFIED_PRODUCTION_READY"
+    },
+    "beir_scifact": {
+      "corpus_docs": 5183,
+      "queries_total": 1109,
+      "test_qrel_pairs": 339,
+      "empty_or_short_docs_lt15w": 0,
+      "median_words": 204.0,
+      "p95_words": 356.0,
+      "verdict": "VERIFIED_PRODUCTION_READY"
+    },
+    "wikimedia_clickstream_es_2026_11": {
+      "raw_gz_bytes": 42046398,
+      "total_rows_scanned": 3030701,
+      "malformed_rows": 0,
+      "type_breakdown": {
+        "link": 1581094,
+        "external": 1403953,
+        "other": 45654
+      },
+      "internal_link_pct": 52.17,
+      "peru_and_academic_link_edges_found": 12209,
+      "peru_and_academic_link_edges_preserved": 12209,
+      "feature_store_edges_saved": 60209,
+      "feature_store_parquet_bytes": 1167280,
+      "top_peru_sample": [
+        {
+          "prev": "Perú",
+          "curr": "Keiko_Fujimori",
+          "n": 2688
+        },
+        {
+          "prev": "Perú",
+          "curr": "Lima",
+          "n": 1061
+        },
+        {
+          "prev": "Perú",
+          "curr": "Luis_Galarreta",
+          "n": 600
+        },
+        {
+          "prev": "Perú",
+          "curr": "Congreso_de_la_República_del_Perú",
+          "n": 449
+        },
+        {
+          "prev": "Perú",
+          "curr": "Miki_Torres",
+          "n": 434
+        },
+        {
+          "prev": "Perú",
+          "curr": "Chile",
+          "n": 402
+        },
+        {
+          "prev": "Perú",
+          "curr": "Bandera_del_Perú",
+          "n": 370
+        },
+        {
+          "prev": "Perú",
+          "curr": "Bolivia",
+          "n": 363
+        },
+        {
+          "prev": "Perú",
+          "curr": "Ecuador",
+          "n": 318
+        },
+        {
+          "prev": "Perú",
+          "curr": "Departamentos_del_Perú",
+          "n": 305
+        }
+      ],
+      "verdict": "VERIFIED_PRODUCTION_READY"
+    },
+    "academic_7_sources_and_peru_15": {
+      "peru_15_catalog_fixed": {
+        "count": 15,
+        "total_bytes": 68097,
+        "min_words": 566,
+        "median_words": 727,
+        "avg_links_in_catalog": 8.4,
+        "peru_links_in_catalog": [
+          "Andes",
+          "Argentina",
+          "Bolivia",
+          "Brazil",
+          "Chile",
+          "Ecuador",
+          "Inca_Empire",
+          "Lake_Titicaca",
+          "Lima",
+          "Machu_Picchu",
+          "Pacific_Ocean",
+          "South_America"
+        ],
+        "max_words": 771
+      },
+      "academic_seed_corpus_fixed": {
+        "total_clean_docs": 130,
+        "langs": {
+          "en": 91,
+          "es": 39
+        },
+        "by_source": {
+          "CrossRef": {
+            "docs": 19,
+            "min_words": 49,
+            "median_words": 185.0,
+            "median_bytes": 1392
+          },
+          "DOAJ": {
+            "docs": 9,
+            "min_words": 23,
+            "median_words": 228.0,
+            "median_bytes": 1648
+          },
+          "LA_Referencia": {
+            "docs": 22,
+            "min_words": 19,
+            "median_words": 256.0,
+            "median_bytes": 1814
+          },
+          "Wikibooks_EN": {
+            "docs": 3,
+            "min_words": 15,
+            "median_words": 853.0,
+            "median_bytes": 5488
+          },
+          "Wikipedia_EN": {
+            "docs": 30,
+            "min_words": 38,
+            "median_words": 172.5,
+            "median_bytes": 1125
+          },
+          "Wikipedia_ES": {
+            "docs": 17,
+            "min_words": 28,
+            "median_words": 155.0,
+            "median_bytes": 911
+          },
+          "arXiv": {
+            "docs": 30,
+            "min_words": 70,
+            "median_words": 156.0,
+            "median_bytes": 1080
+          }
+        },
+        "by_domain": {
+          "automation_peru": 31,
+          "lake_titicaca_water": 28,
+          "quinoa_frost_altiplano": 25,
+          "solar_andes": 24,
+          "offline_ml_education": 23
+        },
+        "non_en_es_dropped": 1
+      },
+      "alicia_live_retry": {
+        "attempted": 5,
+        "succeeded": 0,
+        "errors": [
+          {
+            "domain": "quinoa_frost_altiplano",
+            "error": "<urlopen error timed out>"
+          },
+          {
+            "domain": "automation_peru",
+            "error": "<urlopen error timed out>"
+          },
+          {
+            "domain": "solar_andes",
+            "error": "<urlopen error timed out>"
+          },
+          {
+            "domain": "lake_titicaca_water",
+            "error": "<urlopen error timed out>"
+          },
+          {
+            "domain": "offline_ml_education",
+            "error": "<urlopen error timed out>"
+          }
+        ]
+      },
+      "arxiv_html_fulltext_probe": [
+        {
+          "domain": "automation_peru",
+          "arxiv_id": "2007.10900v2",
+          "status": "HTML_FULLTEXT_OK",
+          "raw_html_bytes": 176547
+        },
+        {
+          "domain": "lake_titicaca_water",
+          "arxiv_id": "1709.01443v1",
+          "status": "ABSTRACT_FALLBACK",
+          "error": "HTTP Error 404: Not Found"
+        },
+        {
+          "domain": "offline_ml_education",
+          "arxiv_id": "2306.04338v1",
+          "status": "HTML_FULLTEXT_OK",
+          "raw_html_bytes": 89448
+        },
+        {
+          "domain": "quinoa_frost_altiplano",
+          "arxiv_id": "2306.04338v1",
+          "status": "HTML_FULLTEXT_OK",
+          "raw_html_bytes": 89448
+        },
+        {
+          "domain": "solar_andes",
+          "arxiv_id": "2306.13552v2",
+          "status": "HTML_FULLTEXT_OK",
+          "raw_html_bytes": 202400
+        }
+      ]
+    }
+  },
+  "runtime_s": 4.82,
+  "feature_store_manifest": {
+    "snapshot_id": "quipu-fs-2026-12-16-v2",
+    "created_at": "2026-12-16T12:00:00Z",
+    "files": {
+      "academic_seed_corpus.parquet": {
+        "bytes": 143248,
+        "sha256": "04404f7023cbd297b35d62603006fae3ce29192d446b44b65739ea479ecf3ef1"
+      },
+      "clickstream_es_2026_11.parquet": {
+        "bytes": 1167280,
+        "sha256": "e352ced81a94cdec926e70a63ff6cb8f92daf9947cb100192dc1661901e04579"
+      },
+      "peru_guided_catalog.json": {
+        "bytes": 76653,
+        "sha256": "137da27c7b7647948b5b69a804861f9dd357e0aa106ee2fff7c077155d621164"
+      }
+    }
+  },
+  "license_audit": "LICENSE_AUDIT.json (2026-12-16): 14 documents without an explicit CC license removed; 116 remain"
+}

@@ -1,0 +1,34 @@
+[
+ {
+  "source": "crossref",
+  "source_id": "10.46380/rias.v2i2.46",
+  "lang": "es",
+  "title": "Monitoreo de la calidad del agua del lago Chinchaycocha, mediante técnicas de teledetección espacial.",
+  "text": "Las técnicas de teledetección o percepción remota se pueden usar para la estimación de variables de calidad del agua como clorofila, partículas suspendidas totales y transparencia de agua. Este artículo presenta algoritmos empíricos para su estimación que utilizan los datos del sensor Operational Land Imager (OLI, por sus siglas en inglés), del satélite Landsat 8/LCDM. Los datos se tomaron en el lago Chinchaycocha, pues el mismo presenta sustancias nutritivas que generan el aumento de la producción de algas y otras plantas acuáticas, las cuales deterioran la calidad del agua. Se obtuvieron ecuaciones empíricas para estimar la clorofila a partir de la relación en los valores de reflectividad, con la utilización del método de Chávez, entre las bandas 3 y 5 del sensor OLI; la transparencia mediante el disco de secchi, por la de la influencia en las bandas 3 y 4, y partículas totales suspendidas de la influencia en la banda 5; todo lo cual arrojó como resultado mapas del lago Chinchaycocha donde se muestran los valores de estos parámetros de calidad del agua. La investigación valida la efectividad de las técnicas utilizadas.",
+  "url": "https://doi.org/10.46380/rias.v2i2.46"
+ },
+ {
+  "source": "crossref",
+  "source_id": "10.18041/1909-2458/ingeniare.31.8935",
+  "lang": "es",
+  "title": "Monitoreo de la calidad del agua mediante clorofila-a aplicando imágenes satelitales en el Humedal Ramsar, lago Guamués",
+  "text": "Las fuentes puntuales y no puntuales de contaminación influyen directamente en la calidad del agua de los reservorios del planeta. Unos niveles altos de concentración de clorofila-a son indicadores de eutroficación, razón por la cual su monitoreo con metodologías alternativas de menor costo se convierte en una herramienta fundamental para alcanzar dicho objetivo, más aún cuando el humedal Ramsar empieza a tener síntomas de condiciones mesotróficas en sectores y periodos específicos. La metodología presentada se basa en la correlación entre clorofila-a (Cl-a) in situ y niveles de reflectancia extraída del análisis de imágenes satelitales. Se encontró una correlación con la combinación de bandas b2, b3, b4, b5 y b7 y se evidenció la variación espacial de Cla-a, así como valores altos en los años 2018 y 2020 en zonas de Mojondinoy, El Naranjal, Santa Teresita y Santa Lucía.",
+  "url": "https://doi.org/10.18041/1909-2458/ingeniare.31.8935"
+ },
+ {
+  "source": "crossref",
+  "source_id": "10.18830/1679-09442024v17e51419",
+  "lang": "es",
+  "title": "Monitoramento da qualidade da água do lago Paranoá",
+  "text": "O lago Paranoá foi construído em 1959 visando seus múltiplos usos à cidade de Brasília-DF e ao entorno. Diversos estudos foram realizados para compreender e explicar os episódios de florações de macrófitas, algas e cianobactérias e sua relação com o aporte de matéria orgânica, nutrientes e poluentes no lago, bem como a localização das fontes. Evidentemente, a gestão dos conflitos é complexa, devendo ser fundamentada em estudos e no monitoramento sistemático do lago para compreender e prever os processos ecossistêmicos, as consequências das ações antrópicas e da urbanização sobre o lago. Portanto, o presente trabalho tem como objetivo revisar estudos com monitoramento qualitativo e quantitativo do lago Paranoá e propor formas de incrementar o monitoramento. Observou-se a carência de dados sistemáticos de carga de sedimentos, temperatura, condutividade da água dos afluentes, qualidade da água de lançamentos em galerias de águas pluviais, temperatura e parâmetros físico-químicos na coluna d’água do lago, maior acurácia das vazões turbinadas e vertidas na barragem e dados de vento em torno do lago. Melhorar o monitoramento do lago proporcionará ferramentas para responder questões-chave de curto, médio e longo prazo. envolvendo a hidrodinâmica, circulação e qualidade da água.",
+  "url": "https://doi.org/10.18830/1679-09442024v17e51419"
+ },
+ {
+  "source": "crossref",
+  "source_id": "10.22458/urj.v15i1.4339",
+  "lang": "es",
+  "title": "Contaminación del agua del río Durazno, Costa Rica: más allá del índice holandés de calidad del agua",
+  "text": "RESUMEN. Introducción: La microcuenca del río Durazno en Costa Rica es fuente de agua para consumo humano, pero se sospecha de contaminación microbiológica por varios usos del suelo. Objetivo: Evaluar la calidad del agua de la microcuenca del Durazno desde el punto de vista fisicoquímico, microbiológico y antibiótico. Métodos: Utilizamos el índice holandés de calidad del agua; Métodos Estándar para el Examen de Agua y Aguas Residuales; y extracción en fase sólida y cromatografía líquida de ultra alta resolución con espectrometría de masas en tándem. Resultados: Si bien los parámetros fisicoquímicos indicaron una calidad de agua adecuada, microbiológicamente esta agua no es aceptable para el consumo humano. El agua tiene doxiciclina y cefotaxima, posiblemente de origen agrícola. Este es el primer reporte de Cefotaxima en agua de Costa Rica. El índice holandés no tiene en cuenta parámetros microbiológicos que también son importantes. Conclusión: El río Durazno no cumple con los estándares para consumo humano de agua y el índice holandés necesita ser complementado con parámetros microbiológicos.",
+  "url": "https://doi.org/10.22458/urj.v15i1.4339"
+ }
+]

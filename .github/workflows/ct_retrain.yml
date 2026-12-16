@@ -1,0 +1,51 @@
+name: Demo challenger evaluation
+on:
+  schedule:
+    - cron: "17 5 * * 1"
+  workflow_dispatch:
+    inputs:
+      batch_type:
+        description: Demo training batch
+        type: choice
+        options: [clean, poisoned]
+        default: clean
+        required: true
+
+permissions:
+  contents: read
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    defaults:
+      run:
+        working-directory: backend
+    env:
+      BATCH_TYPE: ${{ inputs.batch_type || 'clean' }}
+    steps:
+      - uses: actions/checkout@v6
+      - uses: astral-sh/setup-uv@v10
+        with:
+          python-version: "3.11"
+      - run: uv sync --frozen
+      - name: Verify feature store and train in an isolated demo registry
+        run: |
+          mkdir "$RUNNER_TEMP/evidence"
+          uv run --frozen python ../ml_pipelines/build_feature_store.py \
+            --report "$RUNNER_TEMP/evidence/feature-store.json"
+          uv run --frozen python ../ml_pipelines/train_candidate.py \
+            --batch-type "$BATCH_TYPE" --env demo \
+            --db "$RUNNER_TEMP/evidence/registry.sqlite3" \
+            --artifacts "$RUNNER_TEMP/models" --report "$RUNNER_TEMP/evidence/report.json"
+      - name: Verify the recorded verdict and unchanged champion
+        run: |
+          bash ../.github/scripts/check-gate.sh "$BATCH_TYPE" \
+            "$RUNNER_TEMP/evidence/report.json" "$RUNNER_TEMP/evidence/registry.sqlite3"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: demo-${{ env.BATCH_TYPE }}-${{ github.run_id }}-${{ github.run_attempt }}
+          path: ${{ runner.temp }}/evidence/
+          if-no-files-found: error
+          retention-days: 14

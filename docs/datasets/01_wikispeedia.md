@@ -8,7 +8,7 @@
 |---|---|
 | **Origen académico** | Stanford Network Analysis Project (SNAP) — West, Pineau & Precup (2009); West & Leskovec (2012) |
 | **Fuente descargada** | Mirror reproducible usado en `OFFGRID_MVP_v2.md`: `https://raw.githubusercontent.com/plspeziali/Wikispeedia-BigData/main/dataset/` |
-| **Ubicación local de prueba** | `try/offgrid_research/wikispeedia/` |
+| **Ubicación local verificada** | `data/raw/wikispeedia/` (y reporte empírico en `data/feature_store/DATA_QUALITY_REPORT.json`) |
 | **Archivos disponibles (`HTTP 200`)** | `paths_finished.tsv` (5.60 MB), `links.tsv` (3.11 MB), `categories.tsv` (284 KB) — Total: **8.98 MB** |
 | **Archivos ausentes en el mirror (`HTTP 404`)** | `paths_unfinished.tsv`, `articles.tsv` (el conjunto de artículos se deriva directamente de `categories.tsv` y `links.tsv`) |
 | **Rango temporal real** | `2008-08-18 21:29:32 UTC` hasta `2014-01-15 22:00:50 UTC` |
@@ -18,7 +18,7 @@
 
 ## 2. Esquema y perfil estadístico real
 
-Perfilado ejecutado con Python/Pandas (`try/offgrid_research/wikispeedia_profile.json`):
+Perfilado ejecutado con Python/Pandas y auditado en `data/feature_store/DATA_QUALITY_REPORT.json`:
 
 ### 2.1 `paths_finished.tsv` (51,318 recorridos humanos)
 - **Columnas:** `hashedIpAddress`, `timestamp` (Unix epoch), `durationInSec`, `path` (artículos separados por `;`, con `<` para retroceso), `rating` (1–5 o `NULL`).
@@ -52,9 +52,17 @@ Perfilado ejecutado con Python/Pandas (`try/offgrid_research/wikispeedia_profile
 
 ---
 
-## 4. Benchmark reproducible verificado (`OFFGRID_MVP_v2.md`)
+## 4. Evidencia de navegación y detección de anomalías
 
-Reproducido localmente con `node try/offgrid_research/wikispeedia/offgrid_v2_test.cjs --historico` sobre split cronológico estricto (`train = 35,406`, `val = 7,535`, `test = 7,549`):
+**Separación de evidencia:** Se reprodujo el anexo de navegación. Las cifras de Isolation Forest proceden de un reporte de calidad distinto, no de ese anexo ni de una ejecución actual de CI.
+
+### 4.1 Evaluación de sesiones humanas registrada (Isolation Forest)
+- **Split reportado:** `6,883` sesiones del dataset, agrupadas por `hashedIpAddress`; `300` humanas para entrenamiento no supervisado (`contamination=0.01`), `200` humanas retenidas y `40` ataques simulados (replay 20×, ráfagas y enlaces forjados). Quipu no recopila IP: agrupa por `session_token` efímero y usa `elapsed_ms` relativo monótono local con `local_seq`, no `received_at`, para los intervalos.
+- **Configuración de referencia:** `log1p(min(med_sec_per_step, 180))`. La [bitácora](../04_BITACORA_INVESTIGACION.md) registra `7.5%` de falsos positivos antes del cambio; el [reporte de calidad](../../data/feature_store/DATA_QUALITY_REPORT.json) registra **`ROC-AUC = 0.9984`**, **`PR-AUC = 0.9918`**, **`40/40` ataques bloqueados** y **`4/200` (`2.0%`) falsos positivos**. Los valores registrados alcanzan los umbrales de `T-ML-05` (`ROC-AUC >= 0.98`, recall `>= 95%`, FP `<= 2%`); para confirmar de manera independiente, congelar el detector antes de evaluar sesiones no usadas para ajustar el preprocesamiento.
+
+### 4.2 Navegación: anexo reproducido (`166 / 99`)
+
+Guardar el bloque del [anexo de OFFGRID v2](../../OFFGRID_MVP_v2.md#11-anexo-reproducible) como `offgrid.cjs` junto a `paths_finished.tsv`, `links.tsv` y `categories.tsv` de `data/raw/wikispeedia/`, en una carpeta de trabajo externa. Ejecutar `node offgrid.cjs --historico`: reproduce los **15 checks simulados** y las ocho filas de navegación sobre `train = 35,406`, `val = 7,535`, `test = 7,549`. Los prefijos de validación se solapan y no se deben sumar.
 
 | Escenario | Rutas acumuladas | Aciertos Top-5 (de 7,549) | Top-5 (%) | Ganancias / Pérdidas vs Base |
 |---|---:|---:|---:|---|
@@ -62,8 +70,13 @@ Reproducido localmente con `node try/offgrid_research/wikispeedia/offgrid_v2_tes
 | +100 rutas limpias | 35,506 | 4,853 | 64.29% | 3 / 4 (degrada levemente) |
 | +500 rutas limpias | 35,906 | 4,854 | 64.30% | 13 / 13 (empate neto) |
 | +1,000 rutas limpias | 36,406 | 4,868 | 64.49% | 29 / 15 |
+| +2,500 rutas limpias | 37,906 | 4,867 | 64.47% | 62 / 49 |
 | +5,000 rutas limpias | 40,406 | 4,894 | 64.83% | 118 / 78 |
 | +7,535 rutas limpias | 42,941 | 4,921 | **65.19%** | **166 / 99** (+0.89 pp) |
 | Lote duplicado 20× (fallo de ingesta) | 186,106 | 4,815 | **63.78%** | **278 / 317** (-0.52 pp) |
 
-**Conclusión para el proyecto:** Este dataset demuestra con rigor matemático por qué el reentrenamiento ingenuo sin control de duplicados ni puerta Champion–Challenger degrada la experiencia en producción.
+**Lectura:** El lote limpio completo queda en **`WAIT`** (mejora menor que `+1.0 pp`); la inyección artificial 20× queda en **`REJECT`** (regresión global). Las 186,106 filas contabilizadas incluyen copias, no rutas independientes. El anexo no calcula IC ni $p$, no mide desperdicio de bytes y no prueba una promoción ni el impacto sobre estudiantes. Las predicciones de las dos rutas del anexo están en el [documento 10](../10_METODOS_CRITERIOS_Y_TEMAS_DEMO.md#32-rutas-guiadas-predicciones-del-anexo-reproducido).
+
+### 4.3 Navegación: corrida histórica no recuperada (`166 / 102`)
+
+La [otra corrida](../07_ARQUITECTURA_ML_Y_BENCHMARKS.md) registró `65.148%` (`166 / 102`, **`WAIT`**) y `63.783%` con duplicados (`277 / 316`, **`REJECT`**). No se recuperó su script. Sus IC y $p$ por chi cuadrado corregido pertenecen solo a esa corrida; no se atribuyen al anexo ni a sus predicciones. El protocolo nuevo usa McNemar bilateral binomial exacta y requiere una ventana distinta de la ya consultada para tuning.

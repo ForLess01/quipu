@@ -1,0 +1,54 @@
+{
+  "messirve_pe": {
+    "rows": 5458,
+    "unique_queries": 5458,
+    "unique_passages": 3784,
+    "nulls": 0,
+    "mojibake": 0,
+    "llm_artifacts": 3,
+    "short_passages_lt15w": 27,
+    "median_passage_words": 69.0
+  },
+  "nanoscidocs_cleaned": {
+    "raw_corpus_rows": 2210,
+    "purged_defective_rows": 362,
+    "purged_breakdown": {
+      "en_empty_or_lt15w": 351,
+      "es_llm_hallucination_or_jstor": 355
+    },
+    "clean_corpus_rows": 1848,
+    "clean_queries": 50,
+    "clean_qrels": 229,
+    "orphan_qrels": 0,
+    "mojibake": 0,
+    "llm_artifacts_remaining": 0,
+    "en_median_words": 148.0,
+    "es_median_words": 174.5
+  },
+  "files": {
+    "data/raw/messirve_pe/messirve_pe_test.parquet": {
+      "bytes": 1572959,
+      "sha256": "57a2908a9565a5f89467c032d65e9379182c136293b0d2b386fce84de175e4db"
+    },
+    "data/raw/nanoscidocs/corpus_en.parquet": {
+      "bytes": 1229732,
+      "sha256": "9ea7a2b4261537acde8972a93366fd06863585fc4b099a306871e34dacb626cc"
+    },
+    "data/raw/nanoscidocs/corpus_es.parquet": {
+      "bytes": 1346266,
+      "sha256": "0594756bfac8a309ed74aab78d9b062f03b5a15d3b3af1b19ee707950c5e64af"
+    },
+    "data/raw/nanoscidocs/qrels.parquet": {
+      "bytes": 13871,
+      "sha256": "6960b4559fe31f43fe266c134cfa62765b518dcbf63239904bb0d92df1deb03a"
+    },
+    "data/raw/nanoscidocs/queries_en.parquet": {
+      "bytes": 7152,
+      "sha256": "9c748e5e605f55b2084f5f3e3e8c629f2d96f98dafe2a174ca411adffe804c5f"
+    },
+    "data/raw/nanoscidocs/queries_es.parquet": {
+      "bytes": 7557,
+      "sha256": "1c0fad4137f3bdb5c4aad833fe766a95b3f8a071d9a42f1d319da701674d036d"
+    }
+  }
+}

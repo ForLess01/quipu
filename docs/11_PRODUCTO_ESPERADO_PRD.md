@@ -1,6 +1,6 @@
 # 11 — Definición del Producto Esperado (PRD — Quipu v1.0)
 
-> **Visión de producto.** **`Quipu`** (*Predictive Offline Knowledge Engine*) es una **Progressive Web App (PWA) de investigación académica offline-first** de nivel profesional — no un demostrador básico ni un buscador estático. Transforma consultas académicas en lenguaje natural en **paquetes de estudio autocontenidos, comprimidos, verificados criptográficamente (SHA-256) y optimizados por Machine Learning y Aprendizaje por Refuerzo**, gobernados por una consola MLOps con Champion–Challenger, cuarentena de anomalías y rollback en producción.
+> **Visión de producto.** **`Quipu`** (*Predictive Offline Knowledge Engine*) es una PWA de investigación académica offline-first. Un estudiante puede buscar en su biblioteca sin enviar texto libre o elegir un tema curado para obtener un **paquete de estudio comprimido, verificado por SHA-256 y legible sin conexión**. Los modelos optimizan el paquete; su evidencia se consulta bajo demanda en `AI Inspector`, y su operación se controla en `/admin`.
 
 ---
 
@@ -9,8 +9,8 @@
 | Dimensión | Proyecto estudiantil básico | **Producto esperado: Quipu v1.0** |
 |---|---|---|
 | **Interfaz e identidad** | Plantilla genérica con tablas crudas y botones sin estado | PWA instalable **100% en inglés**, identidad visual propia (`Quipu` Propuesta 10), tipografía editorial de lectura, responsive real (`375 px`–`1800 px`), modo oscuro/claro y los 6 estados UX completos |
-| **Motor de búsqueda** | Lista fija de 15 artículos o búsqueda exacta por título | **Motor dual:** (1) Búsqueda libre multifuente en paralelo (**Wikipedia, Wikibooks, arXiv HTML comprimido 81%, ALICIA–CONCYTEC Perú, LA Referencia, DOAJ, CrossRef + PDFs propios**) con ranking **Híbrido BM25 + TF-IDF + SVD** validado en **BEIR/SciFact**; (2) Modo **Ruta Guiada (`Start → Goal`)** sobre grafo Wikispeedia/Clickstream |
-| **Transparencia del ML** | "Caja negra" que escupe una lista sin explicar por qué | **Mapa 2D PCA interactivo**, etiquetas de tópicos **NMF**, árbol jerárquico de subtemas y **comparador en vivo Q-Learning vs Greedy Top-N** mostrando cobertura temática, diversidad de fuentes y bytes ahorrados |
+| **Descubrimiento académico** | Lista fija o coincidencia exacta por título | Búsqueda libre sobre la biblioteca local; búsqueda federada bilingüe por tema curado con ranking **BM25 + TF-IDF + SVD** validado en **BEIR/SciFact**; y **`Guided Route` (`Start → Goal`)** sobre Wikispeedia/Clickstream |
+| **Transparencia del ML** | Resultados sin explicación | Resumen comprensible para el estudiante; mapa SVD, tópicos NMF, árbol Ward y comparador **Q-Learning vs Greedy Top-N** disponibles solo al activar `AI Inspector` |
 | **Experiencia offline real** | Solo funciona si no recargas la pestaña | Descarga atómica a **IndexedDB** + precaché de App Shell (Service Worker), verificación **SHA-256** por archivo, **estudio de lectura** con notas locales y ajuste tipográfico, enlaces rotulados `Saved Offline` vs `Requires Internet` y cola `Pending` persistente tras cerrar la app en modo avión |
 | **Operación MLOps (`/admin`)** | Script `train.py` manual en laptop | Consola TI real con telemetría opt-in idempotente (`UNIQUE(event_id)`), **Isolation Forest Quarantine Gate**, **Champion–Challenger** (Bootstrap 95% CI + McNemar $p$-value + cuartiles), **Model Registry inmutable**, **Rollback 1-clic auditado** y **4 pipelines GitHub Actions** (CI con Playwright offline, CD, CT, Monitoring) |
 
@@ -18,38 +18,45 @@
 
 ## 2. Arquitectura funcional de los 5 módulos del producto
 
-### Módulo 1 — `Explore` (Smart Bilingual Academic Discovery)
-- **Barra de búsqueda libre** en lenguaje natural con 5 chips de acceso rápido pre-verificados (ej. *"AI and precision agriculture for quinoa frost in the Altiplano"*, *"Automation models applied in Peru"*, *"Solar photovoltaic renewable energy in the High Andes"*).
+### Módulo 1 — `Explore` (descubrimiento académico bilingüe)
+- **`Search Local Library`:** procesa y ordena texto libre solo en el dispositivo, contra documentos guardados en la biblioteca, tanto online como offline. No lo convierte en temas automáticamente ni lo transmite, tampoco como identificador, log, dato de telemetría o clave de caché. `Study Notes` nunca se envía al servidor.
+- **`Search by Topic`:** tocar explícitamente uno de los cinco temas inicia la búsqueda federada. El tema viaja como `topic_id` de catálogo, nunca como texto escrito; el servidor resuelve las consultas curadas. Consulta Wikipedia, Wikibooks, arXiv (HTML comprimido), ALICIA–CONCYTEC, LA Referencia, DOAJ y CrossRef según los filtros. De **ALICIA** se guarda y muestra solo el resumen, con atribución y enlace a la ficha original; no se descarga la tesis completa.
+
+| Tema en la interfaz | `topic_id` |
+|---|---|
+| `Automation in Peru` | `automation_peru` |
+| `Lake Titicaca Water Quality` | `lake_titicaca_water` |
+| `Quinoa Frost in the Altiplano` | `quinoa_frost_altiplano` |
+| `Solar Energy in the Andes` | `solar_andes` |
+| `Offline Learning in Rural Schools` | `offline_ml_education` |
+
 - **Controles de presupuesto y contexto:**
   - `Storage Budget` (`50 KB` / `250 KB` / `1 MB` / `5 MB`)
   - `Study Time` (`15` / `30` / `45 min`)
   - `Languages` (`EN + ES` por defecto, `EN only`, `ES only`)
-  - `Sources` (toggles por fuente + botón **`Upload Local PDF`** ≤ 10 MB)
-- **Selector de modo:** `Smart Search` (búsqueda libre) vs `Guided Route` (`Start → Goal`, ej. `Peru → Lake_Titicaca`).
-- **Indicador honesto de conectividad y origen:** badge persistente `Online · Live Sources`, `Online · Cached Snapshot Fallback` o `Offline · Searching Local Library`.
+  - `Sources` (selección por fuente; no incluye la carga de archivos).
+- **`Guided Route`:** conserva la selección separada de puntos del catálogo `Start → Goal` (p. ej., `Peru → Lake Titicaca`), sin reutilizar ni enviar texto libre de la biblioteca.
+- **`Add Course PDF`:** el editor elige un PDF propio (≤ 10 MB) y ejecuta `Confirm Upload` en un flujo separado. Solo esa acción autoriza enviar el archivo; no se adjunta a búsquedas ni se envía al reconectar. El material incorporado se puede añadir a un paquete. Se conserva el flujo editorial Git sobre `data/curated/`.
+- **Conectividad y origen:** cada conector tiene un timeout de **5 s**. Si falla una fuente o el servicio no responde, el cliente muestra una respuesta degradada en **<6 s** desde la selección del tema: resultados vivos disponibles, instantánea etiquetada o acceso a la biblioteca local si no hay respaldo. Usar `Online · Live Sources`, `Online · Partial Results`, `Cached Snapshot Fallback` u `Offline · Local Library` según lo observado. El plazo es un objetivo de la experiencia degradada, no una garantía de disponibilidad de infraestructura ni de resultados vivos.
 
-### Módulo 2 — `Pack Planner` (AI Bundle Studio & RL Comparator)
-- **Resumen ejecutivo del paquete optimizado por Q-Learning:** total de documentos, tamaño real medido (`KB`/`MB`), barra de presupuesto + espacio libre real del teléfono (`navigator.storage.estimate()`).
-- **Comparador visual lado a lado (`Q-Learning RL` vs `Greedy Top-N`):** gráfica agrupada mostrando utilidad total, cobertura de subtemas (`5/5` vs `3/5`), diversidad de fuentes (`4/4` vs `3/4`) y bytes consumidos.
-- **Vistas analíticas interactivas (tabs limpias):**
-  1. `Bundle List`: tarjetas ordenadas con motivo dominante del modelo, fuente, idioma (`EN`/`ES`), tamaño en KB y acciones **`Pin as Essential`** / **`Exclude`** (que recalculan el presupuesto sin contaminar la métrica del modelo).
-  2. `Knowledge Map (PCA 2D)`: scatter interactivo coloreado por cluster K-Means, diferenciando seleccionados por Q-Learning (★) vs descartados (●).
-  3. `Topics & Hierarchy (NMF + Ward)`: barras de tópicos latentes NMF + árbol interactivo de subtemas jerárquicos.
-- **Acción primaria:** **`Download Offline Pack`** con progreso por archivo y verificación SHA-256.
+### Módulo 2 — `Pack Planner` (planificador del paquete)
+- **Estudiante por defecto:** resumen sin jerga (documentos, subtemas, fuentes, minutos y tamaño real), barra de presupuesto y espacio disponible. `Bundle List` muestra motivo en lenguaje simple, fuente, idioma (`EN`/`ES`), tamaño y acciones `Pin as Essential` / `Exclude`; recalculan el presupuesto sin alterar las métricas del modelo.
+- **`AI Inspector` (`OFF` por defecto):** al activarlo se abre el comparador `Q-Learning vs Greedy Top-N` (utilidad, cobertura, diversidad, bytes usados y diferencia en bytes), el mapa SVD 2D con clusters K-Means y marcas de selección, y `Topics & Hierarchy` (NMF y Ward). No hay comparador, métricas de modelos ni gráficas científicas en la vista inicial.
+- **Camino principal, ≤3 toques desde `Explore` con valores por defecto:** (1) elegir un tema y revisar el paquete que aparece sin un toque extra, (2) pulsar `Download Offline Pack` y esperar la verificación SHA-256 por archivo, (3) pulsar `Open Reader` al aparecer `Ready Offline`. Ni ajustar filtros ni activar el inspector es obligatorio.
 
 ### Módulo 3 — `Library & Offline Reading Studio`
-- **Biblioteca offline (`Library`):** lista de paquetes guardados con estado verificado (`Ready Offline ✓`, `Preparing`, `Partial`), fecha, versión del modelo que lo generó, peso total, botón **`Verify Integrity (SHA-256)`** y botón de eliminación con confirmación.
+- **Biblioteca offline (`Library`):** lista de paquetes guardados con estado (`Ready Offline`, `Preparing`, `Partial`), fecha, versión del modelo disponible en detalles, peso total, botón **`Verify Integrity`** (SHA-256) y eliminación con confirmación. Solo se confirma `Ready Offline` después de verificar todos los archivos localmente en IndexedDB y completar la descarga atómica.
 - **Lector editorial (`Reader`):**
-  - Lectura sin distracciones (`max-w-prose`), controles de fuente (`A- / A+`), tema (`Light / Sepia / Dark`), atribución legal obligatoria (licencia CC BY-SA / arXiv / ALICIA Handle URL).
+  - Lectura sin distracciones (`max-w-prose`), controles de fuente (`A- / A+`), tema (`Light / Sepia / Dark`) y atribución obligatoria (licencia CC BY-SA, arXiv o enlace al registro ALICIA cuando corresponda).
   - **Navegación consciente de conectividad:** cada enlace interno muestra explícitamente `Saved` (abre al instante offline) o `Requires Internet` (abre modal de confirmación con botón **`Save to Pending Queue`** y registra intento fallido si el usuario consintió telemetría).
   - **Panel de apuntes locales (`Study Notes`):** editor rápido guardado 100% en IndexedDB con exportación a `.md` (nunca sale del dispositivo).
 
 ### Módulo 4 — `Pending Queue & Privacy Settings`
-- **Cola `Pending`:** lista deduplicada de documentos o consultas solicitadas durante la desconexión, con peso estimado y botón **`Download All Now`** habilitado automáticamente al recuperar red (acción separada de sincronizar telemetría).
+- **Cola `Pending`:** lista deduplicada de documentos y temas curados elegidos explícitamente durante la desconexión, con peso estimado. No admite consultas de texto libre ni apuntes. Al recuperar red se habilitan `Download Now` y `Download All Now`; la descarga es independiente de la cola y sincronización de telemetría.
 - **Ajustes (`Settings`):**
   - Medidor visual de almacenamiento del dispositivo + botón `Request Persistent Storage`.
   - **Privacidad estricta:** interruptor `Share anonymized telemetry to improve Quipu` **apagado por defecto** (`OFF`). Al apagarlo se purga inmediatamente la cola local de eventos pendientes.
-  - Botón `Sync Telemetry Now` (solo visible si está activado, mostrando el lote exacto enviado y respuesta idempotente del servidor).
+  - Botón `Sync Telemetry Now` (solo visible si está activado, con lote enviado y respuesta idempotente). Ni el consentimiento ni la sincronización permiten enviar texto libre, notas, GPS o IP en los datos de aplicación.
   - Tarjeta de versiones locales: `App Version`, `Active Local Model`, `Fallback Model` y `Catalog Version`.
 
 ### Módulo 5 — `Admin MLOps Console` (`/admin`, protegida por `X-Admin-Key`)
@@ -63,8 +70,11 @@
 
 ## 3. Criterios objetivos de aceptación del producto (Definition of Done)
 
-1. **Prueba de desconexión total:** En teléfono real y en test automatizado Playwright (`setOffline(true)`), tras descargar un paquete, cerrar por completo la app/navegador y reabrir sin Wi-Fi ni datos, el 100% de los documentos esenciales y del paquete abren en <300 ms, los apuntes persisten y un enlace ausente se guarda en `Pending`.
+1. **Reapertura en frío sin red:** Descargar un paquete y esperar `Ready Offline`. Cortar la red, cerrar por completo la app o el navegador y reabrir con el mismo almacenamiento persistente, aún sin red. En teléfono real y en una prueba automatizada que cierre y relance el navegador con el mismo perfil, abrir **todos** los documentos del paquete, incluidos los esenciales y los no abiertos antes. Medir cada lectura desde la selección del documento hasta que el contenido guardado es legible: objetivo **<300 ms por documento**, no un promedio. Verificar persistencia de apuntes y `Pending` para un enlace ausente. Una recarga de pestaña es una prueba aparte y no sustituye el cierre y relanzamiento.
 2. **Prueba de integridad:** Alterar deliberadamente un byte en IndexedDB hace que `Verify Integrity` detecte el fallo de hash SHA-256 sin mostrar contenido corrupto como válido.
-3. **Prueba de idioma:** 0 cadenas de interfaz principal en español (toda la UI en inglés); los documentos de ALICIA en español se presentan limpiamente con insignia `ES`.
+3. **Prueba de UX:** UI 100% en inglés, contenido académico marcado `EN` / `ES`, seis estados por pantalla (`Empty`, `Loading`, `Loaded`, `Error / Partial`, `Offline`, `Long Content`), WCAG AA y objetivos táctiles ≥48×48 px separados por ≥8 px. En 375 px y 1280 px, verificar el flujo de tres toques y que la vista inicial no muestre gráficas científicas ni el comparador.
 4. **Prueba de rigor ML:** `pytest` verifica `NDCG@5 >= 0.55` en BEIR/SciFact, `ROC-AUC >= 0.98` en Isolation Forest Quarantine Gate, cobertura temática de Q-Learning `>= Greedy` en benchmarks controlados y rechazo determinístico del lote 20× duplicado.
-5. **Prueba de CI/CD/CT en nube:** URL HTTPS pública activa (Vercel + Azure Container Apps + Supabase `sa-east-1`), QR funcional y evidencias reales de ejecución verde en GitHub Actions.
+5. **Evidencia de despliegue y CI/CD/CT:** Verificar una URL HTTPS pública y un QR funcional cuando se despliegue, y registrar ejecuciones observadas de GitHub Actions. Vercel, Azure Container Apps y Supabase `sa-east-1` son infraestructura prevista, no una promesa de disponibilidad.
+6. **Prueba de privacidad y degradación:** Inspeccionar tráfico con telemetría apagada y activada: escribir y buscar texto libre y guardar notas no transmite esos datos; tocar un tema envía su `topic_id`; la selección de un PDF no lo envía hasta `Confirm Upload`. Simular timeout de un conector a los 5 s y caída total del servicio: mostrar el modo degradado en <6 s sin ocultar resultados útiles ni confundir un resumen ALICIA con texto completo. Verificar que desactivar telemetría purga solo su cola y conserva `Pending`.
+
+**Referencias:** [Guía responsive y gráficas](09_DESARROLLO_WEB_MOVIL_RESPONSIVE_Y_GRAFICAS.md) · [Journeys y wireframes](13_ARQUITECTURA_UI_UX.md).

@@ -1,0 +1,162 @@
+[
+ {
+  "source": "arxiv",
+  "source_id": "1709.01443v1",
+  "lang": "en",
+  "title": "A modeling system for monitoring the air - water pollution",
+  "text": "Regular monitoring of key water quality parameters is important for assessing its the hydrological status in conjunction with air-pollution interaction. In this study, a new cost - effective technique based on the geo-ecological information-modeling system (GIMS) is implemented employing the combined use of simulation experiments and in field observations to investigate the problem of optimizing water quality monitoring. The GIMS, is accompanied by 39 elements selected in 8 management systems and 31 functional elements, which are described in detail. It is shown that the combined use of model and field observations allows reliable recording of water quality and optimization of the monitoring regime. Finally, simulation experiments in a lagoon are presented, demonstrating the fidelity of the proposed modelling system to optimize water quality control through regular in field measurements and simulations.",
+  "url": "http://arxiv.org/abs/1709.01443v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "1106.3842v1",
+  "lang": "en",
+  "title": "Night-sky brightness monitoring in Hong Kong - a city-wide light pollution assessment",
+  "text": "Results of the first comprehensive light pollution survey in Hong Kong are presented. The night-sky brightness was measured and monitored around the city using a portable light sensing device called the Sky Quality Meter over a 15-month period beginning in March 2008. A total of 1,957 data sets were taken at 199 distinct locations, including urban and rural sites covering all 18 Administrative Districts of Hong Kong. The survey shows that the environmental light pollution problem in Hong Kong is severe - the urban night-skies (sky brightness at 15.0 mag per arcsec square) are on average ~100 times brighter than at the darkest rural sites (20.1 mag per arcsec square), indicating that the high lighting densities in the densely populated residential and commercial areas lead to light pollution. In the worst polluted urban location studied, the night-sky at 13.2 mag per arcsec square can be over 500 times brighter than the darkest sites in Hong Kong. The observed night-sky brightness is found to be affected by human factors such as land utilization and population density of the observation sites, together with meteorological and/or environmental factors. Moreover, earlier night-skies (at 9:30pm local time) are generally brighter than later time (at 11:30pm), which can be attributed to some public and commercial lightings being turned off later at night. On the other hand, no concrete relationship between the observed sky brightness and air pollutant concentrations could be established with the limited survey sampling. Results from this survey will serve as an important database for the public to assess whether new rules and regulations are necessary to control the use of outdoor lightings in Hong Kong.",
+  "url": "http://arxiv.org/abs/1106.3842v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "physics/0703182v1",
+  "lang": "en",
+  "title": "Lake Titicaca - Physics of an Inherited Hydropower Macroproject Proposal",
+  "text": "Shared almost evenly by Peru and Bolivia, Lake Titicaca is situated on an Altiplano endorheic region of the northern Andes Mountains. Rio Desaguadero is the lake only outlet. From 1908, several macro-engineers speculated on the creation of a second, completely artificial, outlet for Lake Titicaca freshwater. Here we reconsider several 20th Century macroproject proposals, with the goal of examining and enhancing this technically interesting South American 21st Century Macro-engineering inheritance.",
+  "url": "http://arxiv.org/abs/physics/0703182v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2210.14131v1",
+  "lang": "en",
+  "title": "Light pollution and the concentration of anthropogenic photons in the terrestrial atmosphere",
+  "text": "Light pollution can be rigorously described in terms of the volume concentration of anthropogenic photons (light quanta) in the terrestrial atmosphere. This formulation, consistent with the basic physics of the emission, scattering and absorption of light, allows one to express light pollution levels in terms of particle volume concentrations, in a completely analogous way as it is currently done with other classical pollutants, like particulate matter or molecular contaminants. In this work we provide the explicit conversion equations between the photon volume concentration and the traditional light photometry quantities. This equivalent description of the light pollution levels provides some relevant insights that help to identify artificial light at night as a standard pollutant. It also enables a complementary way of expressing artificial light exposures for environmental and public health research and regulatory purposes.",
+  "url": "http://arxiv.org/abs/2210.14131v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2110.10465v1",
+  "lang": "en",
+  "title": "Water Quality of Lake Mjøsa through Satellite Images: A Preliminary Study",
+  "text": "Since around 2010, the water quality in lake Mjøsa has begun to decline after an earlier successful effort to improve the water quality (\\textit{Mjøsaksjonen}). In this study, we investigate the possibility of using satellite imagery to monitor the water quality of lake Mjøsa, and also compare the use of such an approach to current methods for monitoring the lake. Using satellite images for remote sensing has layers of complexity that were not apparent to us at first, and this paper summarizes some of our findings by discussing factors of water quality, state of the art for use of satellite imagery for water quality and some of our own initial results. While our results where not too accurate for this preliminary study, it gives an introduction to the field and some of the methods that may bring better results for further research. Satellite images can play an important role in monitoring changing waters. The field is in development and many factors of water quality may be analysed with increasing levels of accuracy.",
+  "url": "http://arxiv.org/abs/2110.10465v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "1101.2693v1",
+  "lang": "en",
+  "title": "Calibration of the Transport Parameters of a Local Problem of Water Quality in Igapó I Lake",
+  "text": "The calibration of a model refers to the process by which one can estimate some parameters by comparisons with observed data. Due to the dynamical nature of the environment, variations between predicted and observed values occur. Thus, the environmental parameters may vary due to random temperature changes, time of discharge flow, time of the day, and other conditions. Such variations can be minimized by identifying and optimizing some parameters of the transport model, like the values of diffusion coefficients in x and y directions and the kinetic parameter that describes the process of removing pollutants. This paper presents results concerning the calibration of transport parameters for two-dimensional problems of water quality (fecal coliform control) at Igapó I Lake, located in Londrina, Paraná, Brazil. Thus, the convection-diffusion-reaction equation, which describes mathematically the process studied in this work, is resolved by a semidiscrete finite element method (SUPG) which combines finite differences in time and finite elements in space.",
+  "url": "http://arxiv.org/abs/1101.2693v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "1009.2231v2",
+  "lang": "en",
+  "title": "Symbolic landforms created by ancient earthworks near Lake Titicaca",
+  "text": "Interesting landforms created by an ancient network of earthworks are shown, using Google satellite imagery enhanced by an image processing. This network covers a large part of the land near the Titicaca Lake. Satellite images clearly display the slopes of hills criss-crossed with terrace walls and the surfaces of the plains covered with raised fields, indicating that this was once a highly productive agricultural place for the south central Andes. Some of the landforms are rather remarkable, having a clear symbolic function. Among them, there are structures which seem to represent birds, where ponds are their eyes.",
+  "url": "http://arxiv.org/abs/1009.2231v2"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "1804.02436v1",
+  "lang": "en",
+  "title": "Water Bridging Dynamics of Polymerase Chain Reaction in the Gauge Theory Paradigm of Quantum Fields",
+  "text": "We discuss the role of water bridging the DNA-enzyme interaction by resorting to recent results showing that London dispersion forces between delocalized electrons of base pairs of DNA are responsible for the formation of dipole modes that can be recognized by \\textit{Taq} polymerase. We describe the dynamic origin of the high efficiency and precise targeting of \\textit{Taq} activity in PCR. The spatiotemporal distribution of interaction couplings, frequencies, amplitudes, and phase modulations comprise a pattern of fields which constitutes the electromagnetic image of DNA in the surrounding water, which is what the polymerase enzyme actually recognizes in the DNA water environment. The experimental realization of PCR amplification, achieved through replacement of the DNA template by the treatment of pure water with electromagnetic signals recorded from viral and bacterial DNA solutions, is found consistent with the gauge theory paradigm of quantum fields.",
+  "url": "http://arxiv.org/abs/1804.02436v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "1007.5296v1",
+  "lang": "en",
+  "title": "Study of flow and dispersion of pollutants in the Igapó I Lake",
+  "text": "This work proposes a mathematical model on the water quality for Igapó I Lake, located in Londrina, Paraná. A qualitative analysis on the pollution of the lake is carried out through numerical simulations which provide informations for the understanding of the processes involved. For the hydrodynamic flow of the lake, a horizontal two-dimensional model is considered. The hydrodynamic velocity field is simulated by the Navier-Stokes and pressure equations, supposing an incompressible newtonian fluid. This hydrodynamic velocity field is inserted in the reactive-transport model. The reactive part of this model considers only the carbon-nitrogen cycle, described by the QUAL2E model. A qualitative and quantitative analysis of the numerical simulations conducted in function of the deficit of dissolved oxygen, of the biochemical oxygen demand and of the load of pollutants provided a better understanding of the hydrology and of the water quality in the Igapó I Lake.",
+  "url": "http://arxiv.org/abs/1007.5296v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2402.04884v1",
+  "lang": "en",
+  "title": "Topological relations in water quality monitoring",
+  "text": "The Alqueva Multi-Purpose Project (EFMA) is a massive abduction and storage infrastructure system in the Alentejo, which has a water quality monitoring network with almost thousands of water quality stations distributed across three subsystems: Alqueva, Pedrogão, and Ardila. Identification of pollution sources in complex infrastructure systems, such as the EFMA, requires recognition of water flow direction and delimitation of areas being drained to specific sampling points. The transfer channels in the EFMA infrastructure artificially connect several water bodies that do not share drainage basins, which further complicates the interpretation of water quality data because the water does not flow exclusively downstream and is not restricted to specific basins. The existing user-friendly GIS tools do not facilitate the exploration and visualisation of water quality data in spatial-temporal dimensions, such as defining temporal relationships between monitoring campaigns, nor do they allow the establishment of topological and hydrological relationships between different sampling points. This thesis work proposes a framework capable of aggregating many types of information in a GIS environment, visualising large water quality-related datasets and, a graph data model to integrate and relate water quality between monitoring stations and land use. The graph model allows to exploit the relationship between water quality in a watercourse and reservoirs associated with infrastructures. The graph data model and the developed framework demonstrated encouraging results and has proven to be preferred when compared to relational databases.",
+  "url": "http://arxiv.org/abs/2402.04884v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2207.04805v3",
+  "lang": "en",
+  "title": "Monitoring pollution pathways in river water by predictive path modelling using untargeted GC-MS measurements",
+  "text": "A comprehensive approach to protect river water quality is needed within the European Water Framework Directive. Non-target screening of a complete chemical fingerprint of the aquatic ecosystem is essential, to identify chemicals of emerging concern and to reveal their suspicious dynamic patterns in river water. This requires a new combination of two measurement paradigms: the path of potential pollution should be traced through the river network, while there may be many compounds that make up this chemical composition - both known and unknown. Dedicated data processing of ongoing GC-MS measurements at 9 sites along the Rhine using PARAFAC2 for non-target screening, combined with spatiotemporal modelling of these sites within the river network using path modelling (Process PLS), provided a new integrated approach to track chemicals through the Rhine catchment, and tentatively identify known and as-yet unknown potential pollutants based on non-target screening and spatiotemporal behaviour.",
+  "url": "http://arxiv.org/abs/2207.04805v3"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "cs/0407024v1",
+  "lang": "en",
+  "title": "An agent-based intelligent environmental monitoring system",
+  "text": "Fairly rapid environmental changes call for continuous surveillance and on-line decision making. There are two main areas where IT technologies can be valuable. In this paper we present a multi-agent system for monitoring and assessing air-quality attributes, which uses data coming from a meteorological station. A community of software agents is assigned to monitor and validate measurements coming from several sensors, to assess air-quality, and, finally, to fire alarms to appropriate recipients, when needed. Data mining techniques have been used for adding data-driven, customized intelligence into agents. The architecture of the developed system, its domain ontology, and typical agent interactions are presented. Finally, the deployment of a real-world test case is demonstrated.",
+  "url": "http://arxiv.org/abs/cs/0407024v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2307.11630v2",
+  "lang": "en",
+  "title": "Multiparameter Water Quality Monitoring System for Continuous Monitoring of Fresh Waters",
+  "text": "Due to the global water crisis there is a strong need for real-time water quality monitoring with high temporal and spatial resolution. This paper presents an economical multiparameter water quality monitoring system for continuous monitoring of fresh waters. It is based on a sensor node that integrates turbidity, temperature, and conductivity sensors, a miniature eighteen-channel spectrophotometer, and a sensor for the detection of thermotolerant coliforms, which is a major novelty of the system. Due to the influence of water impurities on the measurement of thermotolerant coliforms, a heuristic method has been developed to mitigate this effect. Moreover, the sensor is low power and with an integrated Long Range Wide Area Network module, it comprises a system that is wireless sensor network ready and can send data to a dedicated server. In addition, the system is submersible, capable of long-term field operation, and significantly cheaper in comparison to existing solutions. The purpose of the system is to give early warning of incidental pollution situations, thus enabling authorities to take action regarding further prevention of such occasions.",
+  "url": "http://arxiv.org/abs/2307.11630v2"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2512.18466v1",
+  "lang": "en",
+  "title": "Self-organizing maps for water quality assessment in reservoirs and lakes: A systematic literature review",
+  "text": "Sustainable water quality underpins ecological balance and water security. Assessing and managing lakes and reservoirs is difficult due to data sparsity, heterogeneity, and nonlinear relationships among parameters. This review examines how Self-Organizing Map (SOM), an unsupervised AI technique, is applied to water quality assessment. It synthesizes research on parameter selection, spatial and temporal sampling strategies, and clustering approaches. Emphasis is placed on how SOM handles multidimensional data and uncovers hidden patterns to support effective water management. The growing availability of environmental data from in-situ sensors, remote sensing imagery, IoT technologies, and historical records has significantly expanded analytical opportunities in environmental monitoring. SOM has proven effective in analysing complex datasets, particularly when labelled data are limited or unavailable. It enables high-dimensional data visualization, facilitates the detection of hidden ecological patterns, and identifies critical correlations among diverse water quality indicators. This review highlights SOMs versatility in ecological assessments, trophic state classification, algal bloom monitoring, and catchment area impact evaluations. The findings offer comprehensive insights into existing methodologies, supporting future research and practical applications aimed at improving the monitoring and sustainable management of lake and reservoir ecosystems.",
+  "url": "http://arxiv.org/abs/2512.18466v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2512.13189v1",
+  "lang": "en",
+  "title": "Assessment Of Selected Trace Elements Concentration in Eleyele Lake-Water, Ibadan South Western Nigeria",
+  "text": "Eleyele Lake has enormous economic importance as it is completely surrounded by various communities which discharge their domestic waste directly into the lake. This alters the physical, chemical and biological characteristics of the lake. It is essential to assess the water for its various usage. Twelve (12) samples were collected from various locations of the lake and analysed. Some physical parameters (electrical conductivity, Total Dissolved Solids, Ph and temperature were determined in-situ. The rest of the sample was taken to the laboratory for various chemical analysis and the results were compared to the WHO standards. The chemical extent of the contamination was determined by the contamination factor, degree of contamination and Geo-Accumulation Index. The physical parameters show that the TDS has an average of 122.2ppm and EC was uniform throughout the various points of reading suggesting that the lake is fresh water. The pH averaged at 72, temperature at 27.2 degrees. The selected trace element falls within the WHO acceptable limits. Their contamination indices showed that Ba, Co, Cs, Cu, Mo, Rb, Sr and Zn are generally less than one depicting their geogenic origin. The high degree of contamination is influenced by high levels of Al and Fe due to human activities and industrial waste disposal and can lead to anemia, osteomalacia (brittle or soft bones), cardiac arrest, stomach problems, nausea, and hemochromatosis. Thus, Eleyele lake is not advisable for consumption.",
+  "url": "http://arxiv.org/abs/2512.13189v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2410.14929v1",
+  "lang": "en",
+  "title": "Water quality polluted by total suspended solids classified within an Artificial Neural Network approach",
+  "text": "This study investigates the application of an artificial neural network framework for analysing water pollution caused by solids. Water pollution by suspended solids poses significant environmental and health risks. Traditional methods for assessing and predicting pollution levels are often time-consuming and resource-intensive. To address these challenges, we developed a model that leverages a comprehensive dataset of water quality from total suspended solids. A convolutional neural network was trained under a transfer learning approach using data corresponding to different total suspended solids concentrations, with the goal of accurately predicting low, medium and high pollution levels based on various input variables. Our model demonstrated high predictive accuracy, outperforming conventional statistical methods in terms of both speed and reliability. The results suggest that the artificial neural network framework can serve as an effective tool for real-time monitoring and management of water pollution, facilitating proactive decision-making and policy formulation. This approach not only enhances our understanding of pollution dynamics but also underscores the potential of machine learning techniques in environmental science.",
+  "url": "http://arxiv.org/abs/2410.14929v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2301.08800v2",
+  "lang": "en",
+  "title": "In-situ Water quality monitoring in Oil and Gas operations",
+  "text": "From agriculture to mining, to energy, surface water quality monitoring is an essential task. As oil and gas operators work to reduce the consumption of freshwater, it is increasingly important to actively manage fresh and non-fresh water resources over the long term. For large-scale monitoring, manual sampling at many sites has become too time-consuming and unsustainable, given the sheer number of dispersed ponds, small lakes, playas, and wetlands over a large area. Therefore, satellite-based environmental monitoring presents great potential. Many existing satellite-based monitoring studies utilize index-based methods to monitor large water bodies such as rivers and oceans. However, these existing methods fail when monitoring small ponds-the reflectance signal received from small water bodies is too weak to detect. To address this challenge, we propose a new Water Quality Enhanced Index (WQEI) Model, which is designed to enable users to determine contamination levels in water bodies with weak reflectance patterns. Our results show that 1) WQEI is a good indicator of water turbidity validated with 1200 water samples measured in the laboratory, and 2) by applying our method to commonly available satellite data (e.g. LandSat8), one can achieve high accuracy water quality monitoring efficiently in large regions. This provides a tool for operators to optimize the quality of water stored within surface storage ponds and increasing the readiness and availability of non-fresh water.",
+  "url": "http://arxiv.org/abs/2301.08800v2"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2603.14244v1",
+  "lang": "en",
+  "title": "Design of a Bio-Inspired Miniature Submarine for Low-Cost Water Quality Monitoring",
+  "text": "Water quality monitoring is essential for protecting aquatic ecosystems and detecting environmental pollution. This paper presents the design and experimental validation of a bio-inspired miniature submarine for low-cost water quality monitoring. Inspired by the jet propulsion mechanism of squids, the proposed system employs pump-driven water jets for propulsion and steering, combined with a pump-based buoyancy control mechanism that enables both depth regulation and water sampling. The vehicle integrates low-cost, commercially available components including an ESP32 microcontroller, IMU, pressure sensor, GPS receiver, and LoRa communication module. The complete system can be constructed at a hardware cost of approximately $122.5, making it suitable for educational and environmental monitoring applications. Experimental validation was conducted through pool tests and field trials in a lake. During a 360 degrees rotation test, roll and pitch deviations remained within +/-2 degrees and +/-1.5 degrees, respectively, demonstrating stable attitude control. Steering experiments showed a heading step response with approximately 2 s rise time and 5 s settling time. Depth control experiments achieved a target depth of 2.5 m with steady-state error within +/-0.1 m. Field experiments further demonstrated reliable navigation and successful water sampling operations. The results confirm that the proposed platform provides a compact, stable, and cost-effective solution for small-scale aquatic environmental monitoring.",
+  "url": "http://arxiv.org/abs/2603.14244v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2311.10579v1",
+  "lang": "en",
+  "title": "Graph Neural Networks for Pressure Estimation in Water Distribution Systems",
+  "text": "Pressure and flow estimation in Water Distribution Networks (WDN) allows water management companies to optimize their control operations. For many years, mathematical simulation tools have been the most common approach to reconstructing an estimate of the WDN hydraulics. However, pure physics-based simulations involve several challenges, e.g. partially observable data, high uncertainty, and extensive manual configuration. Thus, data-driven approaches have gained traction to overcome such limitations. In this work, we combine physics-based modeling and Graph Neural Networks (GNN), a data-driven approach, to address the pressure estimation problem. First, we propose a new data generation method using a mathematical simulation but not considering temporal patterns and including some control parameters that remain untouched in previous works; this contributes to a more diverse training data. Second, our training strategy relies on random sensor placement making our GNN-based estimation model robust to unexpected sensor location changes. Third, a realistic evaluation protocol considers real temporal patterns and additionally injects the uncertainties intrinsic to real-world scenarios. Finally, a multi-graph pre-training strategy allows the model to be reused for pressure estimation in unseen target WDNs. Our GNN-based model estimates the pressure of a large-scale WDN in The Netherlands with a MAE of 1.94mH$_2$O and a MAPE of 7%, surpassing the performance of previous studies. Likewise, it outperformed previous approaches on other WDN benchmarks, showing a reduction of absolute error up to approximately 52% in the best cases.",
+  "url": "http://arxiv.org/abs/2311.10579v1"
+ },
+ {
+  "source": "arxiv",
+  "source_id": "2408.00808v2",
+  "lang": "en",
+  "title": "LightViz: Autonomous Light-field Surveying and Mapping for Distributed Light Pollution Monitoring",
+  "text": "Existing technologies for distributed light-field mapping and light pollution monitoring (LPM) rely on either remote satellite imagery or manual light surveying with single-point sensors such as SQMs (sky quality meters). These modalities offer low-resolution data that are not informative for dense light-field mapping, pollutant factor identification, or sustainable policy implementation. In this work, we propose LightViz -- an interactive software interface to survey, simulate, and visualize light pollution maps in real-time. As opposed to manual error-prone methods, LightViz (i) automates the light-field data collection and mapping processes; (ii) provides a platform to simulate various light sources and intensity attenuation models; and (iii) facilitates effective policy identification for conservation. To validate the end-to-end computational pipeline, we design a distributed light-field sensor suit, collect data on Florida coasts, and visualize the distributed light-field maps. In particular, we perform a case study at St. Johns County in Florida, which has a two-decade conservation program for lighting ordinances. The experimental results demonstrate that LightViz can offer high-resolution light-field mapping and provide interactive features to simulate and formulate community policies for light pollution mitigation. We also propose a mathematical formulation for light footprint evaluation, which we integrated into LightViz for targeted LPM in vulnerable communities. A test-case of the LightViz software release is available at: https://github.com/uf-robopi/LightViz.",
+  "url": "http://arxiv.org/abs/2408.00808v2"
+ }
+]

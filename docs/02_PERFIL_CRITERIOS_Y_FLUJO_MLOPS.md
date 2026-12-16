@@ -1,6 +1,6 @@
 # 02 — Perfil, Criterios, Skills y Flujo de Trabajo de un Ingeniero ML/MLOps Profesional
 
-> **Propósito:** Eliminar "lagunas mentales" sobre cómo piensa, decide, diseña y opera un profesional de Machine Learning en producción — alineado con la bibliografía complementaria oficial del sílabo (**Chip Huyen, *Designing Machine Learning Systems*, O'Reilly 2022**) y las *Google Rules of Machine Learning*.
+**Criterio de trabajo en Quipu:** medir contra una línea base simple y exigir evidencia antes de promover un modelo. El flujo combina la bibliografía complementaria del sílabo (Chip Huyen, *Designing Machine Learning Systems*, 2022) y las *Google Rules of Machine Learning*. Las metas de ingeniería de este documento no forman parte de la [rúbrica oficial](01_REQUISITOS_Y_RUBRICA.md).
 
 ---
 
@@ -8,25 +8,25 @@
 
 Un ingeniero senior de sistemas de ML no empieza abriendo un notebook a entrenar algoritmos al azar. Aplica **8 criterios innegociables**:
 
-| Principio | Qué hace un novato | Qué hace un profesional | Cómo se aplica en OFFGRID |
+| Principio | Error común | Práctica recomendada | Aplicación en Quipu |
 |---|---|---|---|
 | **1. Problema antes que algoritmo** | Mete 7 algoritmos porque están en el sílabo | Define la métrica de negocio/usuario primero y exige que cada modelo gane a un baseline simple | Cada algoritmo tiene un rol causal (NMF/K-Means para cold-start, Isolation Forest para cuarentena, Q-Learning para presupuesto MB) |
 | **2. Datos limpios > Modelo complejo** | Entrena sobre datos crudos sin inspeccionar | Perfila nulos, duplicados, encodings, sesgos de muestreo y fugas antes de modelar | Detectamos encabezado con espacios en Wikispeedia, duplicados en ALICIA y stopwords bilingües EN+ES antes de escribir la app |
 | **3. Cero *Data Leakage* y splits realistas** | Hace `train_test_split` aleatorio en series temporales | Usa splits **cronológicos estrictos** y separa sesión completa en un solo conjunto | Split temporal en Wikispeedia (`train < valT <= val < testT <= test`) y exclusión de descargas automáticas como señal de interés |
-| **4. Reentrenar ≠ Mejorar** | Sobrescribe producción cada vez que corre `train.py` | Implementa **Champion–Challenger** con umbrales prefijados, segmentos e intervalo de confianza | Si un candidato mejora <1 pp, empeora un segmento >2 pp o aumenta bytes inútiles >1 pp, **se conserva el Champion** |
-| **5. Arquitectura desacoplada** | Acopla scraping, entrenamiento y UI en un solo archivo | Separa **Conectores → Feature Store → Entrenamiento → Registry → Inferencia → UI** | Si mañana cae OpenAlex o SciELO, el resto del sistema y la caché del Feature Store siguen operando |
+| **4. Reentrenar ≠ mejorar** | Sobrescribe producción al terminar el entrenamiento | Define **Champion–Challenger** con umbrales, comparaciones por segmento e intervalo de confianza | Conservar el Champion si el candidato no supera las compuertas del [scorecard vigente](16_METRICAS_EVALUACION_Y_VERSIONES_STACK.md) |
+| **5. Arquitectura desacoplada** | Acopla obtención de datos, entrenamiento y UI | Separa **Conectores → Feature Store → Entrenamiento → Registro → Inferencia → UI** | Ante fallos de fuentes habilitadas, recurrir a la instantánea curada en vez de bloquear el flujo |
 | **6. Offline-first y degradación elegante** | Asume red perfecta y APIs siempre en 200 OK | Maneja timeouts, `QuotaExceededError`, verificación SHA-256 y fallback manual sin romper la app | Si no hay modelo compatible o falla la red, el cliente conserva la última versión verificada o permite selección manual |
-| **7. Automatización verificable** | "En mi máquina funciona" | Todo cambio pasa por **CI** (tests + E2E offline) antes de **CD**; todo modelo pasa por **CT** con registro inmutable | 4 pipelines reales en GitHub Actions + rollback de 1 clic auditado |
-| **8. Privacidad y honestidad científica** | Recolecta todo por defecto y maquilla métricas | Consentimiento opt-in explícito, minimización de datos y reporte honesto de límites | Telemetría apagada por defecto; constancia explícita de fuentes bloqueadas (`429`/`403`) y muestras limitadas |
+| **7. Automatización verificable** | Se limita a pruebas locales | CI verifica los cambios antes de CD; CT evalúa candidatos con un registro versionado | Cuatro workflows de GitHub Actions y reversión auditada, pendientes de implementación y prueba |
+| **8. Privacidad y honestidad científica** | Recolecta datos por defecto y confunde estimaciones con mediciones | Exige consentimiento explícito, minimiza los datos y declara límites | Telemetría desactivada por defecto (`OFF`), `elapsed_ms` relativo al inicio de la sesión y resultados experimentales separados de la evidencia operativa |
 
 ---
 
-## 2. Mapa de Skills técnicas requeridas para ejecutar OFFGRID
+## 2. Competencias técnicas para implementar Quipu
 
 1. **Ingeniería de Datos y Contratos:** HTTP/REST/Atom, manejo de `User-Agent`, rate limits, normalización Unicode/URL, deduplicación determinística, formato columnar **Parquet** y validación de esquemas (**Pydantic**).
 2. **Machine Learning Aplicado (Scikit-learn / NumPy):** NLP clásico escalable (`TF-IDF` bilingüe), descomposición matricial (`TruncatedSVD`, `NMF`), clustering y métricas intrínsecas (`K-Means`, `AgglomerativeClustering`, Silhouette), detección de anomalías (`IsolationForest`) y diseño de **MDPs tabulares (`Q-Learning`)** con función de recompensa acotada y evaluada contra baselines.
-3. **Ingeniería Backend & APIs:** **FastAPI** asíncrono (`httpx` / `asyncio.gather` para consultas multi-fuente en paralelo con timeouts individuales), persistencia relacional (**PostgreSQL / SQLite**) con idempotencia (`UNIQUE(event_id)`), empaquetado **Docker** ligero (<512 MB RAM).
-4. **Ingeniería Frontend Offline-First (PWA):** **React + TypeScript**, **Service Workers** (`vite-plugin-pwa`), **IndexedDB** (`idb`) para documentos y apuntes, **Cache Storage** para assets de interfaz, `navigator.storage.estimate()`, hashing **SHA-256** con Web Crypto API y cola de sincronización con backoff exponencial.
+3. **Ingeniería backend y APIs (`uv`):** FastAPI asíncrono, consultas multifuente con límites por conector, persistencia idempotente (`UNIQUE(event_id)`) y contenedor Docker liviano. El presupuesto de memoria se estima en la [arquitectura ML](15_ARQUITECTURA_MODELO_ML_MLOPS.md); el uso real se medirá en el despliegue.
+4. **Ingeniería frontend offline-first (`pnpm`):** React y TypeScript, Service Worker y Cache Storage para la interfaz, e IndexedDB para documentos y apuntes. Verificar cuota e integridad con SHA-256; mantener la búsqueda libre en el dispositivo. La [búsqueda federada](06_CONTRATOS_API_Y_BASE_DE_DATOS.md) identifica el tema únicamente por el `topic_id` de uno de los [cinco temas curados](10_METODOS_CRITERIOS_Y_TEMAS_DEMO.md), sin enviar texto libre.
 5. **MLOps & DevOps:** **Feature Store** versionado, **Model Registry** inmutable, **GitHub Actions** (CI/CD/CT/Monitoring), **Pytest** (tests unitarios + pruebas de envenenamiento de datos) y **Playwright** (E2E real simulando `context.setOffline(true)`).
 6. **Comunicación Técnica y Operación TI:** Documentación orientada a baja carga cognitiva (*runbooks* reproducibles, diagramas claros, registro de decisiones arquitectónicas y respuesta directa basada en evidencia).
 
@@ -48,15 +48,17 @@ flowchart LR
 
 ### Detalle operativo de cada etapa (criterio de salida — *Definition of Done*)
 
-1. **Discovery y alcance:** Problema, diferenciación real (vs Google/Moodle), perfiles de usuario y criterios de rúbrica congelados (hecho).
-2. **Auditoría real de datos y APIs:** Descarga y verificación HTTP real de todas las fuentes, registro de fallos/bloqueos y gotchas de parseo (hecho en `docs/datasets/` y `docs/04_BITACORA_INVESTIGACION.md`).
+La auditoría de datos, las pruebas de fuentes y los experimentos de investigación se documentan en la [bitácora](04_BITACORA_INVESTIGACION.md) y el [scorecard](16_METRICAS_EVALUACION_Y_VERSIONES_STACK.md). El Feature Store semilla no equivale a un pipeline operativo: todavía no hay aplicación, despliegue ni ejecuciones de CI/CD/CT/Monitoring. El [estado vivo](../HANDOFF.md) registra qué queda por hacer.
+
+1. **Descubrimiento y alcance:** Definir el problema, la diferenciación del producto, los perfiles de usuario y las evidencias para la rúbrica.
+2. **Auditoría de datos y APIs:** Verificar las fuentes, descargar los datasets disponibles y registrar fallos, bloqueos y problemas de procesamiento.
 3. **Contratos de datos y Feature Store:** Definir modelos Pydantic (`SearchRequest`, `Document`, `PackManifest`, `TelemetryEvent`, `ModelRelease`) y script determinístico que genera el snapshot Parquet con hash SHA-256.
-4. **Baseline y modelos versionados:** Implementar pipeline ML/RL reproducible con semilla fija (`random_state=42`), serialización de artefactos y tests automáticos que prueben que Q-Learning supera a Greedy y que Isolation Forest bloquea lotes tóxicos.
-5. **Backend + Registry + Persistencia:** FastAPI con conectores resilientes (timeout 5 s por fuente + fallback a snapshot local), tabla `events` idempotente, endpoints `/admin/*` y Dockerfile probado localmente.
+4. **Líneas base y modelos versionados:** Implementar el pipeline ML/RL reproducible, versionar artefactos y contrastar la cobertura de Q-Learning con Greedy bajo el mismo presupuesto; aplicar a cada modelo los criterios de `docs/16`.
+5. **Backend, registro y persistencia:** Verificar los límites y el respaldo por instantánea de los conectores, la idempotencia de telemetría, las rutas `/admin/*` y la imagen del backend.
 6. **Frontend PWA en inglés:** Interfaz limpia orientada a móvil y escritorio, descarga atómica a IndexedDB, verificación SHA-256 y modo avión comprobado en navegador real.
 7. **Automatización CI/CD/CT/Monitoring:** Los 4 workflows en GitHub Actions ejecutándose en verde; prueba deliberada de un PR roto bloqueado por CI.
-8. **Deploy en producción y pruebas de caos:** Cloudflare Pages + Render + Supabase conectados; prueba de modo avión en teléfono físico + prueba de lote envenenado en CT + prueba de rollback.
-9. **Informe TI y Video:** Redacción del informe técnico con evidencias reales de los pipelines y grabación verificada de la exposición.
+8. **Despliegue y pruebas de fallo:** Conectar la PWA en Vercel, la API en Azure Container Apps (imagen `linux/amd64` en GHCR) y PostgreSQL en Supabase. Verificar modo avión en teléfono físico, cuarentena de un lote de prueba y reversión.
+9. **Informe TI y video:** Documentar las ejecuciones observadas de los workflows y verificar el acceso a la grabación. Si falta evidencia, declararla pendiente; la fecha de exposición no reduce los criterios de salida.
 
 ---
 
