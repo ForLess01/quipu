@@ -12,6 +12,14 @@ jobs:
     timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
+      # The API scales to zero (docs/12 free grant); a cold start takes ~15 s, so wake it first
+      # and keep the three-second budget for warm latency.
+      - name: Wake the scale-to-zero API
+        env:
+          API_URL: ${{ vars.API_URL }}
+        run: |
+          curl --silent --show-error --proto '=https' --output /dev/null --max-time 60 \
+            --retry 3 --retry-all-errors --retry-delay 5 "${API_URL%/}/api/health"
       - name: Check API, PWA and release consistency under three seconds
         env:
           API_URL: ${{ vars.API_URL }}
