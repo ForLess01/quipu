@@ -9,7 +9,8 @@
 <p align="center">
   <a href="https://quipu-rouge.vercel.app"><strong>Open the app</strong></a> ·
   <a href="https://quipu-api.ambitiousbay-38f6af96.eastus.azurecontainerapps.io/api/health">API health</a> ·
-  <a href="https://github.com/ForLess01/quipu/actions">Pipelines</a>
+  <a href="https://github.com/ForLess01/quipu/actions">Pipelines</a> ·
+  <a href="INFORME_TECNICO.md">IT operations report (ES)</a>
 </p>
 
 Academic project for SIS320 (Machine Learning), Unit 2 — Universidad Nacional del Altiplano, Puno.
@@ -95,6 +96,11 @@ Remote PostgreSQL connections must use `sslmode=verify-full`.
 | `Production delivery` | green CI on `main` | Publishes the image to GHCR, updates the API by immutable digest, verifies the staged PWA, then promotes it; restores the previous API image or PWA if a check fails. |
 | `Demo challenger evaluation` | weekly / manual | Trains a challenger in an isolated registry and applies the champion–challenger gate (paired bootstrap, McNemar); the champion only changes when the gate passes. |
 | `Production monitoring` | every 6 hours / manual | Checks API health, database, PWA and release consistency within three seconds. |
+
+## Operations
+
+The technical report for the IT team that maintains Quipu (tools, code organization, initial deployment,
+CI/CD/CT/monitoring flows, runbook and evidence) is in [`INFORME_TECNICO.md`](INFORME_TECNICO.md) (Spanish).
 
 ## Data and licenses
 
