@@ -19,6 +19,7 @@ class Settings(BaseSettings):
     admin_key: SecretStr | None = None
     data_dir: Path = REPO_ROOT / "data"
     db_path: Path = REPO_ROOT / "backend" / "var" / "quipu.sqlite3"
+    database_url: SecretStr | None = None
     snapshot_dir: Path = REPO_ROOT / "data" / "snapshots"
     app_version: str = "0.1.0"
     catalog_version: str = "2026.12.15"

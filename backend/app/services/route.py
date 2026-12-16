@@ -8,8 +8,8 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from app.db.registry_sqlite import SqliteRegistryRepository
-from app.db.sqlite import SerializedConnection, transaction
+from app.db.registry_sqlite import SqlRegistryRepository
+from app.db.sqlite import DatabaseConnection, transaction
 from app.ml.route import (
     RouteModel,
     build_graph,
@@ -71,7 +71,7 @@ def load_route_bundle(raw_dir: Path | None = None, feature_store_dir: Path | Non
 
 
 class RouteService:
-    def __init__(self, db: SerializedConnection, env: str, catalog_version: str, bundle: RouteModelBundle):
+    def __init__(self, db: DatabaseConnection, env: str, catalog_version: str, bundle: RouteModelBundle):
         self._db = db
         self._env = env
         self._catalog_version = catalog_version
@@ -81,7 +81,7 @@ class RouteService:
         catalog, graph, model = self._bundle.catalog, self._bundle.graph, self._bundle.model
         if start not in catalog or goal not in catalog or start == goal:
             raise InvalidRouteError
-        release = SqliteRegistryRepository(self._db).get_active(self._env)
+        release = SqlRegistryRepository(self._db).get_active(self._env)
         if release is None:
             raise NoActiveReleaseError
         candidates = [v for v in graph.get(start, ()) if v in catalog]

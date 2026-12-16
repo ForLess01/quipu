@@ -6,11 +6,13 @@ import threading
 from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
+from psycopg import Error as PostgresError
 from pydantic import BaseModel
 
 from app.api.deps import DbDep, SettingsDep
 from app.connectors.errors import NoDataAvailableError
-from app.db.registry_sqlite import SqliteRegistryRepository
+from app.db.registry_sqlite import SqlRegistryRepository
+from app.db.sqlite import DatabaseConnection
 from app.services.doc_store import DocStore
 from app.services.pack import (
     IneligibleDocsError,
@@ -67,8 +69,8 @@ class ManifestResponse(BaseModel):
     compatible: bool
 
 
-def _active_release(db: sqlite3.Connection, env: str):
-    return SqliteRegistryRepository(db).get_active(env)
+def _active_release(db: DatabaseConnection, env: str):
+    return SqlRegistryRepository(db).get_active(env)
 
 
 @router.get("/health")
@@ -77,7 +79,7 @@ def health(settings: SettingsDep, db: DbDep, store: DocStoreDep, response: Respo
         db.execute("SELECT 1").fetchone()
         db_ok = True
         release = _active_release(db, settings.env)
-    except sqlite3.Error:
+    except (sqlite3.Error, PostgresError):
         db_ok, release = False, None
     ok = db_ok and release is not None
     if not ok:
@@ -103,7 +105,7 @@ def manifest_latest(
         raise HTTPException(status_code=403, detail="environment_mismatch")  # env may only confirm the scope
     try:
         release = _active_release(db, settings.env)
-    except sqlite3.Error:
+    except (sqlite3.Error, PostgresError):
         release = None
     if release is None:
         raise HTTPException(status_code=503, detail="no_active_release")

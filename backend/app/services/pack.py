@@ -2,15 +2,14 @@
 
 import hashlib
 import json
-import sqlite3
 import uuid
 from typing import Annotated, Any
 
 from pydantic import BaseModel, Field, StringConstraints, model_validator
 
 from app.api.deps import StrictModel
-from app.db.registry_sqlite import SqliteRegistryRepository
-from app.db.sqlite import WRITE_LOCK, transaction
+from app.db.registry_sqlite import SqlRegistryRepository
+from app.db.sqlite import WRITE_LOCK, DatabaseConnection, transaction
 from app.ml.packer import PackItem, plan_pack
 from app.mlops.feature_store import FeatureStoreError, load_peru_guided_catalog
 from app.services.doc_store import DocStore, ServedDoc
@@ -103,13 +102,13 @@ class PackDownloadResponse(BaseModel):
 
 
 class PackPlannerService:
-    def __init__(self, db: sqlite3.Connection, store: DocStore, environment: str) -> None:
+    def __init__(self, db: DatabaseConnection, store: DocStore, environment: str) -> None:
         self._db = db
         self._store = store
         self._env = environment
 
     def plan(self, request: PackPlanRequest) -> PackPlanResponse:
-        release = SqliteRegistryRepository(self._db).get_active(self._env)
+        release = SqlRegistryRepository(self._db).get_active(self._env)
         if release is None:
             raise NoActiveReleaseError
         docs = self._store.get_all(request.doc_ids)
@@ -163,7 +162,7 @@ class PackPlannerService:
 
 
 class PackBuilderService:
-    def __init__(self, db: sqlite3.Connection, store: DocStore, settings: Settings) -> None:
+    def __init__(self, db: DatabaseConnection, store: DocStore, settings: Settings) -> None:
         self._db = db
         self._store = store
         self._env = settings.env
@@ -171,7 +170,7 @@ class PackBuilderService:
 
     def _guided_files(self, ids: list[str], release_id: str, version: str) -> list[PackFile]:
         # Resolve only the authorized subset, never publish catalog entries to the search planner.
-        release = SqliteRegistryRepository(self._db).get_active(self._env)
+        release = SqlRegistryRepository(self._db).get_active(self._env)
         if (
             release is None
             or release.release_id != release_id

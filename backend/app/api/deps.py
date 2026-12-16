@@ -8,7 +8,7 @@ from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 from pydantic import BaseModel, ConfigDict
 
-from app.db.sqlite import SerializedConnection
+from app.db.sqlite import DatabaseConnection
 from app.mlops.registry import ReleaseRegistry
 from app.settings import Settings
 
@@ -23,7 +23,7 @@ def get_settings(request: Request) -> Settings:
     return request.app.state.settings
 
 
-def get_db(request: Request) -> SerializedConnection:
+def get_db(request: Request) -> DatabaseConnection:
     return request.app.state.db
 
 
@@ -32,7 +32,7 @@ def get_registry(request: Request) -> ReleaseRegistry:
 
 
 SettingsDep = Annotated[Settings, Depends(get_settings)]
-DbDep = Annotated[SerializedConnection, Depends(get_db)]
+DbDep = Annotated[DatabaseConnection, Depends(get_db)]
 RegistryDep = Annotated[ReleaseRegistry, Depends(get_registry)]
 
 

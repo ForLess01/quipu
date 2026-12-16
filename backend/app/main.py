@@ -1,4 +1,4 @@
-"""FastAPI composition root: settings, SQLite, release registry, federated search and routers."""
+"""FastAPI composition root: settings, persistence, release registry, search and routers."""
 
 from collections.abc import AsyncIterator
 from contextlib import asynccontextmanager
@@ -15,7 +15,8 @@ from app.connectors.clock import SystemClock
 from app.connectors.factory import build_connectors
 from app.connectors.federation import FederatedSearch
 from app.connectors.snapshot import SnapshotStore
-from app.db.registry_sqlite import SqliteRegistryRepository
+from app.db.postgres import connect_postgres
+from app.db.registry_sqlite import SqlRegistryRepository
 from app.db.sqlite import connect
 from app.mlops.registry import ReleaseRegistry
 from app.settings import Settings
@@ -28,8 +29,12 @@ def create_app(
 
     @asynccontextmanager
     async def lifespan(app: FastAPI) -> AsyncIterator[None]:
-        app.state.db = connect(settings.db_path)
-        app.state.registry = ReleaseRegistry(SqliteRegistryRepository(app.state.db))
+        app.state.db = (
+            connect_postgres(settings.database_url.get_secret_value())
+            if settings.database_url is not None
+            else connect(settings.db_path)
+        )
+        app.state.registry = ReleaseRegistry(SqlRegistryRepository(app.state.db))
         http_client: httpx.AsyncClient | None = None
         if federated_search is None:
             clock = SystemClock()

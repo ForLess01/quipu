@@ -8,9 +8,9 @@ is released, so a reader can never run inside (or observe) another thread's open
 import sqlite3
 import threading
 from collections.abc import Iterable, Iterator, Sequence
-from contextlib import contextmanager
+from contextlib import AbstractContextManager, contextmanager
 from pathlib import Path
-from typing import Any
+from typing import Any, Literal, Protocol
 
 SCHEMA_PATH = Path(__file__).with_name("schema_sqlite.sql")
 WRITE_LOCK = threading.RLock()
@@ -41,8 +41,21 @@ class Result:
         return iter(self.fetchall())
 
 
+class DatabaseConnection(Protocol):
+    @property
+    def dialect(self) -> Literal["sqlite", "postgres"]: ...
+
+    def execute(self, sql: str, parameters: Sequence[Any] = ()) -> Result: ...
+
+    def transaction(self) -> AbstractContextManager["DatabaseConnection"]: ...
+
+    def close(self) -> None: ...
+
+
 class SerializedConnection:
     """Thread-safe facade over one `sqlite3.Connection` (only the calls the app uses)."""
+
+    dialect: Literal["sqlite"] = "sqlite"
 
     def __init__(self, conn: sqlite3.Connection) -> None:
         self._conn = conn
@@ -69,6 +82,28 @@ class SerializedConnection:
         with WRITE_LOCK:
             self._conn.close()
 
+    @contextmanager
+    def transaction(self) -> Iterator["SerializedConnection"]:
+        with WRITE_LOCK:
+            if self.in_transaction:
+                self.execute("SAVEPOINT quipu_nested")
+                try:
+                    yield self
+                except BaseException:
+                    self.execute("ROLLBACK TO SAVEPOINT quipu_nested")
+                    raise
+                finally:
+                    self.execute("RELEASE SAVEPOINT quipu_nested")
+                return
+            self.execute("BEGIN IMMEDIATE")
+            try:
+                yield self
+                self.execute("COMMIT")
+            except BaseException:
+                if self.in_transaction:
+                    self.execute("ROLLBACK")
+                raise
+
 
 def connect(path: Path | str) -> SerializedConnection:
     if str(path) != ":memory:":
@@ -79,17 +114,5 @@ def connect(path: Path | str) -> SerializedConnection:
     return SerializedConnection(raw)
 
 
-@contextmanager
-def transaction(conn: SerializedConnection) -> Iterator[SerializedConnection]:
-    """All-or-nothing unit of work (BEGIN IMMEDIATE ... COMMIT / ROLLBACK) under `WRITE_LOCK`.
-
-    The lock is held for the whole transaction, so statements from other threads wait until COMMIT.
-    """
-    with WRITE_LOCK:
-        conn.execute("BEGIN IMMEDIATE")
-        try:
-            yield conn
-        except BaseException:
-            conn.execute("ROLLBACK")
-            raise
-        conn.execute("COMMIT")
+def transaction(conn: DatabaseConnection) -> AbstractContextManager[DatabaseConnection]:
+    return conn.transaction()

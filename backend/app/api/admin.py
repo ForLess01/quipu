@@ -7,6 +7,7 @@ from pydantic import BaseModel, Field
 
 from app.api.deps import AdminDep, DbDep, RegistryDep, SettingsDep, StrictModel
 from app.db.registry_sqlite import SqliteRegistryRepository
+from app.db.sqlite import DatabaseConnection, transaction
 from app.mlops.registry import (
     AuditAction,
     Release,
@@ -175,11 +176,15 @@ def run_ct(body: CTRunRequest, db: DbDep, registry: RegistryDep, settings: Setti
 
 
 def _transition(
-    action: Literal["rollout", "rollback"], body: TransitionRequest, registry: ReleaseRegistry, env: str
+    action: Literal["rollout", "rollback"],
+    body: TransitionRequest,
+    registry: ReleaseRegistry,
+    env: str,
+    db: DatabaseConnection,
 ) -> TransitionResponse:
     call = registry.activate if action == "rollout" else registry.rollback
     try:
-        with DB_WRITE_LOCK:
+        with DB_WRITE_LOCK, transaction(db):
             result: TransitionResult = call(
                 env,
                 body.target_release_id,
@@ -199,10 +204,14 @@ def _transition(
 
 
 @router.post("/rollout")
-def rollout(body: TransitionRequest, registry: RegistryDep, settings: SettingsDep) -> TransitionResponse:
-    return _transition("rollout", body, registry, settings.env)
+def rollout(
+    body: TransitionRequest, registry: RegistryDep, settings: SettingsDep, db: DbDep
+) -> TransitionResponse:
+    return _transition("rollout", body, registry, settings.env, db)
 
 
 @router.post("/rollback")
-def rollback(body: TransitionRequest, registry: RegistryDep, settings: SettingsDep) -> TransitionResponse:
-    return _transition("rollback", body, registry, settings.env)
+def rollback(
+    body: TransitionRequest, registry: RegistryDep, settings: SettingsDep, db: DbDep
+) -> TransitionResponse:
+    return _transition("rollback", body, registry, settings.env, db)

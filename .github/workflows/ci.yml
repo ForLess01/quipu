@@ -7,6 +7,18 @@ jobs:
   backend-tests:
     runs-on: ubuntu-24.04
     timeout-minutes: 25
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_DB: quipu_test
+          POSTGRES_USER: quipu_test
+          POSTGRES_PASSWORD: quipu_test
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -U quipu_test -d quipu_test"
+          --health-interval 5s --health-timeout 5s --health-retries 10
     defaults:
       run:
         working-directory: backend
@@ -17,7 +29,13 @@ jobs:
           python-version: "3.11"
       - run: uv sync --frozen
       - run: uv run --frozen ruff check .
+      - name: Apply the production schema to the disposable test database
+        env:
+          POSTGRES_CONTAINER: ${{ job.services.postgres.id }}
+        run: docker exec -i "$POSTGRES_CONTAINER" psql -X -v ON_ERROR_STOP=1 -U quipu_test -d quipu_test < app/db/schema_postgres.sql
       - run: uv run --frozen pytest tests
+        env:
+          QUIPU_TEST_POSTGRES_URL: postgresql://quipu_test:quipu_test@127.0.0.1:${{ job.services.postgres.ports['5432'] }}/quipu_test
 
   frontend-and-offline-e2e:
     runs-on: ubuntu-24.04

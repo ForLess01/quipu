@@ -9,13 +9,13 @@ from `elapsed_ms` ordered by `local_seq`; `received_at` is set by the server (SQ
 
 from __future__ import annotations
 
-import sqlite3
 from collections.abc import Callable, Sequence
-from dataclasses import dataclass
+from dataclasses import dataclass, replace
 from datetime import UTC, datetime, timedelta
 from typing import Literal
+from uuid import NAMESPACE_URL, UUID, uuid5
 
-from app.db.sqlite import WRITE_LOCK, transaction
+from app.db.sqlite import WRITE_LOCK, DatabaseConnection, transaction
 
 # Serialises writers sharing the single SQLite connection (route handlers run in a thread pool).
 DB_WRITE_LOCK = WRITE_LOCK  # single process-wide lock owned by app.db.sqlite
@@ -70,12 +70,18 @@ def _iso(value: datetime) -> str:
     return value.strftime("%Y-%m-%dT%H:%M:%S.000Z")
 
 
+def _storage_id(conn: DatabaseConnection, kind: str, value: str) -> str:
+    if conn.dialect == "postgres":
+        return str(uuid5(NAMESPACE_URL, f"quipu:telemetry:{kind}:{value}"))
+    return value
+
+
 class TelemetryIngestService:
     """One transaction per request; every attempt is counted before deduplication."""
 
     def __init__(
         self,
-        conn: sqlite3.Connection,
+        conn: DatabaseConnection,
         environment: str,
         clock: Callable[[], datetime] = _utcnow,
     ) -> None:
@@ -85,19 +91,33 @@ class TelemetryIngestService:
 
     def sync(self, consent_version: str, events: Sequence[TelemetryEvent]) -> list[EventResult]:
         window_start = self._clock().replace(minute=0, second=0, microsecond=0)
-        batch_id = f"batch-{window_start:%Y%m%dT%H}"
+        batch_id = _storage_id(self._conn, "batch", f"batch-{window_start:%Y%m%dT%H}")
         counts = {"received": 0, "accepted": 0, "duplicate": 0, "excluded": 0}
         results: list[EventResult] = []
         with DB_WRITE_LOCK, transaction(self._conn) as conn:
             conn.execute(
-                "INSERT OR IGNORE INTO telemetry_batches (batch_id, environment, window_start, window_end) "
-                "VALUES (?, ?, ?, ?)",
+                "INSERT INTO telemetry_batches (batch_id, environment, window_start, window_end) "
+                "VALUES (?, ?, ?, ?) ON CONFLICT (environment, batch_id) DO NOTHING",
                 (batch_id, self._env, _iso(window_start), _iso(window_start + timedelta(hours=1))),
             )
             for event in events:
                 counts["received"] += 1
-                result = self._admit(conn, batch_id, consent_version, event, counts)
-                results.append(result)
+                stored = event
+                if conn.dialect == "postgres":
+                    try:
+                        decision_id = str(UUID(event.decision_id))
+                    except ValueError:
+                        counts["excluded"] += 1
+                        results.append(EventResult(event.event_id, "rejected_permanent", "unknown_decision"))
+                        continue
+                    stored = replace(
+                        event,
+                        event_id=_storage_id(conn, "event", event.event_id),
+                        session_token=_storage_id(conn, "session", event.session_token),
+                        decision_id=decision_id,
+                    )
+                result = self._admit(conn, batch_id, consent_version, stored, counts)
+                results.append(replace(result, event_id=event.event_id))
             conn.execute(
                 "UPDATE telemetry_batches SET received_count = received_count + ?, "
                 "accepted_count = accepted_count + ?, duplicate_count = duplicate_count + ?, "
@@ -115,7 +135,7 @@ class TelemetryIngestService:
 
     def _admit(
         self,
-        conn: sqlite3.Connection,
+        conn: DatabaseConnection,
         batch_id: str,
         consent_version: str,
         event: TelemetryEvent,
@@ -171,7 +191,7 @@ class TelemetryIngestService:
                 event.event_type,
                 event.doc_id,
                 event.interaction_origin,
-                int(event.is_online),
+                event.is_online,
                 event.outcome,
                 consent_version,
                 env,
@@ -186,12 +206,12 @@ class TelemetryIngestService:
         return EventResult(event.event_id, "accepted")
 
 
-def read_intervals_ms(conn: sqlite3.Connection, environment: str, session_token: str) -> list[int]:
+def read_intervals_ms(conn: DatabaseConnection, environment: str, session_token: str) -> list[int]:
     """Reading intervals of one session: `elapsed_ms` differences ordered by `local_seq`."""
     rows = conn.execute(
         "SELECT elapsed_ms FROM telemetry_events WHERE environment = ? AND session_token = ? "
         "AND quarantine_status != 'excluded_rule' ORDER BY local_seq",
-        (environment, session_token),
+        (environment, _storage_id(conn, "session", session_token)),
     ).fetchall()
     elapsed = [r[0] for r in rows]
     return [b - a for a, b in zip(elapsed, elapsed[1:], strict=False)]

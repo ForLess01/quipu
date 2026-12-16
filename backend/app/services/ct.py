@@ -11,13 +11,13 @@ from __future__ import annotations
 
 import hashlib
 import json
-import sqlite3
 from dataclasses import dataclass
 from typing import Any, Literal
 
 import numpy as np
 from sklearn.metrics import roc_auc_score
 
+from app.db.sqlite import DatabaseConnection, transaction
 from app.ml.anomaly import DWELL_CAP_S, QuarantineGate, session_features
 from app.mlops.gate import GateDecision, GateInputs, duplicate_fraction, evaluate_gate
 from app.mlops.registry import ReleaseRegistry
@@ -81,7 +81,7 @@ def _r(value: float) -> float:
 class CTGovernanceService:
     def __init__(
         self,
-        conn: sqlite3.Connection,
+        conn: DatabaseConnection,
         registry: ReleaseRegistry,
         environment: str,
         catalog_version: str,
@@ -200,7 +200,7 @@ class CTGovernanceService:
         comparison: dict[str, Any],
         decision: GateDecision,
     ) -> str:
-        with DB_WRITE_LOCK:
+        with DB_WRITE_LOCK, transaction(self._conn):
             active = self._conn.execute(
                 "SELECT release_id FROM model_releases WHERE environment = ? AND status = 'active'",
                 (self._env,),

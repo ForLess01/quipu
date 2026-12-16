@@ -6,7 +6,9 @@ from collections.abc import Sequence
 from dataclasses import replace
 from datetime import datetime
 
-from app.db.sqlite import SerializedConnection, transaction
+from psycopg.errors import UniqueViolation
+
+from app.db.sqlite import DatabaseConnection, transaction
 from app.mlops.registry import AuditAction, AuditEntry, Release, ReleaseConflictError, ReleaseStatus
 
 _RELEASE_COLUMNS = (
@@ -64,8 +66,8 @@ def _row_to_audit(row: tuple) -> AuditEntry:
     )
 
 
-class SqliteRegistryRepository:
-    def __init__(self, conn: SerializedConnection) -> None:
+class SqlRegistryRepository:
+    def __init__(self, conn: DatabaseConnection) -> None:
         self._conn = conn
 
     def get_release(self, environment: str, release_id: str) -> Release | None:
@@ -83,8 +85,9 @@ class SqliteRegistryRepository:
         return _row_to_release(row) if row else None
 
     def list_releases(self, environment: str) -> list[Release]:
+        order = "rowid" if self._conn.dialect == "sqlite" else "created_at, release_id"
         rows = self._conn.execute(
-            f"SELECT {_RELEASE_COLUMNS} FROM model_releases WHERE environment = ? ORDER BY rowid",
+            f"SELECT {_RELEASE_COLUMNS} FROM model_releases WHERE environment = ? ORDER BY {order}",
             (environment,),
         ).fetchall()
         return [_row_to_release(r) for r in rows]
@@ -114,9 +117,10 @@ class SqliteRegistryRepository:
                 for release in ordered:
                     self._upsert(conn, release)
                 for entry in audit:
-                    cursor = conn.execute(
+                    row = conn.execute(
                         "INSERT INTO admin_audit_log (environment, actor, action, from_release_id, "
-                        "to_release_id, reason, evidence_sha256, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                        "to_release_id, reason, evidence_sha256, created_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?) "
+                        "RETURNING audit_id",
                         (
                             entry.environment,
                             entry.actor,
@@ -127,16 +131,21 @@ class SqliteRegistryRepository:
                             entry.evidence_sha256,
                             _ts(entry.created_at),
                         ),
-                    )
-                    saved.append(replace(entry, audit_id=cursor.lastrowid))
+                    ).fetchone()
+                    assert row is not None
+                    saved.append(replace(entry, audit_id=row[0]))
         except sqlite3.IntegrityError as exc:
             if "model_releases.environment" in str(exc):
+                raise ReleaseConflictError(f"more than one active release in {environment!r}") from exc
+            raise
+        except UniqueViolation as exc:
+            if exc.diag.constraint_name == "uq_model_active":
                 raise ReleaseConflictError(f"more than one active release in {environment!r}") from exc
             raise
         return saved
 
     @staticmethod
-    def _upsert(conn: sqlite3.Connection, release: Release) -> None:
+    def _upsert(conn: DatabaseConnection, release: Release) -> None:
         conn.execute(
             f"INSERT INTO model_releases ({_RELEASE_COLUMNS}) "
             "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) "
@@ -164,3 +173,7 @@ class SqliteRegistryRepository:
                 _ts(release.promoted_at),
             ),
         )
+
+
+# Existing local training and test entry points use this name.
+SqliteRegistryRepository = SqlRegistryRepository
