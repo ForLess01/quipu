@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" fill="none" role="img" aria-label="Quipu logo">
+  <rect x="18" y="18" width="220" height="220" rx="52" fill="#0B1220"/>
+  <path d="M 52 80 Q 128 112 204 80" stroke="#FFFFFF" stroke-width="14" stroke-linecap="round" fill="none"/>
+  <line x1="84" y1="92.6" x2="84" y2="112.8" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round"/>
+  <line x1="84" y1="131.2" x2="84" y2="143.0" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round"/>
+  <line x1="84" y1="169.0" x2="84" y2="182" stroke="#FFFFFF" stroke-width="8.5" stroke-linecap="round"/>
+  <rect x="73.0" y="116.0" width="22.0" height="12.0" rx="6.0" fill="#FFFFFF"/>
+  <rect x="73.0" y="146.2" width="22.0" height="7.8" rx="3.9" fill="#FFFFFF"/>
+  <rect x="73.0" y="158.0" width="22.0" height="7.8" rx="3.9" fill="#FFFFFF"/>
+  <line x1="128" y1="98.0" x2="128" y2="114.8" stroke="#14B8A6" stroke-width="8.5" stroke-linecap="round"/>
+  <line x1="128" y1="133.2" x2="128" y2="153.1" stroke="#14B8A6" stroke-width="8.5" stroke-linecap="round"/>
+  <line x1="128" y1="190.9" x2="128" y2="208" stroke="#14B8A6" stroke-width="8.5" stroke-linecap="round"/>
+  <rect x="117.0" y="118.0" width="22.0" height="12.0" rx="6.0" fill="#14B8A6"/>
+  <rect x="116.5" y="156.3" width="23.0" height="7.8" rx="3.9" fill="#14B8A6"/>
+  <rect x="116.5" y="168.1" width="23.0" height="7.8" rx="3.9" fill="#14B8A6"/>
+  <rect x="116.5" y="179.9" width="23.0" height="7.8" rx="3.9" fill="#14B8A6"/>
+  <line x1="172" y1="92.6" x2="172" y2="133.0" stroke="#F59E0B" stroke-width="8.5" stroke-linecap="round"/>
+  <line x1="172" y1="159.0" x2="172" y2="176" stroke="#F59E0B" stroke-width="8.5" stroke-linecap="round"/>
+  <rect x="161.0" y="136.2" width="22.0" height="7.8" rx="3.9" fill="#F59E0B"/>
+  <rect x="161.0" y="148.0" width="22.0" height="7.8" rx="3.9" fill="#F59E0B"/>
+</svg>

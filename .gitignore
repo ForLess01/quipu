@@ -1,0 +1,48 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Environment & Secrets (NEVER commit)
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Scratch & Knowledge Graph Artifacts (NEVER commit)
+try/
+graphify-out/
+.graphify/
+graph.html
+graph.json
+GRAPH_REPORT.md
+
+# Python / Backend
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+*.sqlite
+*.db
+
+# Node / Frontend / Playwright
+node_modules/
+dist/
+build/
+.vercel/
+playwright-report/
+test-results/
+blob-report/
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# Local runtime caches
+data/cache/
+artifacts/tmp/
