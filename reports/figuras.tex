@@ -1,0 +1,251 @@
+% Shared vector plates for the technical report and the projected presentation.
+\definecolor{qInk}{HTML}{10263F}
+\definecolor{qBlue}{HTML}{135589}
+\definecolor{qSea}{HTML}{08756E}
+\definecolor{qGold}{HTML}{A34D05}
+\definecolor{qRed}{HTML}{AC3035}
+\definecolor{qSoft}{HTML}{EDF3F8}
+\definecolor{qLine}{HTML}{B8CCD9}
+\definecolor{qGray}{HTML}{455B70}
+\tikzset{
+  plate/.style={x=1mm,y=1mm,font=\sffamily\fontsize{8.2}{9.6}\selectfont,
+    every node/.style={inner sep=0pt,align=center,text=qInk},line cap=round,line join=round},
+  qHead/.style={font=\sffamily\bfseries\fontsize{8.5}{10}\selectfont},
+  qTiny/.style={font=\sffamily\fontsize{7}{8.3}\selectfont,text=qGray},
+  qPath/.style={-{Stealth[length=1.8mm]},draw=#1,line width=.85pt},
+  qPath/.default=qBlue,
+  qBox/.style={fill=#1!8!white,rounded corners=1.3mm,minimum height=12mm,
+    minimum width=30mm,inner sep=1mm},qBox/.default=qBlue,
+}
+\newenvironment{qPlate}{\begin{tikzpicture}[plate]\path[use as bounding box] (0,0) rectangle (140,51);}
+  {\end{tikzpicture}}
+\newcommand{\qBand}[2][qInk]{%
+  \fill[#1,rounded corners=1.3mm] (0,0) rectangle (140,9);
+  \node[text=white,text width=134mm] at (70,4.5) {#2};}
+\newcommand{\qHeader}[3]{\node[qHead,text=#2,anchor=west] at (#1,48) {#3};}
+
+% Custom editorial landscape: Lake Titicaca, Andean ridges and totora.
+\newcommand{\qLake}{%
+\begin{tikzpicture}[x=1mm,y=1mm,line join=round]
+  \clip[rounded corners=2mm] (0,0) rectangle (74,54);
+  \fill[cyan!11!white] (0,0) rectangle (74,54);
+  \fill[orange!76!yellow] (53,38) circle (8mm);
+  \foreach \x/\y/\w in {9/45/19,19/43/15,30/47/10,49/40/18,58/42/18}{
+    \fill[white,opacity=.8,rounded corners=.6mm] (\x,\y) rectangle ++(\w,0.85);}
+  \fill[qBlue!48!white] (0,26)--(9,34)--(12,33)--(22,40)--(27,36)--(30,37)--(43,28)--(54,32)--(65,31)--(74,37)--(74,12)--(0,12)--cycle;
+  \fill[white] (15,35.1)--(22,40)--(27,36)--(30,37)--(35,33.5)--(30,35)--(27,34.6)--(22,37.3)--(21,36)--(20,36.7)--cycle;
+  \fill[qBlue] (0,38)--(12,32)--(17,33)--(25,29)--(31,30)--(48,24)--(61,28)--(74,33)--(74,20)--(0,20)--cycle;
+  \fill[qSea!85!cyan] (0,0) rectangle (74,24.5);
+  \fill[qInk] (0,31)--(8,28)--(13,27.6)--(17,25)--(26,23)--(31,22)--(0,22)--cycle;
+  \fill[qInk!85!qSea] (74,32)--(65,27)--(56,25.5)--(51,24)--(74,24)--cycle;
+  \foreach \x/\y/\w in {34/23/10,10/17/19,22/15/8,55/16/14,4/19/14,20/8/17,37/10/9,62/11/15,12/4/12,32/18/7,23/20/9}{
+    \draw[cyan!24!white,opacity=.65,line width=.5pt] (\x,\y)--++(\w,0);}
+  \foreach \x/\y/\w in {50/23/6,48/22/11,51/21/5,49/19/8,53/18/2,50/16/8,48/14/4,51/12/8,54/10/2,48/8/8}{
+    \draw[orange!38!white,line width=.85pt] (\x,\y)--++(\w,0);}
+  \fill[qInk] (29,15)--(43,15)--(40,13.4)--(31,13.4)--cycle;
+  \draw[qInk,line width=.65pt] (36,15)--(36,26);
+  \fill[orange!30!white] (35.6,25.5)--(35.6,15.6)--(29.7,15.6)--cycle;
+  \fill[orange!85!yellow] (36.5,23.6)--(36.5,15.6)--(41.5,15.6)--cycle;
+  \foreach \x/\y in {13/38,38/40,42/42,45/39}{
+    \draw[qInk,line width=.5pt] (\x,\y) .. controls ++(1,0) and ++(-.3,.6) .. ++(1.5,-.7) .. controls ++(.3,.6) and ++(-.6,0) .. ++(1.5,.7);}
+  \fill[qInk] (0,9) .. controls (12,7) and (18,3) .. (43,0)--(0,0)--cycle;
+  \fill[qInk] (45,0)--(74,9)--(74,0)--cycle;
+  \foreach \x/\y/\a in {1/16/2,3/17/3,4/12/4,6/20/1,9/11/3,11/15/2,14/10/2,15/12/4,19/7/3,60/6/3,64/8/3,66/10/1,68/13/3,71/17/2,73/20/4}{
+    \draw[qInk,line width=.65pt] (\x,0) .. controls +(.3,6) and +(-1,-3) .. ++(\a,\y);
+    \draw[orange!75!qGold,line width=1.25pt,line cap=round] (\x+\a,\y)--++(.7,2);}
+\end{tikzpicture}}
+
+% The two routes share the phone, but typewritten queries never cross the boundary.
+\newcommand{\qOnline}{%
+\begin{qPlate}
+  \qHeader{0}{qBlue}{01\quad Explore}
+  \qHeader{39}{qBlue}{02\quad API de búsqueda}
+  \qHeader{77}{qBlue}{03\quad Planificador}
+  \qHeader{116}{qSea}{04\quad Library}
+  \foreach \x/\f in {0/explore,116/library-pack}{
+    \node[anchor=north west] at (\x,44) {\includegraphics[height=43mm]{screen-\f-mobile.png}};
+    \draw[qLine,rounded corners=1mm] (\x,44) rectangle ++(19.87,-43);}
+  \draw[qBlue,rounded corners=.6mm,thick] (.7,21.7) rectangle (19.2,19);
+  \draw[qSea,rounded corners=.6mm,thick] (117,27.4) rectangle ++(9,-2.5);
+  \node[qBox,minimum width=32mm] (s) at (54,36) {\textbf{Ordenar y agrupar}\\[-.1mm]\texttt{/api/search}};
+  \node[qBox,minimum width=32mm] (p) at (93,36) {\textbf{Elegir por bytes}\\\texttt{/api/pack/plan}};
+  \node[qBox=qSea,minimum width=32mm] (d) at (93,16) {\textbf{Validar el plan}\\\texttt{/api/pack/download}};
+  \node[qBox=qSea,minimum width=32mm] (h) at (54,16) {\textbf{Verificar SHA-256}\\Guardar en IndexedDB};
+  \draw[qPath] (19.5,20.4)--(24,20.4)|-(s);
+  \node[qTiny] at (29,39) {\texttt{topic\_id}};
+  \draw[qPath] (s)--(p);
+  \draw[qPath] (p)--node[right=1.5mm,qTiny]{plan} (d);
+  \draw[qPath=qSea] (d)--(h);
+  \draw[qPath=qSea] (h.south)--(54,4)--(113,4)|-(116,26);
+  \node[qTiny,text=qSea] at (85,6.6) {Solo si coinciden todos los archivos};
+  \node[qTiny] at (54,26) {Fuentes en paralelo};
+\end{qPlate}}
+
+\newcommand{\qOffline}{%
+\begin{qPlate}
+  \qHeader{0}{qBlue}{Modo avión}
+  \qHeader{41}{qBlue}{En el dispositivo}
+  \qHeader{103}{qSea}{Lo que ve el estudiante}
+  \foreach \y/\action/\process/\result/\col in {
+    39/{Reabrir Quipu}/{Service Worker: interfaz en caché}/{Explore}/qSea,
+    28/{Buscar o leer}/{BM25 y textos en IndexedDB}/{Library y Reader}/qSea,
+    17/{Pedir otro tema}/{Cola local hasta la reconexión}/{Pending}/qGold}{
+    \node[anchor=west] at (0,\y) {\action};
+    \draw[qPath] (30,\y)--(39,\y);
+    \fill[qSoft,rounded corners=1mm] (41,\y-4.5) rectangle (91,\y+4.5);
+    \node at (66,\y) {\process};
+    \draw[qPath=\col] (93,\y)--(101,\y);
+    \node[anchor=west,text=\col,qHead] at (103,\y) {\result};}
+  \qBand{Al volver la red, \textbf{Download Now} inicia la descarga. Las búsquedas libres y las notas siguen en el teléfono.}
+\end{qPlate}}
+
+\newcommand{\qPipeline}{%
+\begin{qPlate}
+  \foreach \y/\col/\tag/\sub in {43/qBlue/{Por búsqueda}/{En la API},25.5/qSea/{Por lote}/{Fuera de la API},8/qGold/{Publicación}/{Con autorización}}{
+    \fill[\col!6!white,rounded corners=1.4mm] (0,\y-7.6) rectangle (140,\y+7.6);
+    \fill[\col,rounded corners=1.4mm] (0,\y-7.6) rectangle (31,\y+7.6);
+    \node[text=white] at (15.5,\y) {\textbf{\tag}\\\sub};
+    \foreach \x in {64,101}{\draw[qPath=\col] (\x,\y)--++(5,0);}}
+  \node at (48,43) {\textbf{Tema y fuentes}\\Textos EN / ES};
+  \node at (85,43) {\textbf{Ranking y grupos}\\Puntajes y clústeres};
+  \node at (120,43) {\textbf{Q-Learning}\\Paquete en bytes};
+  \node at (48,25.5) {\textbf{Wikispeedia}\\Rutas y enlaces};
+  \node at (85,25.5) {\textbf{Entrenar rutas}\\Campeón y retador};
+  \node at (120,25.5) {\textbf{Evaluar el lote}\\Anomalías y top-5};
+  \draw[qPath=qSea] (138,25.5)--(139,25.5)--(139,16.8)--(48,16.8)--(48,13.2);
+  \node at (48,8) {\textbf{Registro}\\Modelo y SHA-256};
+  \node at (85,8) {\textbf{Ocho filtros}\\Decisión y auditoría};
+  \node at (120,8) {\textbf{Modelo activo}\\Sugiere el salto};
+\end{qPlate}}
+
+\newcommand{\qRanking}{%
+\begin{qPlate}
+  \qHeader{0}{qBlue}{Corpus de la búsqueda}
+  \qHeader{41}{qBlue}{Señales normalizadas}
+  \qHeader{95}{qSea}{NDCG@5 en SciFact}
+  \node[qBox] (corpus) at (15,30) {\textbf{Título y texto}\\Sin duplicados};
+  \foreach \y/\method/\weight/\c in {40/BM25/0{,}80/qBlue,30/TF-IDF/0{,}15/qSea,20/SVD/0{,}05/qGold}{
+    \draw[qPath=\c] (corpus.east)--(35,30)|-(40,\y);
+    \fill[\c!10!white,rounded corners=1mm] (41,\y-3.6) rectangle (73,\y+3.6);
+    \node[anchor=west,qHead,text=\c] at (43,\y) {\method};
+    \node[anchor=east,text=\c] at (71,\y) {\weight};
+    \draw[\c,thick] (74,\y)--(79,\y)--(79,30);}
+  \draw[qPath] (79,30)--(82,30);
+  \node[circle,fill=qInk,text=white,minimum size=8mm] at (86.3,30) {$\sum$};
+  \draw[qLine] (93,14)--(93,51);
+  \foreach \y/\m/\val/\v/\c in {39/TF-IDF/0{,}6261/26.3/qGray,29/BM25/0{,}6424/27/qBlue,19/Híbrido/0{,}6518/27.38/qSea}{
+    \node[anchor=west,qTiny] at (96,\y+2.3) {\m};
+    \fill[qSoft] (96,\y-2.7) rectangle ++(42,2.5);
+    \fill[\c] (96,\y-2.7) rectangle ++(\v,2.5);
+    \node[anchor=east,qHead,text=\c] at (138,\y+2.3) {\val};}
+  \node[qTiny] at (45,13) {Suma ponderada por idioma. Se conserva el mejor puntaje por lectura.};
+  \qBand{300 consultas y 5\,183 resúmenes. Se premia situar primero los textos relevantes.}
+\end{qPlate}}
+
+\newcommand{\qGroups}{%
+\begin{qPlate}
+  \qHeader{0}{qBlue}{Lecturas elegidas}
+  \qHeader{44}{qBlue}{Agrupación sin etiquetas}
+  \qHeader{103}{qSea}{Salida de la API}
+  \foreach \x/\y in {1/22,3/24,5/26}{
+    \draw[fill=white,draw=qBlue,rounded corners=.7mm] (\x,\y) rectangle ++(14,16);
+    \foreach \v in {4,6,8,10,12}{\draw[qBlue!65] (\x+2,\y+\v)--++(10,0);}}
+  \draw[qPath] (20,34)--(26,34);
+  \node[qBox,minimum width=21mm] (v) at (37.5,34) {\textbf{TF-IDF}\\SVD};
+  \draw[qPath] (v)--(54,34);
+  \foreach \x/\y/\c in {62/37/qBlue,74/29/qSea,85/38/qGold}{
+    \fill[\c!9!white] (\x,\y) ellipse (7.2mm and 5.2mm);
+    \foreach \a/\b in {-4/1,-2/-2,0/2,1/0,3/-2,4/1}{\fill[\c] (\x+\a,\y+\b) circle (.78mm);}}
+  \node[qTiny] at (74,21) {K-Means: esquema ilustrativo};
+  \draw[qPath=qSea] (93,34)--(101,34);
+  \node[qBox=qSea,minimum width=37mm] at (120.5,34) {\textbf{Grupo por lectura}\\\texttt{cluster\_id} para el plan};
+  \draw[qPath=qSea] (9,21)--(9,15)--(26,15);
+  \node[anchor=west] at (28,15) {\textbf{NMF} extrae palabras clave};
+  \draw[qPath=qSea] (71,15)--(80,15);
+  \node[anchor=west,text=qSea] at (83,15) {«agua · calidad», «quality · lake»};
+  \qBand{Entre $k=3,4,5$ se elige la mayor Silhouette: grupos compactos y separados.}
+\end{qPlate}}
+
+\newcommand{\qPack}{%
+\begin{qPlate}
+  \qHeader{0}{qBlue}{Estado}
+  \qHeader{37}{qBlue}{Acción}
+  \qHeader{74}{qSea}{Recompensa}
+  \qHeader{111}{qBlue}{Aprendizaje}
+  \node[qBox] (s) at (15,36) {Temas cubiertos\\Bytes disponibles};
+  \node[qBox] (a) at (51,36) {Elegir un grupo\\y añadir una lectura};
+  \node[qBox=qSea] (r) at (87,36) {Relevancia y\\bonos de diversidad};
+  \node[qBox] (q) at (124,36) {Actualizar $Q(s,a)$\\$\alpha=0{,}2$ \quad $\gamma=0{,}9$};
+  \draw[qPath] (s)--(a);\draw[qPath] (a)--(r);\draw[qPath] (r)--(q);
+  \draw[qPath=qSea,rounded corners=1.6mm] (q.south)--(124,24)--(15,24)--(s.south);
+  \node[fill=white,inner xsep=2mm,text=qSea,qHead] at (70,24) {700 episodios por plan \quad $\varepsilon: 0{,}45\rightarrow0{,}05$};
+  \node[anchor=west,qTiny] at (0,15) {Ejemplo con relevancia 0,7};
+  \foreach \x/\w/\col/\labeltext in {39/24/qBlue/{0,7 base},63/27/qSea/{+0,8 tema},90/21/qGold/{+0,6 fuente}}{
+    \fill[\col] (\x,11.7) rectangle ++(\w,6.6);
+    \node[text=white] at (\x+\w/2,15) {\labeltext};}
+  \node[qHead] at (126,15) {$r=2{,}1$};
+  \qBand{Greedy actúa como respaldo. El paquete final igualó su cobertura en 15 de 15 pruebas.}
+\end{qPlate}}
+
+\newcommand{\qRoute}{%
+\begin{qPlate}
+  \qHeader{0}{qBlue}{Recorrido observado en Wikispeedia}
+  \qHeader{81}{qSea}{Aprendizaje supervisado por conteos}
+  \foreach \x/\name/\role/\col in {8/Heat/inicio/qBlue,29/Latin/etiqueta/qSea,50/Europe/paso/qGray,70/Italy/meta/qBlue}{
+    \node[rounded corners=1mm,minimum width=16mm,minimum height=8mm,fill=\col,text=white,qHead] at (\x,37) {\name};
+    \node[qTiny,text=\col] at (\x,30) {\role};}
+  \foreach \x in {16.5,37.5,58.5}{\draw[qPath] (\x,37)--++(3,0);}
+  \node[anchor=west,align=left] at (81,36) {$x=(\mathrm{Heat},\mathrm{Italy})$ \quad $y=\mathrm{Latin}$\\[1mm]Se cuentan los saltos y se ordenan\\los enlaces posibles hacia la meta.};
+  \node[qTiny,anchor=west] at (0,24.5) {51\,318 recorridos por fecha. Tras aplicar los cortes temporales y validar el primer salto: 50\,490 ejemplos.};
+  \foreach \x/\w/\col/\lab in {0/98/qBlue/{35\,406 · entrenamiento},98/21/qGold/{7\,535 · val.},119/21/qSea/{7\,549 · test}}{
+    \fill[\col] (\x,12.5) rectangle ++(\w,8);
+    \node[text=white] at (\x+\w/2,16.5) {\lab};}
+  \qBand{El salto observado aparece en el top-5 en \textbf{4\,854 de 7\,549} casos (64,30\,\%).}
+\end{qPlate}}
+
+\newcommand{\qForest}{%
+\begin{qPlate}
+  \qHeader{0}{qBlue}{Ajuste sin etiquetas}
+  \qHeader{49}{qBlue}{Isolation Forest}
+  \qHeader{94}{qSea}{Prueba independiente}
+  \node[anchor=west,align=left] at (0,35) {\textbf{300 sesiones humanas}\\de Wikispeedia};
+  \node[anchor=west,align=left,qTiny] at (0,20) {Ritmo, repetición, entropía,\\tiempo por clic y proporción\\fuera del catálogo.};
+  \draw[qPath] (37,31)--(43,31);
+  \foreach \x/\y/\c in {54/31/qLine,61/34/qBlue,69/31/qLine}{
+    \begin{scope}[shift={(\x,\y)}]
+    \draw[\c,line width=1pt] (0,8)--(-7,1)--(-11,-6) (-7,1)--(-3,-6) (0,8)--(7,1);
+    \foreach \a/\b in {0/8,-7/1,-11/-6,-3/-6}{\fill[\c] (\a,\b) circle (1.3mm);}
+    \fill[qGold] (7,1) circle (1.6mm);
+    \end{scope}}
+  \node[qTiny] at (62,17) {200 árboles · 1\,\% de contaminación\\Aislamiento rápido: señal de rareza};
+  \draw[qPath=qSea] (81,31)--(89,31);
+  \node[qBox=qSea,minimum width=46mm] at (116,37) {\textbf{40 de 40 detectados}\\Ataques sintéticos};
+  \node[qBox=qGold,minimum width=46mm] at (116,20) {\textbf{2 de 200 falsos positivos}\\Sesiones humanas reservadas};
+  \qBand{ROC-AUC: 1,00 en esta prueba. La fracción de duplicados del lote se controla por separado.}
+\end{qPlate}}
+
+\newcommand{\qCompare}{%
+\begin{qPlate}
+  \qHeader{0}{qBlue}{Mismos 7\,549 casos de prueba}
+  \qHeader{73}{qBlue}{Cambio en puntos porcentuales}
+  \node[anchor=west,qTiny] at (0,40) {Campeón: entrenamiento};
+  \node[anchor=east,qHead] at (62,40) {4\,854};
+  \node[anchor=west,qTiny] at (0,32) {Retador: entrenamiento + validación};
+  \node[anchor=east,qHead,text=qSea] at (62,32) {4\,921};
+  \draw[qLine] (0,27)--(62,27);
+  \node[anchor=west] at (0,22) {\textcolor{qSea}{\textbf{166}} aciertos nuevos \quad \textcolor{qRed}{\textbf{99}} perdidos};
+  \node[anchor=west,qHead] at (0,15) {67 aciertos netos \quad $+0{,}89$ pp};
+  \draw[qLine] (67,13)--(67,51);
+  \draw[qGray] (75,19)--(135,19);
+  \foreach \x/\l in {75/0,95/{0,5},115/{1,0},135/{1,5}}{
+    \draw[qLine] (\x,18)--(\x,36);
+    \node[qTiny] at (\x,15) {\l};}
+  \draw[qGold,dashed,thick] (115,19)--(115,38);
+  \node[qTiny,text=qGold] at (115,41) {Mínimo: +1,0};
+  \draw[qSea,line width=1.7pt] (93.4,30)--(127,30);
+  \foreach \x in {93.4,127}{\draw[qSea,thick] (\x,28)--(\x,32);}
+  \fill[qSea] (110.5,30) circle (1.7mm);
+  \node[qHead,text=qSea] at (108,35) {+0,89};
+  \node[qTiny,fill=white,inner sep=1pt] at (105,24) {IC 95\,\%: [0,46; 1,30]};
+  \qBand{\textbf{WAIT}\quad McNemar: $p=0{,}000046$. La mejora es significativa, pero inferior a un punto.}
+\end{qPlate}}

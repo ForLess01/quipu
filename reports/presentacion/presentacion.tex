@@ -6,8 +6,9 @@
 % capturas de https://quipu-rouge.vercel.app (despliegue de producción).
 % =============================================================================
 \documentclass[aspectratio=169,11pt,t,xcolor={table}]{beamer}
-\newcommand{\notastotal}{25}
+\newcommand{\notastotal}{32}
 \input{tema-unap}
+\input{../figuras}
 \ifdefined\modonotas
   \setbeameroption{show only notes}
   \setbeamertemplate{background}{}
@@ -35,10 +36,10 @@
 \begin{document}
 
 % =============================================================================
-% 01 · PORTADA
+% PORTADA
 % =============================================================================
 {\setbeamertemplate{background}{\darkcanvas}
-\begin{frame}[plain,noframenumbering]
+\begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]
   \node[fill=white,rounded corners=1.8mm,inner sep=1.4mm,anchor=north west] (l1)
     at ([xshift=12mm,yshift=-8mm]current page.north west) {\includegraphics[height=10mm]{Logo_UNAP.png}};
@@ -61,17 +62,17 @@
     at ([xshift=12mm,yshift=6.5mm]current page.south west)
     {\textbf{Grupo 5}\enspace{\color{frosted}Rendo Alfonte Tarqui\enspace\textperiodcentered\enspace Yimmy Yeyson Cuyo Zamata}\\[0.5mm]
      {\color{frosted}José Eduardo Chávez Mamani\enspace\textperiodcentered\enspace Juan Pablo Callacondo Acero}\\[1mm]
-     {\color{frosted}Docentes: Ing. Mayenka Fernández Chambi\enspace\textperiodcentered\enspace Ing. Alodia Flores Arnao}\\[0.5mm]
+     {\color{frosted}Docente: Ing. Mayenka Fernández Chambi}\\[0.5mm]
      {\color{frosted}Puno, diciembre de 2026}};
 \end{tikzpicture}
 \end{frame}}
-\nota{25}{Presentar al equipo y el producto en una frase.}{%
+\nota{20}{Presentar al equipo y el producto en una frase.}{%
 Buenos días. Somos el Grupo 5 de Aprendizaje de Máquina y presentamos Quipu, una aplicación web progresiva que planifica, descarga y verifica paquetes de lectura académica para estudiar sin conexión.
 
-En los próximos minutos mostraremos la aplicación funcionando en inglés, su arquitectura, los modelos de aprendizaje automático y, sobre todo, los flujos automatizados que la mantienen en producción.}
+Vamos a seguir una búsqueda sobre el lago Titicaca desde el teléfono hasta los modelos que eligen las lecturas.}
 
 % =============================================================================
-% 02 · AGENDA
+% AGENDA
 % =============================================================================
 \begin{frame}{Recorrido de la exposición}
 \framesubtitle{Del problema al producto en producción, con evidencia verificable}
@@ -80,7 +81,7 @@ En los próximos minutos mostraremos la aplicación funcionando en inglés, su a
     01/Problema y producto/{Estudiar con conectividad intermitente},
     02/La aplicación en inglés/{Pantallas, flujo offline y demostración en vivo},
     03/Arquitectura y despliegue/{Vercel, Azure Container Apps, Supabase, GHCR y GitHub Actions},
-    04/Componentes de ML/{Ranking, Isolation Forest, Q-Learning, rutas y su gate},
+    04/Modelos y evaluación/{Datos, aprendizaje, prueba y reentrenamiento},
     05/Pipelines automatizados/{CI, publicación de imagen, CD, CT y monitoreo},
     06/Evidencia de funcionamiento/{Ejecuciones reales en verde y en rojo},
     07/{Runbook, límites y cierre}/{Operación diaria, pendientes y URL en vivo}}{
@@ -100,101 +101,68 @@ En los próximos minutos mostraremos la aplicación funcionando en inglés, su a
   }
 \end{tikzpicture}
 \end{frame}
-\nota{25}{Siete bloques: producto, app, arquitectura, ML, pipelines, evidencia y operación.}{%
-El recorrido tiene siete bloques. Empezamos por el problema y el producto, mostramos la aplicación en inglés y la arquitectura de despliegue, repasamos brevemente los modelos y luego dedicamos la mayor parte del tiempo a los pipelines y a la evidencia de que funcionan.
-
-A la derecha, cuatro cifras que retomaremos: cinco plataformas, cuatro workflows, 486 pruebas del backend y ocho filtros en el gate de modelos.}
+\nota{15}{Siete bloques: producto, app, arquitectura, ML, pipelines, evidencia y operación.}{%
+Primero veremos qué puede hacer un estudiante sin red. Después abriremos el sistema para explicar cómo aprende y, por último, mostraremos qué pruebas debe superar un cambio para llegar a producción.}
 
 % =============================================================================
-% 03 · PROBLEMA
+% PROBLEMA
 % =============================================================================
 \section{Problema y producto}
-\begin{frame}{Estudiar cuando la conexión no está garantizada}
-\framesubtitle{Un estudiante del altiplano necesita lecturas confiables con datos móviles limitados}
-\begin{columns}[T,onlytextwidth]
-\column{0.48\textwidth}
-\begin{card}[danger]{\faWifi\enspace Lo que falla hoy}
-\begin{itemize}\setlength{\itemsep}{0.6mm}
-\item Los buscadores académicos \textbf{asumen conexión permanente}.
-\item Descargar sin plan \textbf{consume el presupuesto de datos}.
-\item Un archivo dañado \textbf{no se detecta} hasta abrirlo.
-\item Notas y búsquedas \textbf{viajan a servidores} de terceros.
-\end{itemize}
-\end{card}
-\column{0.48\textwidth}
-\begin{card}[teal]{\faIcon{check-circle}\enspace Lo que exige la solución}
-\begin{itemize}\setlength{\itemsep}{0.6mm}
-\item Lecturas \textbf{relevantes y diversas} bajo un presupuesto.
-\item Copia local con \textbf{integridad verificada}.
-\item Funcionar \textbf{en modo avión}.
-\item El texto libre \textbf{no sale del dispositivo}.
-\end{itemize}
-\end{card}\par\vspace{1.2mm}
-\begin{darkbanner}
-{\footnotesize\bfseries\color{tealL}Pregunta del proyecto}\par\vspace{0.3mm}
-¿Cómo llevar un buscador académico inteligente a un entorno sin red estable?
-\end{darkbanner}
+\begin{frame}{¿Qué descargar antes de perder la señal?}
+\framesubtitle{Un caso de estudio en Puno: la calidad del agua del lago Titicaca}
+\begin{columns}[c,onlytextwidth]
+\column{.53\textwidth}\resizebox{70mm}{!}{\qLake}
+\column{.43\textwidth}
+{\color{sapphire}\bfseries Antes de salir}\par
+{\small Elegir lecturas de distintas fuentes sin agotar los datos.}\par\vspace{3mm}
+{\color{teal}\bfseries Durante el viaje}\par
+{\small Abrir el paquete, buscar y tomar notas sin red.}\par\vspace{3mm}
+{\color{warnfg}\bfseries Al recuperar la conexión}\par
+{\small Decidir qué descargar de la cola de pendientes.}
 \end{columns}
 \end{frame}
-\nota{45}{Sin conexión estable, buscar, descargar y confiar en una lectura es difícil.}{%
-El punto de partida es concreto: en muchas zonas del altiplano la conexión es intermitente y los datos móviles son limitados. Los buscadores académicos asumen que siempre hay red, una descarga sin plan desperdicia el presupuesto de datos y un archivo dañado no se detecta hasta abrirlo.
+\nota{25}{Presentar el problema con una decisión concreta.}{%
+Imaginemos que salimos de Puno y queremos estudiar la calidad del agua del lago durante el viaje. Hay conexión ahora, pero quizá no después. ¿Qué conviene descargar si los datos son limitados? Quipu prepara un paquete, comprueba que se pueda abrir y deja el resto en espera.}
 
-Además, las búsquedas y notas personales suelen terminar en servidores ajenos. Por eso la solución debe elegir bien qué descargar, verificarlo y seguir funcionando sin red, sin sacar el texto libre del dispositivo.}
-
-% =============================================================================
-% 04 · PRODUCTO
-% =============================================================================
-\begin{frame}{Quipu en cuatro verbos}
-\framesubtitle{Una PWA \textit{offline-first} con aprendizaje automático en el servidor y verificación en el cliente}
-\begin{tikzpicture}[x=1mm,y=1mm]
-  \foreach \i/\ic/\verb/\how/\col in {
-    0/\faSearch/Planificar/{Ranking híbrido y Q-Learning eligen lecturas bajo un presupuesto de datos}/sapphire,
-    1/\faDownload/Descargar/{El paquete se guarda en IndexedDB a través del Service Worker}/teal,
-    2/\faIcon{shield-alt}/Verificar/{Cada documento se comprueba con SHA-256 antes de abrirse}/gold,
-    3/\faIcon{book-open}/Leer sin red/{Lector, búsqueda local y notas funcionan en modo avión}/navy}{
-    \fill[\col,rounded corners=1.6mm] (\i*36,0) rectangle ++(33,-27);
-    \node[anchor=north west,text=white,font=\large] at (\i*36+2.5,-2.5) {\ic};
-    \node[anchor=north west,text=white,font=\small\bfseries] at (\i*36+2.5,-10) {\verb};
-    \node[anchor=north west,text=white,font=\tiny,text width=28mm,align=left] at (\i*36+2.5,-16) {\how};
-  }
-  \foreach \i in {0,1,2} {\draw[-{Stealth[length=2mm]},line width=0.9pt,muted] (\i*36+33.4,-13.5) -- (\i*36+35.6,-13.5);}
-  \node[anchor=north west,text width=141mm,inner sep=0pt,align=left,font=\scriptsize] at (0,-31) {%
-    \textbf{Catálogo:} 5 temas guiados (\textit{Automation in Peru}, \textit{Lake Titicaca Water Quality}, \textit{Quinoa Frost in the Altiplano}, \textit{Solar Energy in the Andes}, \textit{Offline Learning in Rural Schools}).\\[1mm]
-    \textbf{Fuentes:} Wikipedia, arXiv, CrossRef, DOAJ, ALICIA, LA Referencia y VuFind, con límites de tasa, caché y \textit{Snapshot Fallback}.\\[1mm]
-    \textbf{Idiomas:} interfaz 100\,\% en inglés; contenido académico bilingüe (EN + ES).};
-\end{tikzpicture}
+\begin{frame}{Del tema elegido a la biblioteca local}
+\framesubtitle{El servidor propone el paquete. El teléfono decide cuándo puede marcarlo como listo.}
+\centering\qOnline
 \end{frame}
-\nota{45}{Planificar, descargar, verificar y leer sin red.}{%
-Quipu se resume en cuatro verbos. Planificar: el servidor combina un ranking híbrido con un planificador Q-Learning para elegir lecturas que caben en un presupuesto de datos. Descargar: el paquete se guarda en IndexedDB. Verificar: cada documento se comprueba con SHA-256 antes de abrirse. Y leer sin red, con búsqueda y notas locales.
+\nota{40}{Seguir las flechas desde Explore hasta Ready Offline.}{%
+Al tocar el tema del lago se envía su identificador de catálogo. La API consulta fuentes en paralelo y puede recuperar una copia de respaldo si alguna no responde. Ordena los textos, forma grupos y propone un plan bajo el límite de datos.
 
-El catálogo tiene cinco temas guiados sobre el Perú y el altiplano, y las lecturas provienen de siete conectores académicos. La interfaz está completamente en inglés.}
+Al confirmar, el servidor comprueba la decisión registrada y devuelve los archivos con sus huellas. El teléfono vuelve a calcularlas. Solo si todas coinciden guarda el paquete como listo en IndexedDB.}
 
-% =============================================================================
-% 05 · APP: EXPLORE Y PLANNER
+
+% APP: EXPLORE Y PLANNER
 % =============================================================================
 \section{La aplicación en inglés}
 \begin{frame}{Explore y Study Pack Planner}
-\framesubtitle{Capturas del despliegue de producción, \texttt{quipu-rouge.vercel.app}, a 1280\,$\times$\,800}
-\begin{columns}[T,onlytextwidth]
-\column{0.49\textwidth}\centering
-\shot[height=35mm]{screen-explore-desktop.png}{}\par\vspace{1.4mm}
-\begin{plaincard}
-\textbf{Explore:} \textit{Search Local Library} (solo en el dispositivo), \textit{Search by Topic} y \textit{Guided Route}.
-\end{plaincard}
-\column{0.49\textwidth}\centering
-\shot[height=35mm]{screen-planner-desktop.png}{}\par\vspace{1.4mm}
-\begin{plaincard}
-\textbf{Planner:} \textit{20 readings · 4 subtopics · 4 sources}, con \textit{Pin as Essential} y \textit{Exclude}.
-\end{plaincard}
-\end{columns}
+\framesubtitle{Detalles de las capturas de producción en \texttt{quipu-rouge.vercel.app}}
+\centering
+\begin{qPlate}
+  \qHeader{0}{qBlue}{1\quad Elegir el tema}
+  \qHeader{64}{qSea}{2\quad Revisar el plan propuesto}
+  \begin{scope}
+    \clip[rounded corners=1mm] (0,12) rectangle (54,44);
+    \node[anchor=north west] at (-25,72) {\includegraphics[width=128mm]{screen-explore-desktop.png}};
+  \end{scope}
+  \draw[qBlue,line width=.9pt,rounded corners=1mm] (2,29) rectangle (32,34);
+  \draw[qPath] (54.5,31.5)--(63,31.5);
+  \begin{scope}
+    \clip[rounded corners=1mm] (64,12) rectangle (140,44);
+    \node[anchor=north west] at (32,53) {\includegraphics[width=165mm]{screen-planner-desktop.png}};
+  \end{scope}
+  \qBand{20 lecturas de 4 fuentes. \textbf{Pin as Essential} reserva espacio y \textbf{Exclude} retira una lectura.}
+\end{qPlate}
 \end{frame}
-\nota{50}{Explore organiza la búsqueda; el planner muestra el paquete propuesto.}{%
+\nota{35}{Explore organiza la búsqueda; el planner muestra el paquete propuesto.}{%
 Esta es la aplicación en producción. En Explore, la búsqueda local trabaja solo sobre lo guardado en el dispositivo, y el texto nunca sale del teléfono. Al elegir un tema, por ejemplo Lake Titicaca Water Quality, se abre el Study Pack Planner.
 
-El planner propone veinte lecturas en cuatro subtemas descubiertos por clustering, de cuatro fuentes y unos veintiún minutos de lectura. El estudiante puede fijar una lectura como esencial o excluirla, y el plan se recalcula.}
+El plan propone veinte lecturas de cuatro fuentes y unos veintiún minutos de lectura. Los cuatro filtros de subtemas proceden de NMF. El estudiante puede fijar una lectura como esencial o excluirla, y el plan se recalcula.}
 
 % =============================================================================
-% 06 · APP: FLUJO OFFLINE
+% APP: FLUJO OFFLINE
 % =============================================================================
 \begin{frame}{El flujo offline, paso a paso}
 \framesubtitle{Capturas en un viewport móvil de 390\,$\times$\,844, con la red desactivada a partir del paso 3}
@@ -216,43 +184,51 @@ El planner propone veinte lecturas en cuatro subtemas descubiertos por clusterin
   \node[font=\scriptsize,text=gold] at (42.75,-1.6) {\faPlane};
 \end{tikzpicture}
 \end{frame}
-\nota{70}{Con red se descarga; sin red se lee, se busca y se encola lo pendiente.}{%
+\nota{45}{Con red se descarga; sin red se lee, se busca y se encola lo pendiente.}{%
 Este es el flujo que justifica el producto. Primero, con conexión, descargamos el paquete y el estado cambia a Ready Offline. En Library aparecen las veinte lecturas, que ocupan solo 31,6 KB.
 
 Luego cortamos la red. La barra superior pasa a Offline, Local Library. Los temas que requieren Internet no fallan: ofrecen guardarse en Pending, donde quedan esperando conexión con un botón Download Now explícito. Mientras tanto, el lector abre cualquier documento guardado sin red.}
 
 % =============================================================================
-% 07 · APP: PRIVACIDAD E INTEGRIDAD
+% APP: PRIVACIDAD E INTEGRIDAD
 % =============================================================================
-\begin{frame}{Privacidad e integridad por diseño}
-\framesubtitle{Lo que la aplicación garantiza al estudiante, visible en Settings y Library}
-\begin{columns}[T,onlytextwidth]
-\column{0.24\textwidth}\centering
-\shot[height=44mm]{screen-settings-mobile.png}{Settings · Telemetry: OFF}
-\column{0.72\textwidth}
-\begin{card}[teal]{\faIcon{user-shield}\enspace Privacidad}
-\begin{itemize}\setlength{\itemsep}{0.5mm}
-\item Telemetría \textbf{opcional y apagada por defecto}.
-\item La búsqueda en texto libre y las notas \textbf{nunca salen del dispositivo}.
-\item La búsqueda federada solo envía el \texttt{topic\_id} del catálogo, nunca texto del usuario.
-\item Eventos offline con \texttt{elapsed\_ms} de sesión: sin GPS ni IP.
-\end{itemize}
-\end{card}\par\vspace{1.4mm}
-\begin{card}[gold]{\faIcon{shield-alt}\enspace Integridad y control}
-\begin{itemize}\setlength{\itemsep}{0.5mm}
-\item Cada paquete se verifica con \textbf{SHA-256} antes de abrirse (\textit{Verify Integrity}).
-\item El \textit{IT Console} (\texttt{/admin}) exige la cabecera \texttt{X-Admin-Key} para \textit{rollout} y \textit{rollback}.
-\end{itemize}
-\end{card}
-\end{columns}
+\begin{frame}{¿Qué sigue funcionando sin Internet?}
+\framesubtitle{La interfaz y las lecturas se recuperan de dos almacenes distintos del teléfono}
+\centering\qOffline
 \end{frame}
-\nota{40}{El texto del usuario se queda en el teléfono y cada paquete se verifica.}{%
-La privacidad es una decisión de diseño, no un ajuste. La telemetría está apagada por defecto, como se ve en Settings. Las búsquedas en texto libre y las notas nunca salen del dispositivo; cuando se consulta al servidor, solo viaja el identificador del tema del catálogo.
+\nota{35}{Distinguir la interfaz en caché de las lecturas guardadas en IndexedDB.}{%
+Si cerramos y volvemos a abrir, el Service Worker recupera la interfaz. IndexedDB guarda los documentos y las notas. Para buscar en la biblioteca, BM25 ordena los textos del dispositivo sin llamar a la API.
 
-En integridad, cada paquete se verifica con SHA-256 antes de abrirse. Y la consola de TI, que controla qué modelo está activo, exige una clave de administración.}
+Pedir un tema nuevo es diferente: queda en Pending. Recuperar la señal no consume los datos sin permiso. La telemetría es opcional, está apagada inicialmente y nunca incluye el texto de las consultas ni las notas.}
+
+\begin{frame}{¿Qué viaja al servidor?}
+\framesubtitle{Ruta guiada y telemetría: identificadores del catálogo u opacos, nunca texto del estudiante}
+\centering
+\begin{qPlate}
+  \qHeader{0}{qBlue}{Guided Route}
+  \qHeader{74}{qSea}{Telemetría opcional}
+  \draw[qLine] (69,13)--(69,51);
+  \foreach \y/\t/\c in {39/{\textbf{Elegir inicio y meta}\\IDs del catálogo curado}/qBlue,
+                        27.5/{\textbf{\texttt{GET /api/route/suggest}}\\\texttt{start}, \texttt{goal}, \texttt{k}\,=\,5}/qBlue,
+                        16/{\textbf{Modelo activo, SHA-256 verificado}\\top-5 con razón; queda en \texttt{decisions}}/qSea}{
+    \node[qBox=\c,minimum width=62mm,minimum height=9mm] at (32,\y) {\t};}
+  \foreach \y/\t/\c in {39/{\textbf{Activar en Settings}\\apagada por defecto}/qGold,
+                        27.5/{\textbf{\textit{Outbox} local}\\IDs opacos y \texttt{elapsed\_ms}; sin GPS ni IP}/qSea,
+                        16/{\textbf{\textit{Sync Telemetry Now}}\\\texttt{POST /api/telemetry/sync}: estado \texttt{pending}}/qSea}{
+    \node[qBox=\c,minimum width=62mm,minimum height=9mm] at (106,\y) {\t};}
+  \foreach \x/\c in {32/qBlue,106/qSea}{
+    \draw[qPath=\c] (\x,34.2)--(\x,32.3);
+    \draw[qPath=\c] (\x,22.7)--(\x,20.8);}
+  \qBand{La telemetría no entrena modelos por sí sola: queda \texttt{pending} hasta pasar una cuarentena.}
+\end{qPlate}
+\end{frame}
+\nota{30}{La ruta envía IDs del catálogo; la telemetría solo existe si el estudiante la activa.}{%
+Guided Route envía solo dos identificadores del catálogo curado. La API usa el modelo activo, cuyo artefacto verifica por SHA-256, devuelve cinco sugerencias con su razón y registra la decisión.
+
+La telemetría está apagada por defecto. Si el estudiante la activa, los eventos esperan en el teléfono con identificadores opacos y tiempo relativo. Al sincronizar quedan pendientes en PostgreSQL; no entrenan nada sin pasar antes por una cuarentena.}
 
 % =============================================================================
-% 08 · DEMO 1
+% DEMO 1
 % =============================================================================
 \democue{La aplicación funcionando}{3 MINUTOS}{%
 \begin{enumerate}\setlength{\itemsep}{0.8mm}
@@ -263,14 +239,16 @@ En integridad, cada paquete se verifica con SHA-256 antes de abrirse. Y la conso
 \item Reconectar y pulsar \textit{Download Now}.
 \end{enumerate}}
 \nota{180}{Demostración en vivo del flujo completo, en inglés, en un teléfono.}{%
-Ahora lo mostramos en vivo. Antes de la exposición subimos la API a una réplica permanente para evitar el arranque en frío.
+\textbf{0:00 · Explore.} ``Let's choose Lake Titicaca Water Quality. I'll pin one reading as essential and exclude another. Watch the plan change.''
 
-Abrimos la aplicación, elegimos Lake Titicaca Water Quality, fijamos una lectura como esencial y excluimos otra. Descargamos el paquete y comprobamos en Library que dice Ready Offline. Activamos el modo avión: guardamos otro tema en Pending y abrimos una lectura sin red. Al reconectar, pulsamos Download Now.
+\textbf{0:45 · Download.} ``Let's download the pack. Ready Offline means the files have been verified.''
 
-Si la red del aula falla, usamos las capturas de las dos diapositivas anteriores.}
+\textbf{1:30 · Airplane mode.} Cerrar y reabrir. ``I'm offline. I can search my library, open a reading and save a note. A new topic goes to Pending.''
+
+\textbf{2:30 · Reconnect.} ``Now I choose Download Now.'' Si falla la conexión, mostrar las capturas de Library y Pending.}
 
 % =============================================================================
-% 09 · ARQUITECTURA
+% ARQUITECTURA
 % =============================================================================
 \section{Arquitectura y despliegue}
 \begin{frame}{Arquitectura de producción}
@@ -293,7 +271,7 @@ Si la red del aula falla, usamos las capturas de las dos diapositivas anteriores
     {Rol \texttt{quipu\_api} de mínimo privilegio; CA raíz de Supabase fijada en la imagen.};
 \end{tikzpicture}
 \end{frame}
-\nota{60}{Cuatro piezas en producción y GitHub como única vía de cambio.}{%
+\nota{45}{Cuatro piezas en producción y GitHub como única vía de cambio.}{%
 La arquitectura tiene cuatro piezas en producción. El cliente es la PWA con su Service Worker e IndexedDB. Vercel sirve la PWA estática y reenvía todo lo que empieza con barra api a la API, así que el navegador habla con un solo origen.
 
 La API es FastAPI con los modelos y corre en Azure Container Apps, que escala de cero a una réplica. Persiste en PostgreSQL de Supabase con TLS verificado y un rol de mínimo privilegio.
@@ -301,7 +279,7 @@ La API es FastAPI con los modelos y corre en Azure Container Apps, que escala de
 Abajo está la única vía de cambio: GitHub Actions publica la imagen en GHCR, actualiza la API por digest y despliega la PWA en Vercel.}
 
 % =============================================================================
-% 10 · PLATAFORMAS
+% PLATAFORMAS
 % =============================================================================
 \begin{frame}{Cinco plataformas, un costo de cero}
 \framesubtitle{Cada plataforma cumple un rol y tiene un límite que condiciona la operación}
@@ -323,13 +301,13 @@ Abajo está la única vía de cambio: GitHub Actions publica la imagen en GHCR, 
 {\color{warnfg}\bfseries Consecuencia:} escalar a cero cuesta un arranque en frío de \(\approx\)14,5\,s (\(\approx\)0,7\,s en caliente).
 \end{plaincard}
 \end{frame}
-\nota{50}{Plataformas gratuitas con límites que se convierten en decisiones de operación.}{%
+\nota{35}{Plataformas gratuitas con límites que se convierten en decisiones de operación.}{%
 Usamos cinco plataformas, todas en planes gratuitos o académicos. GitHub aloja el código y los workflows; al ser público, los minutos de Actions no tienen cobro. GHCR guarda la imagen como paquete público. Azure Container Apps ejecuta la API con la cuenta de estudiante; la región es eastus porque eastus2 fue rechazada por la política de la suscripción.
 
 Supabase da PostgreSQL con 500 megabytes y pausa por inactividad, y Vercel sirve la PWA. Cada límite se volvió una decisión: por ejemplo, escalar a cero cuesta unos catorce segundos de arranque en frío.}
 
 % =============================================================================
-% 11 · DESPLIEGUE SEGURO
+% DESPLIEGUE SEGURO
 % =============================================================================
 \begin{frame}{Despliegue seguro sin secretos en el código}
 \framesubtitle{Los valores secretos solo existen en GitHub, en la Container App y en el equipo del operador}
@@ -357,7 +335,7 @@ Secretos de Vercel en el entorno \texttt{production}; nunca en el repositorio ni
 \end{card}
 \end{columns}
 \end{frame}
-\nota{45}{Ningún secreto en el código: OIDC, digest, TLS verificado y mínimo privilegio.}{%
+\nota{35}{Ningún secreto en el código: OIDC, digest, TLS verificado y mínimo privilegio.}{%
 La seguridad del despliegue se apoya en cuatro ideas. Azure se autentica por OIDC, sin secreto de cliente. La imagen es inmutable y se despliega por digest, con un usuario sin privilegios.
 
 La base de datos exige TLS verify-full con la CA de Supabase fijada; si alguien reemplaza el certificado, una prueba falla. El rol de la API no puede borrar ni cambiar el esquema.
@@ -365,36 +343,78 @@ La base de datos exige TLS verify-full con la CA de Supabase fijada; si alguien 
 Los secretos se nombran, nunca se escriben: viven en el entorno production de GitHub. Y un interruptor de repositorio permite apagar la entrega completa.}
 
 % =============================================================================
-% 12 · COMPONENTES DE ML
+% COMPONENTES DE ML
 % =============================================================================
-\section{Componentes de ML}
-\begin{frame}{Cinco modelos, cada uno con su umbral}
-\framesubtitle{Métricas medidas por el equipo sobre datasets públicos; los umbrales nunca se relajan}
-{\fontsize{6.8}{8.2}\selectfont
-\renewcommand{\arraystretch}{1.42}
-\begin{tabularx}{\textwidth}{@{}>{\RaggedRight\arraybackslash}p{27mm}>{\RaggedRight\arraybackslash}p{31mm}>{\RaggedRight\arraybackslash}X>{\RaggedRight\arraybackslash}p{17mm}@{}}
-\toprule
-\thd{Componente} & \thd{Técnica} & \thd{Resultado medido} & \thd{Umbral}\\
-\midrule
-\textbf{Ranking de lecturas} & BM25 + TF-IDF + SVD (híbrido) & BEIR/SciFact NDCG@5 = \textbf{0,6518} (TF-IDF: 0,6261) & \okchip{\gq\ 0,55}\\
-\textbf{Cuarentena de telemetría} & Isolation Forest & ROC-AUC = \textbf{1,0}; 40/40 ataques bloqueados; 1,0\,\% de falsos positivos & \okchip{\gq\ 0,98}\\
-\textbf{Plan del paquete} & Q-Learning bajo presupuesto en KB & Cobertura igual a Greedy en \textbf{15/15} casos (5 temas $\times$ 3 presupuestos), 43--80\,ms & \okchip{\gq\ Greedy}\\
-\textbf{Subtemas} & NMF/SVD + K-Means & Silhouette Wikispeedia ($k=20$) = \textbf{0,9573} & \okchip{\gq\ 0,90}\\
-\textbf{Rutas guiadas} & Wikispeedia + Clickstream & Top-5: \textbf{4854/7549} pasos de prueba (64,3\,\%) & \chip[navy]{en producción}\\
-\bottomrule
-\end{tabularx}}
-\vspace{1.8mm}
-\begin{darkbanner}
-La API ajusta sus modelos con datos reales; un campeón nuevo solo llega desde \texttt{ml\_pipelines/} si pasa el \textit{gate}.
-\end{darkbanner}
+\section{Modelos y evaluación}
+\begin{frame}{¿Qué aprende Quipu y cuándo?}
+\framesubtitle{Las fuentes aportan documentos. Quipu calcula las decisiones en su propio código.}
+\centering\qPipeline
 \end{frame}
-\nota{60}{Cada modelo tiene una métrica medida y un umbral que no se negocia.}{%
-Repasamos los modelos brevemente. El ranking híbrido combina BM25, TF-IDF y SVD y alcanza un NDCG arroba cinco de 0,65 en SciFact, por encima del umbral de 0,55. Isolation Forest pone en cuarentena la telemetría sospechosa: bloqueó los cuarenta ataques con un uno por ciento de falsos positivos.
+\nota{40}{Distinguir el ajuste por búsqueda del entrenamiento por lotes.}{%
+La primera fila explica el paquete del lago. Los conectores traen documentos, pero es nuestro código el que los ordena, descubre grupos y decide qué cabe. Este trabajo se repite cuando cambian los candidatos o el plan.
 
-El planificador Q-Learning cubre al menos los mismos temas que un enfoque Greedy en los quince casos probados. Los subtemas salen de NMF y K-Means, y el modelo de rutas guiadas acierta en el top cinco en el 64 por ciento de los pasos de prueba. Ese es el release activo en producción.}
+Las otras filas explican Guided Route. El modelo aprende de recorridos históricos. Comparamos una nueva versión con la activa, registramos el resultado y exigimos autorización para publicarla. La telemetría real no entra automáticamente a ese entrenamiento.}
 
-% =============================================================================
-% 13 · GATE CHAMPION-CHALLENGER
+\begin{frame}{¿Qué lecturas aparecen primero?}
+\framesubtitle{Ranking híbrido: tres señales de relevancia calculadas sobre los textos recuperados}
+\centering\qRanking
+\end{frame}
+\nota{45}{Distinguir el ajuste sobre documentos de la evaluación con juicios humanos.}{%
+El catálogo aporta consultas en español e inglés. Limpiamos el HTML y quitamos títulos duplicados. BM25 pondera coincidencias según frecuencia y longitud. TF-IDF resalta términos distintivos y SVD aproxima textos con patrones parecidos.
+
+Normalizamos las tres señales y aplicamos pesos fijos de 80, 15 y 5 por ciento. Para evaluar usamos SciFact. NDCG compara el orden de los primeros cinco documentos con el orden ideal y premia encontrar los relevantes antes. El híbrido alcanza 0,6518 frente a 0,6424 de BM25.}
+
+\begin{frame}{De los textos a los grupos de lectura}
+\framesubtitle{Aprendizaje no supervisado: los documentos llegan sin una categoría asignada}
+\centering\qGroups
+\end{frame}
+\nota{45}{K-Means agrupa para el plan. NMF describe para el lector.}{%
+Cada punto representa una lectura a modo de ejemplo. Reducimos la matriz de términos con SVD y probamos tres, cuatro y cinco grupos cuando hay suficientes textos. Silhouette compara la distancia al grupo propio con la del grupo vecino. Elegimos el valor de k con mejor separación. Ward también construye una jerarquía.
+
+En paralelo, NMF encuentra palabras que suelen aparecer juntas. De ahí salen los cuatro filtros que vimos en el lago. Esos filtros y los grupos que usa el planificador no tienen por qué coincidir.}
+
+\begin{frame}{¿Qué cabe en el paquete?}
+\framesubtitle{Q-Learning tabular: elegir una lectura cambia las opciones disponibles para la siguiente}
+\centering\qPack
+\end{frame}
+\nota{60}{Mostrar cómo una decisión cambia el presupuesto y la recompensa.}{%
+Primero descontamos las lecturas imprescindibles y retiramos las excluidas. El estado registra los grupos cubiertos y el presupuesto restante en diez tramos. Una acción elige un grupo y toma su lectura más relevante que todavía cabe.
+
+En el ejemplo, 0,7 de relevancia más un tema y una fuente nuevos suma 2,1. La tabla Q combina esa recompensa con el valor futuro. Durante 700 episodios reducimos la exploración del 45 al 5 por ciento.
+
+Al final comparamos con Greedy, que toma primero lo más relevante. Si cubre más grupos, lo usamos. El empate en quince pruebas describe el paquete final, no una victoria del algoritmo.}
+
+\begin{frame}{¿Qué enlace seguir para llegar a la meta?}
+\framesubtitle{Guided Route: cada recorrido completado deja una etiqueta para el primer salto}
+\centering\qRoute
+\end{frame}
+\nota{55}{Explicar entrada, etiqueta, ajuste y prueba con un recorrido real.}{%
+La persona partió de Heat y quería llegar a Italy. El primer enlace elegido fue Latin. Esa es la etiqueta observada, no una afirmación de que sea el único camino correcto.
+
+Fijamos los cortes por fecha al 70 y al 85 por ciento del historial. Filtramos los saltos inválidos y usamos solo el tramo inicial para ajustar seis tablas de frecuencias. El puntaje combina transiciones, meta, enlaces y categorías. Aquí K-Means usa veinte grupos fijos de Wikispeedia, con Silhouette de 0,9573.
+
+Contamos un acierto si el enlace observado figura entre los cinco primeros. Hubo 4\,854 aciertos sobre 7\,549 casos reservados.}
+
+\begin{frame}{¿Qué sesiones parecen anómalas?}
+\framesubtitle{Isolation Forest aprende con sesiones humanas y se evalúa con casos separados}
+\centering\qForest
+\end{frame}
+\nota{45}{Separar la detección por sesión del control de repeticiones del lote.}{%
+Usamos cinco rasgos de navegación. Cada árbol divide el espacio de forma aleatoria. Si pocas divisiones bastan para aislar una sesión, es una señal de rareza. Entrenamos solo con sesiones humanas, sin etiquetas de ataque.
+
+En la prueba se marcaron los cuarenta ataques simulados y también dos personas de doscientas. Un AUC perfecto en esta muestra no elimina los falsos positivos. El lote repetido de la demostración se rechaza por otro control: la proporción de duplicados.}
+
+\begin{frame}{¿Por qué no publicamos el modelo nuevo?}
+\framesubtitle{Reentrenamiento de rutas: el retador incorpora 7\,535 ejemplos y gana 67 aciertos netos}
+\centering\qCompare
+\end{frame}
+\nota{50}{Diferenciar la evidencia estadística del mínimo práctico exigido.}{%
+Recontamos las transiciones con entrenamiento más validación. En la misma prueba el retador corrige 166 errores y pierde 99 aciertos. La diferencia neta, dividida entre 7\,549, equivale a 0,89 puntos porcentuales.
+
+Remuestreamos dos mil veces, manteniendo juntos los dos resultados de cada recorrido. La línea verde es el intervalo de confianza del 95 por ciento. McNemar también detecta una diferencia. Sin embargo, la mejora observada no alcanza el punto mínimo exigido. Por eso el sistema espera y conserva al campeón.}
+
+
+% GATE CHAMPION-CHALLENGER
 % =============================================================================
 \begin{frame}{El gate champion--challenger}
 \framesubtitle{Se aplica el primer filtro que corresponda; el máximo automático es \texttt{PROPOSE\_PILOT}}
@@ -407,7 +427,7 @@ El planificador Q-Learning cubre al menos los mismos temas que un enfoque Greedy
 \thd{\#} & \thd{Filtro} & \thd{Condición} & \thd{Veredicto}\\
 \midrule
 1 & Integridad y evidencia & integridad < 100\,\% & \badchip{BLOCK}\\
-2 & Cuarentena (Isolation Forest) & contaminación > 0,25 o AUC < 0,98 & \badchip{REJECT}\\
+2 & Cuarentena y duplicados & duplicados $>0{,}25$, AUC $<0{,}98$, recall $<0{,}95$ o FP $>0{,}02$ & \badchip{REJECT}\\
 3 & Tamaño muestral & $N < 500$ & \waitchip{WAIT}\\
 4 & Peor cuartil temporal & $\Delta < -2{,}0$ pp & \badchip{REJECT}\\
 5 & Desperdicio offline & $\Delta > +1{,}0$ pp & \badchip{REJECT}\\
@@ -425,13 +445,13 @@ El planificador Q-Learning cubre al menos los mismos temas que un enfoque Greedy
 \end{card}
 \end{columns}
 \end{frame}
-\nota{50}{Un challenger solo avanza si es mejor con evidencia estadística, y aun así decide una persona.}{%
+\nota{40}{Un challenger solo avanza si es mejor con evidencia estadística, y aun así decide una persona.}{%
 El gate compara al campeón con un challenger y aplica el primer filtro que corresponda. Primero integridad; luego la cuarentena de Isolation Forest; luego tamaño muestral, peor cuartil, desperdicio de almacenamiento y regresión global.
 
 El filtro siete exige evidencia estadística: mejora de al menos un punto, intervalo bootstrap pareado por encima de cero y McNemar significativo. Si todo pasa, el resultado máximo automático es proponer un piloto. Promover a producción siempre requiere una acción humana auditada.}
 
 % =============================================================================
-% 14 · PIPELINES: VISTA GENERAL
+% PIPELINES: VISTA GENERAL
 % =============================================================================
 \section{Pipelines automatizados}
 \begin{frame}{Cuatro workflows de GitHub Actions}
@@ -452,13 +472,13 @@ El filtro siete exige evidencia estadística: mejora de al menos un punto, inter
   \draw[-{Stealth[length=1.6mm]},line width=0.8pt,sapphire,dashed] (79.5,0) to[bend left=50] node[lbl,right=0.4mm]{\texttt{workflow\_run}} (79.5,-12);
 \end{tikzpicture}
 \end{frame}
-\nota{45}{Integración, entrega, entrenamiento continuo y monitoreo, cada uno con su disparador.}{%
+\nota{30}{Integración, entrega, entrenamiento continuo y monitoreo, cada uno con su disparador.}{%
 El mantenimiento se apoya en cuatro workflows. CI corre en cada push y pull request. Cuando CI termina en verde sobre main, el evento workflow run dispara Production delivery, que publica, despliega, verifica y, si algo falla, revierte.
 
 El entrenamiento continuo de demostración corre cada lunes o a demanda y nunca toca producción. Y el monitoreo verifica todo el sistema cada seis horas.}
 
 % =============================================================================
-% 15 · CI
+% CI
 % =============================================================================
 \begin{frame}{CI: dos checks obligatorios para llegar a \texttt{main}}
 \framesubtitle{\texttt{.github/workflows/ci.yml}, en \texttt{ubuntu-24.04}}
@@ -486,13 +506,13 @@ El entrenamiento continuo de demostración corre cada lunes o a demanda y nunca 
     \textbf{\texttt{test-smoke.sh}} prueba la lógica del \textit{smoke check}: rechaza BD caída, latencia de 3\,s, HTTP 503, release distinto entre API y PWA, y la falta de la cabecera de \textit{bypass}.};
 \end{tikzpicture}
 \end{frame}
-\nota{45}{CI valida backend y frontend por separado, contra PostgreSQL real y en modo offline.}{%
+\nota{35}{CI valida backend y frontend por separado, contra PostgreSQL real y en modo offline.}{%
 CI tiene dos jobs, y la protección de main exige ambos. El job del backend instala dependencias congeladas con uv, pasa ruff, aplica el mismo esquema SQL de producción a un PostgreSQL desechable y corre las 486 pruebas.
 
 El job del frontend valida tipos, corre Vitest, construye la versión de producción, prueba la propia lógica del smoke check y ejecuta los escenarios offline de Playwright, primero con una API simulada y luego contra FastAPI real.}
 
 % =============================================================================
-% 16 · CD
+% CD
 % =============================================================================
 \begin{frame}{CD: \textit{staging}, verificación y promoción}
 \framesubtitle{\texttt{.github/workflows/cd.yml}: \texttt{concurrency} sin cancelación evita dos entregas simultáneas}
@@ -519,7 +539,7 @@ El job del frontend valida tipos, corre Vitest, construye la versión de producc
     \textbf{\texttt{smoke.sh}} (3\,s y HTTP 200 por petición): salud de API y BD, \texttt{index.html}, \texttt{manifest.webmanifest} y \texttt{/api/manifest/latest} \textbf{a través de la PWA}, con el mismo release que la API.};
 \end{tikzpicture}
 \end{frame}
-\nota{70}{Nada llega al dominio público sin pasar un smoke check; si falla, se revierte solo.}{%
+\nota{55}{Nada llega al dominio público sin pasar un smoke check; si falla, se revierte solo.}{%
 La entrega continua tiene dos jobs. Publish image exige que el commit sea la punta actual de main con ambos checks en verde, prepara el artefacto verificado del campeón inicial y publica la imagen etiquetada con el SHA.
 
 El job deploy rechaza commits superados, se autentica por OIDC, comprueba que la Container App tenga la forma esperada y la actualiza por digest. Luego despliega la PWA sin asignarle el dominio, la verifica con la cabecera de bypass y solo entonces la promueve. Al final verifica los dominios públicos.
@@ -527,7 +547,7 @@ El job deploy rechaza commits superados, se autentica por OIDC, comprueba que la
 Si cualquier verificación falla, revierte la PWA y restaura la imagen anterior de la API.}
 
 % =============================================================================
-% 17 · CT Y MONITOREO
+% CT Y MONITOREO
 % =============================================================================
 \begin{frame}{Entrenamiento continuo y monitoreo}
 \framesubtitle{\texttt{ct\_retrain.yml} nunca toca producción; \texttt{monitoring.yml} vigila todo el sistema}
@@ -556,13 +576,13 @@ Si cualquier verificación falla, revierte la PWA y restaura la imagen anterior 
 \end{plaincard}
 \end{columns}
 \end{frame}
-\nota{50}{El CT demuestra el gate sin riesgo; el monitoreo vigila la producción cada seis horas.}{%
+\nota{35}{El CT demuestra el gate sin riesgo; el monitoreo vigila la producción cada seis horas.}{%
 El entrenamiento continuo corre cada semana o a demanda con dos tipos de lote: limpio o envenenado. Entrena un challenger en un registro aislado y luego un script lee el registro real para exigir que el campeón no cambie y que el veredicto sea el esperado. Este workflow no puede tocar producción: un lote simulado fuera de demo se rechaza.
 
 El monitoreo despierta la API, ejecuta el mismo smoke check de la entrega y deja un error visible si algo falla. Como efecto secundario, mantiene activa la base de datos gratuita.}
 
 % =============================================================================
-% 18 · EVIDENCIA: EJECUCIONES
+% EVIDENCIA: EJECUCIONES
 % =============================================================================
 \section{Evidencia de funcionamiento}
 \begin{frame}{Ejecuciones reales en GitHub Actions}
@@ -584,13 +604,13 @@ Demo challenger eval. & \href{https://github.com/ForLess01/quipu/actions/runs/49
 \bottomrule
 \end{tabularx}}
 \end{frame}
-\nota{70}{Hay evidencia en verde y en rojo: el pipeline frena, se corrige y entrega.}{%
+\nota{50}{Hay evidencia en verde y en rojo: el pipeline frena, se corrige y entrega.}{%
 Esta tabla resume ejecuciones reales del 16 de diciembre. Lo importante es que no todo es verde. La primera ejecución de CI falló porque una acción no se podía resolver; CI detuvo el cambio y la corrección volvió a verde.
 
 La primera entrega automática falló en el login de Azure porque GitHub emite ahora el subject OIDC con identificadores inmutables; añadimos la credencial federada correcta y el segundo intento pasó. Después vemos el monitoreo, el doble CI por commit, una entrega completa con los pasos de reversión omitidos y las dos evaluaciones de entrenamiento continuo.}
 
 % =============================================================================
-% 19 · EVIDENCIA: CT
+% EVIDENCIA: CT
 % =============================================================================
 \begin{frame}{Entrenamiento continuo: el gate decide como debe}
 \framesubtitle{Dos ejecuciones a demanda; el campeón \texttt{ct-champion-6568ffae} no cambió en ninguna}
@@ -623,13 +643,13 @@ La cuarentena lo detiene antes de mirar el rendimiento $\rightarrow$ filtro 2.\p
 \texttt{check-gate.sh} lo confirma en el registro, no en el informe: integridad 100\,\% y campeón activo idéntico antes y después.
 \end{darkbanner}
 \end{frame}
-\nota{50}{El lote limpio espera; el envenenado se rechaza; el campeón nunca cambia solo.}{%
+\nota{40}{El lote limpio espera; el envenenado se rechaza; el campeón nunca cambia solo.}{%
 Estas son las dos pruebas del entrenamiento continuo. Con el lote limpio, el challenger mejora de 4854 a 4921 aciertos, 0,89 puntos, pero el gate exige al menos un punto con evidencia estadística, así que el veredicto es esperar.
 
 Con el lote envenenado, diecinueve de cada veinte ejemplos son copias artificiales. La cuarentena lo rechaza antes de mirar el rendimiento. En ambos casos el script de verificación leyó el registro real y confirmó que el campeón no cambió.}
 
 % =============================================================================
-% 20 · EVIDENCIA: LO QUE EL PIPELINE DETIENE
+% EVIDENCIA: LO QUE EL PIPELINE DETIENE
 % =============================================================================
 \begin{frame}{Lo que el pipeline detiene}
 \framesubtitle{Las protecciones se comprobaron fallando, no solo pasando}
@@ -656,13 +676,13 @@ Si un \textit{smoke} falla, la entrega restaura la API y la PWA.
 \end{card}
 \end{columns}
 \end{frame}
-\nota{45}{Las garantías se probaron con sus casos negativos.}{%
+\nota{35}{Las garantías se probaron con sus casos negativos.}{%
 Una garantía solo vale si se ha visto fallar. La protección de main exige los dos checks, y la entrega solo arranca después del segundo CI sobre main. Sin el interruptor de producción, la entrega queda omitida, como muestra una ejecución real.
 
 En CI, test-smoke.sh provoca a propósito los fallos que el smoke check debe detectar: base de datos caída, latencia excesiva, un release distinto entre API y PWA, o la falta de la cabecera de bypass. Y la entrega guarda la imagen anterior para revertir sola.}
 
 % =============================================================================
-% 21 · DEMO 2
+% DEMO 2
 % =============================================================================
 \democue{Los pipelines en GitHub}{90 SEGUNDOS}{%
 \begin{enumerate}\setlength{\itemsep}{0.8mm}
@@ -678,7 +698,7 @@ Pasamos a GitHub. En la pestaña Actions mostramos el doble CI verde del mismo c
 Luego abrimos la evaluación con el lote envenenado y buscamos el veredicto REJECT en el log. En la configuración de ramas mostramos que main exige los dos checks. Por último, consultamos la salud de la API: estado ok, base de datos conectada y el release activo.}
 
 % =============================================================================
-% 22 · RUNBOOK
+% RUNBOOK
 % =============================================================================
 \section{Runbook, límites y cierre}
 \begin{frame}{Runbook para el equipo de TI}
@@ -699,13 +719,13 @@ Exposición & \texttt{az containerapp update -{}-min-replicas 1}, luego volver a
 \bottomrule
 \end{tabularx}}
 \end{frame}
-\nota{55}{Cada operación frecuente tiene un comando y una advertencia.}{%
+\nota{40}{Cada operación frecuente tiene un comando y una advertencia.}{%
 Para el equipo que mantenga Quipu dejamos un runbook. Desplegar es simplemente llevar a main un commit con CI verde. Verificar es ejecutar el mismo smoke check del pipeline.
 
 Revertir tiene tres niveles: la imagen de la API por digest, la PWA con vercel rollback y el modelo activo desde la consola de administración, que protege contra cambios concurrentes con un 409. Para rotar secretos hay que reiniciar la revisión, y para una exposición se sube a una réplica y se vuelve a cero el mismo día.}
 
 % =============================================================================
-% 23 · LIMITACIONES
+% LIMITACIONES
 % =============================================================================
 \begin{frame}{Limitaciones y próximos pasos}
 \framesubtitle{Lo que hoy no está resuelto, dicho con la misma precisión que lo que sí}
@@ -731,40 +751,39 @@ Revertir tiene tres niveles: la imagen de la API por digest, la PWA con vercel r
 \end{card}
 \end{columns}
 \end{frame}
-\nota{45}{Límites honestos y un plan concreto para cerrarlos.}{%
+\nota{35}{Límites honestos y un plan concreto para cerrarlos.}{%
 También queremos ser precisos con lo que falta. El arranque en frío ronda los catorce segundos y medio. El entrenamiento continuo hoy demuestra el gate con lotes simulados; la promoción en producción es manual. Solo hay un release, así que todavía no hay a dónde revertir el modelo, y las alertas no se notifican fuera de GitHub.
 
 Los próximos pasos son la prueba en un teléfono físico, el entrenamiento continuo con telemetría real y voluntaria, y alertas externas.}
 
 % =============================================================================
-% 24 · CONCLUSIONES
+% CONCLUSIONES
 % =============================================================================
-\begin{frame}{Conclusiones}
-\framesubtitle{Frente a lo que pide la exposición del producto}
+\begin{frame}{Del paquete verificado al modelo en producción}
+\framesubtitle{Qué demostramos y qué evidencia sostiene cada resultado}
 {\fontsize{7.4}{9}\selectfont
 \renewcommand{\arraystretch}{1.1}
 \begin{tabularx}{\textwidth}{@{}l>{\RaggedRight\arraybackslash}X@{}}
 \chip[sapphire]{01} & \textbf{Aplicación en inglés.} Quipu planifica, descarga, verifica y lee sin red en producción, con privacidad por diseño.\\[1.6mm]
-\chip[teal]{02} & \textbf{Despliegue.} Cinco plataformas gratuitas, una imagen inmutable por \textit{digest}, OIDC y TLS verificado, sin secretos en el código.\\[1.6mm]
-\chip[gold]{03} & \textbf{Pipelines.} CI, entrega con \textit{staging}, \textit{smoke} y reversión, entrenamiento continuo con gate estadístico y monitoreo cada 6 horas.\\[1.6mm]
-\chip[navy]{04} & \textbf{Pruebas de los pipelines.} Ejecuciones reales en verde y en rojo: un fallo detenido y corregido, una entrega completa, \texttt{WAIT} y \texttt{REJECT}.\\
+\chip[teal]{02} & \textbf{Aprendizaje.} El plan igualó a Greedy en cobertura en 15 pruebas. En rutas, el primer salto apareció en el top-5 en el 64,30\,\% de los casos.\\[1.6mm]
+\chip[sapphire]{03} & \textbf{Despliegue.} PWA en Vercel, API en Azure y PostgreSQL en Supabase.\\[1.6mm]
+\chip[gold]{04} & \textbf{Pipelines.} Integración, entrega, entrenamiento continuo y monitoreo cada seis horas.\\[1.6mm]
+\chip[navy]{05} & \textbf{Pruebas.} Un fallo corregido, una entrega completa y dos decisiones de entrenamiento: \texttt{WAIT} y \texttt{REJECT}.\\
 \end{tabularx}}
 \vspace{2.4mm}
 \begin{darkbanner}
 {\footnotesize\bfseries\color{tealL}Idea central}\par\vspace{0.3mm}
-Un modelo en producción no es solo su métrica: es el pipeline que decide, verifica y revierte sin que nadie tenga que recordarlo.
+El estudiante conserva sus lecturas sin red. El equipo conserva el modelo activo cuando el nuevo no supera las pruebas.
 \end{darkbanner}
 \end{frame}
-\nota{40}{Los cuatro puntos de la rúbrica, cubiertos con evidencia.}{%
-En conclusión: la aplicación funciona en inglés y sin red; el despliegue usa cinco plataformas con una imagen inmutable y sin secretos en el código; los cuatro pipelines cubren integración, entrega, entrenamiento continuo y monitoreo; y tenemos ejecuciones reales que prueban que funcionan, incluso cuando fallan.
-
-La idea central es que un modelo en producción es tan confiable como el pipeline que lo vigila.}
+\nota{25}{Volver al estudiante del lago y al modelo que sigue activo.}{%
+El estudiante puede seguir leyendo durante el viaje porque ya verificó los archivos. El equipo de TI también tiene una decisión verificable: aunque el retador consiguió 67 aciertos más, no llegó al mínimo. Esa es la razón por la que seguimos sirviendo el mismo modelo de rutas.}
 
 % =============================================================================
-% 25 · CIERRE
+% CIERRE
 % =============================================================================
 {\setbeamertemplate{background}{\darkcanvas}
-\begin{frame}[plain,noframenumbering]
+\begin{frame}[plain]
 \begin{tikzpicture}[remember picture,overlay]
   \node[anchor=north west,text=tealL,font=\scriptsize\bfseries] at ([xshift=14mm,yshift=-14mm]current page.north west) {QUIPU EN VIVO};
   \node[anchor=north west,text=white,text width=110mm,align=left,inner sep=0pt,font=\fontsize{13}{17}\selectfont\bfseries]
@@ -774,10 +793,13 @@ La idea central es que un modelo en producción es tan confiable como el pipelin
     at ([xshift=14mm,yshift=-37mm]current page.north west)
     {\begin{tabular}{@{}l@{\hspace{3mm}}l@{}}
       {\color{tealL}\faMobile}\enspace\textbf{\color{white}App} & \href{https://quipu-rouge.vercel.app}{\texttt{https://quipu-rouge.vercel.app}}\\[1mm]
-      {\color{tealL}\faHeartbeat}\enspace\textbf{\color{white}API} & \href{https://quipu-api.ambitiousbay-38f6af96.eastus.azurecontainerapps.io/api/health}{\texttt{quipu-api.ambitiousbay-38f6af96.eastus.azurecontainerapps.io/api/health}}\\[1mm]
+      {\color{tealL}\faHeartbeat}\enspace\textbf{\color{white}API} & \href{https://quipu-api.ambitiousbay-38f6af96.eastus.azurecontainerapps.io/api/health}{\texttt{Azure Container Apps · /api/health}}\\[1mm]
       {\color{tealL}\faGithub}\enspace\textbf{\color{white}Código} & \href{https://github.com/ForLess01/quipu}{\texttt{https://github.com/ForLess01/quipu}}\\[1mm]
       {\color{tealL}\faCogs}\enspace\textbf{\color{white}Pipelines} & \href{https://github.com/ForLess01/quipu/actions}{\texttt{https://github.com/ForLess01/quipu/actions}}
     \end{tabular}};
+  \node[inner sep=0pt] at ([xshift=-28mm,yshift=-43mm]current page.north east)
+    {\href{https://quipu-rouge.vercel.app}{\includegraphics[width=31mm]{../quipu-qr.png}}};
+  \node[text=white,font=\scriptsize\bfseries] at ([xshift=-28mm,yshift=-62mm]current page.north east) {Abrir Quipu};
   \node[anchor=south west,text=white,font=\fontsize{24}{26}\selectfont\bfseries,inner sep=0pt] at ([xshift=14mm,yshift=16mm]current page.south west) {¡Gracias!};
   \node[anchor=south west,text=frosted,font=\scriptsize,inner sep=0pt] at ([xshift=14mm,yshift=8.5mm]current page.south west)
     {¿Preguntas?\enspace\textperiodcentered\enspace Grupo 5\enspace\textperiodcentered\enspace Aprendizaje de Máquina (SIS320)\enspace\textperiodcentered\enspace UNAP};
@@ -788,7 +810,7 @@ La idea central es que un modelo en producción es tan confiable como el pipelin
   \node[fill=white,rounded corners=1.8mm,inner sep=1.4mm,anchor=east,left=2mm of l2] {\includegraphics[height=9mm]{Logo_UNAP.png}};
 \end{tikzpicture}
 \end{frame}}
-\nota{20}{Cerrar con las URL en vivo y abrir la ronda de preguntas.}{%
+\nota{15}{Cerrar con las URL en vivo y abrir la ronda de preguntas.}{%
 Quipu está en producción y cualquiera puede abrirlo ahora mismo en la dirección de la aplicación. El código y todas las ejecuciones citadas son públicos en GitHub.
 
 Muchas gracias. Quedamos atentos a sus preguntas.}

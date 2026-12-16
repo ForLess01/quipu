@@ -14,6 +14,22 @@
 \usepackage[most]{tcolorbox}
 \pgfplotsset{compat=1.18}
 \usetikzlibrary{positioning,arrows.meta,fit,shapes.geometric,backgrounds,calc}
+% Shared styles for the ML and app-flow diagrams (solid = request, dashed = artifact or async).
+\tikzset{
+  nohyph/.style={execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000}},
+  mb/.style={draw=#1,rounded corners=3pt,fill=white,thick,align=center,text width=3.0cm,minimum height=12mm,inner sep=3pt,text=Ink,font=\sffamily\scriptsize,nohyph},
+  mb/.default=Accent,
+  mreq/.style={-{Stealth[length=2mm]},thick,color=Ink!75},
+  % sequence diagrams
+  lane/.style={draw=#1,fill=white,thick,rounded corners=3pt,align=center,text width=2.8cm,minimum height=11mm,font=\sffamily\scriptsize,text=Ink,nohyph},
+  life/.style={Border,line width=1.2pt},
+  sreq/.style={-{Stealth[length=2mm]},thick,color=Ink!80},
+  sres/.style={-{Stealth[length=2mm]},thick,dashed,color=Teal},
+  smsg/.style={font=\sffamily\scriptsize,text=Ink,inner sep=1.5pt,align=center,nohyph,above},
+  sproc/.style={draw=#1,fill=white,thick,rounded corners=2pt,align=center,text width=3.4cm,inner sep=2.5pt,font=\sffamily\scriptsize,text=Ink,nohyph},
+  sproc/.default=Accent,
+  sband/.style={fill=Highlight,draw=none,rounded corners=2pt,anchor=west,font=\sffamily\scriptsize\bfseries,text=Accent,inner sep=2.5pt,minimum height=5mm,align=left},
+}
 
 % --- Quipu palette (frontend/src/styles/tokens.css), print-safe on white ---
 \definecolor{Ink}{HTML}{0F172A}        % slate-900, text-primary
@@ -52,7 +68,8 @@
   pdftitle={Quipu: informe técnico de despliegue, mantenimiento e integración continua},
   pdfauthor={Grupo 5: Rendo Alfonte Tarqui, Yimmy Yeyson Cuyo Zamata, José Eduardo Chávez Mamani, Juan Pablo Callacondo Acero},
   pdfsubject={Aprendizaje de Máquina (SIS320), Universidad Nacional del Altiplano}}
-\graphicspath{{assets/}}
+\graphicspath{{assets/}{../presentacion/assets/}}
+\input{../figuras}
 \pagestyle{fancy}\fancyhf{}
 \fancyhead[L]{\small\textcolor{Ink}{Quipu | Informe técnico}}
 \fancyhead[R]{\small Aprendizaje de Máquina (SIS320)}
@@ -126,7 +143,7 @@
 \vspace{1.3cm}
 \begin{tabularx}{\linewidth}{@{}p{3.1cm}Y@{}}
 \textbf{Asignatura} & Aprendizaje de Máquina (SIS320)\\[6pt]
-\textbf{Docentes} & Ing. Mayenka Fernández Chambi\newline Ing. Alodia Flores Arnao\\[6pt]
+\textbf{Docente} & Ing. Mayenka Fernández Chambi\\[6pt]
 \textbf{Equipo} & \textbf{Grupo 5}\newline Rendo Alfonte Tarqui\newline Yimmy Yeyson Cuyo Zamata\newline José Eduardo Chávez Mamani\newline Juan Pablo Callacondo Acero\\[6pt]
 \textbf{Fecha} & Puno, diciembre de 2026\\[6pt]
 \textbf{Repositorio} & \repourl\\[6pt]
@@ -134,15 +151,23 @@
 \textbf{Video} & \videourl\\
 \end{tabularx}
 \vfill
+\begin{minipage}{.75\linewidth}\small
+\textbf{Abrir Quipu en el teléfono}\\
+Escanee el código con conexión para acceder a la aplicación y descargar un paquete antes de activar el modo avión.
+\end{minipage}\hfill
+\begin{minipage}{.2\linewidth}\raggedleft
+\href{https://quipu-rouge.vercel.app}{\includegraphics[width=28mm]{../quipu-qr.png}}
+\end{minipage}\par
+\vfill
 \textcolor{Muted}{\small Documento dirigido al equipo de TI que asume la operación, el mantenimiento y la integración continua de Quipu. Los valores secretos se nombran solo por el nombre de la variable o del secreto que los contiene; nunca se transcriben.}
 \end{titlepage}
 
-{\small\setlength{\parskip}{1.5pt}\tableofcontents}
+{\small\setlength{\parskip}{0pt}\tableofcontents}
 \newpage
 
 % =====================================================================
 \section{Resumen ejecutivo}\label{sec:resumen}
-Quipu es una aplicación web progresiva (PWA) \emph{offline-first} que planifica, descarga y verifica paquetes de lectura académica para estudiantes con conectividad intermitente. Su lógica inteligente combina aprendizaje no supervisado (ranking híbrido BM25/TF-IDF/SVD, clustering e Isolation Forest para poner en cuarentena la telemetría anómala), aprendizaje por refuerzo (un planificador Q-Learning que respeta un presupuesto de datos) y un modelo de rutas guiadas entrenado con Wikispeedia y Clickstream.
+Quipu es una aplicación web progresiva (PWA) que permite preparar lecturas académicas con conexión y estudiarlas sin red. El servidor ordena documentos, descubre grupos sin etiquetas y aprende por refuerzo qué lecturas caben en el presupuesto. Para las rutas guiadas, aprende de los saltos observados en Wikispeedia. El teléfono verifica los archivos y conserva la biblioteca, las búsquedas y las notas en el dispositivo.
 
 \textbf{Estado de producción.} Al cierre de este informe el sistema opera con los siguientes componentes:
 \begin{itemize}
@@ -264,6 +289,131 @@ Persistencia & PostgreSQL en producción; SQLite en desarrollo local cuando \tex
 
 \textbf{Punto de salud.} \texttt{GET /api/health} ejecuta \texttt{SELECT 1} contra la base de datos y comprueba que exista un release servible; devuelve \texttt{503} si cualquiera de las dos condiciones falla. Por esa razón es el punto de verificación de todos los \emph{smoke checks} descritos en la sección~\ref{sec:flujos}.
 
+\subsection{Del teléfono al servidor: trazabilidad de una lectura}\label{sec:flujo-app}
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\qOnline}
+\caption{Del tema a la biblioteca. En \emph{Explore}, la selección de \emph{Lake Titicaca Water Quality} envía el identificador \texttt{lake\_titicaca\_water}. El servidor devuelve un plan. Solo cuando el estudiante confirma la descarga se transfieren los archivos. La última flecha representa una operación local.}
+\label{fig:app-resumen}
+\end{figure}
+La Figura~\ref{fig:app-resumen} resume el recorrido de una lectura. Las Figuras~\ref{fig:flujo-online} y~\ref{fig:flujo-offline} muestran qué ocurre detrás de cada acción del estudiante. Cada columna es un participante y el tiempo avanza hacia abajo. El trazo continuo es una petición; el discontinuo, una respuesta o un efecto asíncrono. La PWA llama a \texttt{/api/*} en su propio origen y Vercel reenvía esas peticiones a la API (Figura~\ref{fig:arquitectura}). Los pasos se verificaron en \ruta{frontend/src/features/shared/pipeline.ts}, \ruta{frontend/src/offline/}, \ruta{backend/app/api/} y \ruta{backend/app/services/}.
+
+La privacidad se ve en el propio flujo: la API solo recibe identificadores del catálogo (\texttt{topic\_id}, \texttt{start}, \texttt{goal}) e identificadores opacos. El texto que el estudiante escribe en la búsqueda local y sus notas nunca salen del dispositivo.
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[smsg/.append style={fill=white}]
+  \def\xE{0}\def\xP{3.7}\def\xA{8.0}\def\xF{12.3}\def\xD{16.0}\def\yEnd{-19.8}
+  \node[lane=Ink,fill=Surface] (hE) at (\xE,0) {\textbf{Estudiante}};
+  \node[lane=Accent,fill=Highlight] (hP) at (\xP,0) {\textbf{PWA}\\React · Service Worker · IndexedDB};
+  \node[lane=Accent,fill=Highlight] (hA) at (\xA,0) {\textbf{API FastAPI}\\Azure Container Apps};
+  \node[lane=Ink!60,fill=Surface] (hF) at (\xF,0) {\textbf{Fuentes externas}\\Wikipedia, arXiv, CrossRef, DOAJ y otras};
+  \node[lane=Teal,fill=TealBg] (hD) at (\xD,0) {\textbf{PostgreSQL}\\Supabase, esquema \texttt{quipu}};
+  \begin{scope}[on background layer]
+    \foreach \x/\n in {\xE/hE,\xP/hP,\xA/hA,\xF/hF,\xD/hD} \draw[life] (\n.south) -- (\x,\yEnd);
+  \end{scope}
+  % (a) search
+  \node[sband,minimum width=18.9cm] at (-1.5,-1.1) {(a) Elegir un tema del catálogo $\rightarrow$ \texttt{POST /api/search}};
+  \draw[sreq] (\xE,-1.9) -- node[smsg]{elige un tema en \emph{Explore}} (\xP,-1.9);
+  \draw[sreq] (\xP,-3.0) -- node[smsg,text width=4.0cm]{\texttt{topic\_id}, idiomas, fuentes y \texttt{max\_results}; nunca texto libre} (\xA,-3.0);
+  \node[sproc,fill=Highlight,text width=4cm] at (\xA,-3.8) {\textbf{Búsqueda federada}\\Caché: 30 min por fuente};
+  \draw[sreq] (\xA,-5.2) -- node[smsg]{consulta editorial\\en paralelo, máximo 5 s} (\xF,-5.2);
+  \draw[sres] (\xF,-5.9) -- node[smsg]{documentos} (\xA,-5.9);
+  \node[sproc,fill=Highlight,text width=5.4cm] at (\xA,-6.8) {\textbf{Respaldo si falla una fuente}\\Limpieza y ranking híbrido\\K-Means, Ward y NMF};
+  \node[font=\sffamily\scriptsize\itshape,text=Muted,text width=2.6cm,align=center,fill=white] at (\xD,-6.4) {la búsqueda no escribe en la base de datos};
+  \draw[sres] (\xA,-8.5) -- node[smsg]{lecturas, puntajes, grupos,\\subtemas y fuentes} (\xP,-8.5);
+  % (b) plan
+  \node[sband,minimum width=18.9cm] at (-1.5,-9.2) {(b) Planificar el paquete $\rightarrow$ \texttt{POST /api/pack/plan}};
+  \draw[sreq] (\xE,-10.0) -- node[smsg]{fija o excluye lecturas} (\xP,-10.0);
+  \draw[sreq] (\xP,-11.1) -- node[smsg,text width=4.0cm]{\texttt{doc\_ids} de la búsqueda, presupuesto de 250\,KB, fijadas y excluidas} (\xA,-11.1);
+  \node[sproc,fill=Highlight,text width=5cm] at (\xA,-11.9) {\textbf{Q-Learning: 700 episodios}\\Comparación con Greedy};
+  \draw[sreq] (\xA,-13.0) -- node[smsg]{lee el modelo activo e inserta en \texttt{decisions}} (\xD,-13.0);
+  \draw[sres] (\xA,-14.0) -- node[smsg]{\texttt{decision\_id}, plan y\\comparación con Greedy} (\xP,-14.0);
+  % (e) guided route
+  \node[sband,minimum width=18.9cm] at (-1.5,-14.7) {(c) Alternativa: ruta guiada $\rightarrow$ \texttt{GET /api/route/suggest}};
+  \draw[sreq] (\xE,-15.4) -- node[smsg]{elige inicio y meta} (\xP,-15.4);
+  \draw[sreq] (\xP,-16.4) -- node[smsg,text width=4.0cm]{\texttt{start} y \texttt{goal} del catálogo curado, \texttt{k}\,=\,5} (\xA,-16.4);
+  \node[sproc,fill=Highlight,text width=5cm] at (\xA,-17.2) {\textbf{Modelo de rutas}\\Verificación del SHA-256};
+  \draw[sreq] (\xA,-18.4) -- node[smsg]{lee \texttt{model\_releases} e inserta en \texttt{decisions}} (\xD,-18.4);
+  \draw[sres] (\xA,-19.4) -- node[smsg]{\texttt{decision\_id} y top-5\\con razón y tamaño} (\xP,-19.4);
+\end{tikzpicture}}
+\caption{Flujo con conexión: búsqueda por tema, plan del paquete y ruta guiada. La búsqueda solo mantiene las lecturas en memoria de la API; el plan y la ruta registran su decisión en PostgreSQL para autorizar la descarga posterior.}
+\label{fig:flujo-online}
+\end{figure}
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[smsg/.append style={fill=white}]
+  \def\xE{0}\def\xP{3.7}\def\xA{8.0}\def\xF{12.3}\def\xD{16.0}\def\yEnd{-21.6}
+  \node[lane=Ink,fill=Surface] (hE) at (\xE,0) {\textbf{Estudiante}};
+  \node[lane=Accent,fill=Highlight] (hP) at (\xP,0) {\textbf{PWA}\\React · Service Worker · IndexedDB};
+  \node[lane=Accent,fill=Highlight] (hA) at (\xA,0) {\textbf{API FastAPI}\\Azure Container Apps};
+  \node[lane=Ink!60,fill=Surface] (hF) at (\xF,0) {\textbf{Fuentes externas}\\no intervienen aquí};
+  \node[lane=Teal,fill=TealBg] (hD) at (\xD,0) {\textbf{PostgreSQL}\\Supabase, esquema \texttt{quipu}};
+  \begin{scope}[on background layer]
+    \foreach \x/\n in {\xE/hE,\xP/hP,\xA/hA,\xF/hF,\xD/hD} \draw[life] (\n.south) -- (\x,\yEnd);
+  \end{scope}
+  % (d) download
+  \node[sband,minimum width=18.9cm] at (-1.5,-1.1) {(d) Descargar el paquete $\rightarrow$ \texttt{POST /api/pack/download}};
+  \draw[sreq] (\xE,-1.9) -- node[smsg]{\emph{Download Offline Pack}} (\xP,-1.9);
+  \node[sproc] at (\xP,-2.9) {cuota libre (85\,\%) y tope del paquete; registro \texttt{preparing}};
+  \draw[sreq] (\xP,-3.9) -- node[smsg]{\texttt{decision\_id} y \texttt{doc\_ids}} (\xA,-3.9);
+  \node[sproc,text width=5cm] at (\xA,-4.85) {valida contra la decisión y el presupuesto\\SHA-256 por archivo y del manifiesto};
+  \draw[sreq] (\xA,-5.9) -- node[smsg]{inserta en \texttt{packs}} (\xD,-5.9);
+  \draw[sres] (\xA,-6.7) -- node[smsg,text width=4.0cm]{archivos con \texttt{sha256} y \texttt{manifest\_sha256}} (\xP,-6.7);
+  \node[sproc=Teal,fill=TealBg,text width=4.4cm] at (\xP,-7.8) {\textbf{Recalcula cada SHA-256}\\Todo coincide: \texttt{ready} en IndexedDB. Si falla: \texttt{partial}.};
+  \draw[sres] (\xP,-9.1) -- node[smsg]{\emph{Ready Offline}} (\xE,-9.1);
+  % (e) offline
+  \node[sband,minimum width=18.9cm] at (-1.5,-10.0) {(e) Sin conexión: todo ocurre en el dispositivo};
+  \draw[sreq] (\xE,-10.8) -- node[smsg]{abre una lectura o busca} (\xP,-10.8);
+  \node[sproc=Teal,fill=TealBg,text width=3.6cm] at (\xP,-11.9) {Service Worker sirve la app; IndexedDB sirve los textos; búsqueda local BM25};
+  \node[font=\sffamily\scriptsize\itshape,text=Teal,text width=3.4cm,align=center,fill=white] at (\xA,-11.9) {la consulta escrita nunca llega a la API};
+  \draw[sreq] (\xE,-13.1) -- node[smsg]{pide un tema que necesita red} (\xP,-13.1);
+  \node[sproc] at (\xP,-13.9) {se guarda en la cola \emph{Pending}};
+  \draw[sreq] (\xE,-14.8) -- node[smsg]{al reconectar: \emph{Download Now}} (\xP,-14.8);
+  \draw[sreq] (\xP,-15.6) -- node[smsg,text width=4.0cm]{para un tema, repite (a), (b) y (d)} (\xA,-15.6);
+  % (f) telemetry
+  \node[sband,minimum width=18.9cm] at (-1.5,-16.5) {(f) Telemetría opcional $\rightarrow$ \texttt{POST /api/telemetry/sync}};
+  \draw[sreq] (\xE,-17.3) -- node[smsg]{activa la telemetría (OFF por defecto)} (\xP,-17.3);
+  \node[sproc,text width=5.2cm] at (\xP,-18.1) {IDs opacos y \texttt{elapsed\_ms} locales\\Sin texto, GPS ni IP};
+  \draw[sreq] (\xE,-19.1) -- node[smsg]{\emph{Sync Telemetry Now}} (\xP,-19.1);
+  \draw[sreq] (\xP,-19.9) -- node[smsg]{\texttt{consent\_version} y hasta 500 eventos} (\xA,-19.9);
+  \draw[sreq] (\xA,-20.7) -- node[smsg]{\texttt{telemetry\_events} (estado \texttt{pending}) y \texttt{telemetry\_batches}} (\xD,-20.7);
+  \draw[sres] (\xA,-21.4) -- node[smsg,text width=4.0cm]{resultado por evento} (\xP,-21.4);
+\end{tikzpicture}}
+\caption{Flujo de descarga, uso sin conexión y telemetría. La descarga solo se marca como lista cuando el 100\,\% de los hashes coincide. Sin red no hay ninguna llamada a la API. La telemetría solo existe si el estudiante la activa; los eventos quedan en estado \texttt{pending} hasta que una cuarentena los evalúe (Figura~\ref{fig:ml-pipeline}).}
+\label{fig:flujo-offline}
+\end{figure}
+
+\begin{nota}[Pasos manuales]
+La sincronización no es automática. Al reconectar, el estudiante pulsa \emph{Download Now} en \emph{Pending} y \emph{Sync Telemetry Now} en \emph{Settings}. Cada petición a las fuentes usa un \emph{timeout} de 5\,s (\texttt{CONNECTOR\_TIMEOUT\_S} en \ruta{backend/app/connectors/federation.py}) y las fuentes se consultan en paralelo.
+\end{nota}
+
+La Figura~\ref{fig:capturas} muestra el mismo recorrido en la PWA de producción y la Figura~\ref{fig:offline-local} resume qué componente responde cuando no hay red.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[plate]
+  \foreach \x/\f/\titletext/\desc in {
+    0/planner/{1. Plan}/{20 lecturas propuestas},
+    43/library-pack/{2. Biblioteca}/{31,6 KB verificados},
+    86/reader-offline/{3. Lectura}/{Copia local},
+    129/pending-queued/{4. Pendientes}/{Otro tema en espera}}{
+    \node[qHead,text=qBlue] at (\x+17,5) {\titletext};
+    \node[anchor=north west] at (\x,0) {\includegraphics[width=34mm]{screen-\f-mobile.png}};
+    \draw[qLine,rounded corners=1mm] (\x,0) rectangle ++(34,-73.6);
+    \node[qTiny] at (\x+17,-78) {\desc};}
+  \draw[qGold,dashed,thick] (81.5,6)--(81.5,-79);
+  \foreach \x/\labeltext/\c in {38.5/{CON RED}/qBlue,124.5/{SIN RED}/qSea}{
+    \draw[\c,line width=1pt] (\x-38,10)--++(76,0);
+    \node[qHead,text=\c,fill=white,inner xsep=2mm] at (\x,10) {\labeltext};}
+\end{tikzpicture}
+\caption{Capturas de la PWA de producción en navegador móvil simulado (390 $\times$ 844). La biblioteca conserva el paquete del lago Titicaca. Sin conexión se puede abrir una lectura y dejar otro tema, \emph{Solar Energy in the Andes}, en espera. Esta verificación no sustituye la prueba en un teléfono físico.}
+\label{fig:capturas}
+\end{figure}
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\qOffline}
+\caption{Ruta local de lectura. El Service Worker abre la interfaz; IndexedDB conserva el contenido. El buscador BM25 del dispositivo solo clasifica los documentos ya guardados. El usuario decide cuándo volver a solicitar un tema pendiente.}
+\label{fig:offline-local}
+\end{figure}
+
 % =====================================================================
 \section{Modelos de aprendizaje automático entrenados}\label{sec:modelos}
 Las fuentes externas (Wikipedia, Wikibooks, arXiv, CrossRef, DOAJ, ALICIA y LA Referencia) solo aportan \emph{datos}: documentos candidatos y sus metadatos. El aprendizaje ocurre en el código de Quipu, en \ruta{backend/app/ml/} y \ruta{ml_pipelines/}. Se entrenan cinco componentes que cubren aprendizaje supervisado, no supervisado y por refuerzo (Tabla~\ref{tab:modelos}). Ninguno es una red neuronal. El sistema se diseñó para ejecutarse en CPU, sin conexión permanente y con decisiones explicables.
@@ -280,25 +430,226 @@ Subtemas \newline\ruta{topics.py}, \ruta{clustering.py} & No supervisado: NMF, K
 \end{tabularx}
 \end{table}
 
+\subsection{Arquitectura y flujo del pipeline de ML}\label{sec:ml-pipeline}
+La API ajusta el ranking, los subtemas y el plan sobre los documentos de cada petición. En cambio, las rutas guiadas se entrenan por lotes fuera de la API. \ruta{ml_pipelines/build_feature_store.py} verifica tamaños y hashes del Feature Store. Los programas \ruta{ml_pipelines/bootstrap_champion.py} y \ruta{ml_pipelines/train_candidate.py} leen el histórico de Wikispeedia. El registro \texttt{model\_releases} permite identificar el artefacto por su SHA-256. Los ocho filtros de la sección~\ref{sec:ct} evalúan el cambio; solo una acción humana auditada puede activarlo.
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\qPipeline}
+\caption{Dos ciclos de aprendizaje. El plan de lectura se calcula a pedido. La publicación de un modelo de rutas requiere evaluación y autorización. El entrenamiento continuo usa lotes de demostración; los eventos voluntarios siguen en estado \texttt{pending}.}
+\label{fig:ml-pipeline}
+\end{figure}
+
 \subsection{Cómo aprende cada modelo}
-\textbf{Rutas guiadas.} \texttt{RouteModel.fit} recorre los pasos de navegación de Wikispeedia y cuenta las transiciones: de un artículo al siguiente, según el artículo objetivo y según su grupo de categorías. Para sugerir el próximo artículo, combina esos conteos en un puntaje logarítmico. Es un modelo estadístico que se estima a partir de datos históricos, no un modelo que se ajuste por gradiente.
+\textbf{Rutas guiadas.} \texttt{RouteModel.fit} cuenta transiciones de navegación de Wikispeedia: de un artículo al siguiente, según el artículo meta y según el grupo de categorías de la meta. Para sugerir el próximo artículo, combina esos conteos en un puntaje logarítmico (Figura~\ref{fig:ml-rutas}). Es un modelo estadístico que se estima a partir de datos históricos, no un modelo que se ajuste por gradiente. La sección~\ref{sec:metodologia} detalla el entrenamiento y la evaluación.
 
-\textbf{Plan del paquete.} Cada estado combina los temas ya cubiertos con el presupuesto restante; cada acción elige un grupo de documentos. La recompensa de cada elección suma la relevancia del documento (peso 1,0), un tema nuevo (0,8) y una fuente nueva (0,6). Tras 700 episodios con exploración decreciente, la política aprendida arma el paquete. Hay invariantes que se cumplen sin importar lo aprendido: el paquete nunca excede el presupuesto, nunca repite un documento y, si cubre menos temas que el método Greedy, se usa el resultado Greedy.
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\qRoute}
+\[
+\begin{aligned}
+s(a,g,v)={}&\ln(1+h_{av})+\ln(1+8m_{agv})+\ln(1+8\cdot\mathbf{1}[v\to g])\\
+ &+\ln\!\Bigl(1+\frac{32c_{gv}}{\sqrt{1+f_v}}\Bigr)+\ln(1+cl_{a\,km(g)\,v})+\frac{p_v}{10^6}.
+\end{aligned}
+\]
+\caption{Modelo de rutas guiadas (\ruta{backend/app/ml/route.py}). $a$ es el artículo actual, $g$ la meta y $v$ un candidato. Las seis tablas son los únicos parámetros aprendidos. El grupo $km(g)$ proviene de K-Means con $k=20$ sobre las categorías.}
+\label{fig:ml-rutas}
+\end{figure}
 
-\textbf{Cuarentena de telemetría.} Isolation Forest aprende cómo navegan las personas reales. La telemetría que no se parece a ese patrón (\emph{replay}, bots o enlaces forjados) queda en cuarentena antes de llegar al reentrenamiento. Así se evita que un lote envenenado cambie el modelo en producción.
+\textbf{Plan del paquete.} Cada estado combina los temas ya cubiertos con el presupuesto restante; cada acción elige un grupo de documentos y añade el documento más relevante de ese grupo que todavía cabe. La recompensa de cada elección suma la relevancia del documento (peso 1,0), un tema nuevo (0,8) y una fuente nueva (0,6). Tras 700 episodios con exploración decreciente, la política aprendida arma el paquete (Figura~\ref{fig:ml-qlearning}). Hay invariantes que se cumplen sin importar lo aprendido: el paquete nunca excede el presupuesto, nunca repite un documento y, si cubre menos temas que el método Greedy, se usa el resultado Greedy.
 
-\textbf{Ranking y subtemas.} Se ajustan en cada búsqueda sobre los candidatos recuperados. La consulta proviene del catálogo editorial de temas y nunca del texto que escribe el estudiante.
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\qPack}
+\caption{Q-Learning (\ruta{backend/app/ml/packer.py}). Cada \texttt{POST /api/pack/plan} descuenta las lecturas fijadas e ignora las excluidas. El presupuesto se divide en diez tramos. Tras entrenar con semilla 42, la política selecciona sin exploración. El cálculo de recompensa es ilustrativo.}
+\label{fig:ml-qlearning}
+\end{figure}
+
+\textbf{Cuarentena de sesiones.} Isolation Forest aprende un patrón de referencia a partir de sesiones humanas. Una sesión que se aísla en pocos cortes puede ser anómala (Figura~\ref{fig:ml-iforest}). La prueba del detector y el conteo de duplicados son controles distintos. En el entrenamiento continuo de demostración, el segundo control detecta el lote repetido. Los eventos voluntarios en producción no alimentan automáticamente este proceso.
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\qForest}
+\caption{Isolation Forest (\ruta{backend/app/ml/anomaly.py}; protocolo T-ML-05). El bosque estima la rareza de la sesión; una predicción de $-1$ indica cuarentena. Las etiquetas humano/ataque solo se usan para evaluar. Los árboles ilustran el mecanismo, no una reconstrucción del bosque.}
+\label{fig:ml-iforest}
+\end{figure}
+
+\textbf{Ranking y subtemas.} Se ajustan en cada búsqueda sobre los candidatos recuperados (Figuras~\ref{fig:ml-ranking} y~\ref{fig:ml-grupos}). La consulta proviene del catálogo editorial de temas y nunca del texto que escribe el estudiante. El \texttt{cluster\_id} de K-Means es el ``tema'' que después usa el Q-Learning.
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\qRanking}
+\caption{Ranking híbrido (\ruta{backend/app/ml/ranking.py}). BM25 usa $k_1=1{,}5$ y $b=0{,}75$. TF-IDF considera palabras y pares de palabras. SVD usa hasta ocho componentes. Cada señal se normaliza por consulta antes de combinarla. Las barras muestran la evaluación en una escala de cero a uno.}
+\label{fig:ml-ranking}
+\end{figure}
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\qGroups}
+\caption{Agrupación y descripción de lecturas. K-Means produce los grupos que utiliza el planificador; NMF genera etiquetas legibles para filtrar en pantalla. Ward produce un árbol jerárquico adicional y SVD permite proyectar las lecturas en dos dimensiones. El esquema de puntos es ilustrativo; las palabras clave proceden de la captura del lago Titicaca.}
+\label{fig:ml-grupos}
+\end{figure}
 
 \subsection{Dónde y cuándo se entrena}
 \begin{itemize}
-\item \textbf{Al iniciar la API.} \ruta{backend/app/services/route.py} ajusta el modelo de rutas con el histórico de Wikispeedia y lo vincula al release activo del registro.
-\item \textbf{En cada búsqueda.} \ruta{backend/app/services/search.py} ajusta el ranking híbrido sobre los candidatos.
+\item \textbf{En la primera sugerencia de ruta.} En producción, \ruta{backend/app/services/route.py} carga el artefacto del release activo y verifica su SHA-256 y el del Feature Store; fuera de producción ajusta el modelo con el histórico de Wikispeedia. En ambos casos el resultado queda en memoria para las siguientes peticiones.
+\item \textbf{En cada búsqueda.} \ruta{backend/app/services/search.py} ajusta el ranking híbrido y los subtemas sobre los candidatos.
 \item \textbf{En cada plan de paquete.} \ruta{backend/app/services/pack.py} entrena la política Q-Learning (700 episodios) para el presupuesto pedido en \texttt{/api/pack/plan}.
-\item \textbf{Por lotes, fuera de la API.} \ruta{ml_pipelines/bootstrap_champion.py} entrenó el primer campeón (\texttt{bootstrap-route-v1}), y \ruta{ml_pipelines/train_candidate.py} entrena un campeón y un retador con cada lote nuevo. El retador solo se promueve si pasa la compuerta estadística de la sección~\ref{sec:ct}.
+\item \textbf{Por lotes, fuera de la API.} \ruta{ml_pipelines/bootstrap_champion.py} entrenó el primer campeón (\texttt{bootstrap-route-v1}), y \ruta{ml_pipelines/train_candidate.py} entrena un campeón y un retador con cada lote nuevo. El retador solo puede activarse si pasa la compuerta estadística de la sección~\ref{sec:ct} y una persona autorizada lo aprueba.
 \end{itemize}
 
+\subsection{Metodología de entrenamiento, reentrenamiento y evaluación}\label{sec:metodologia}
+Esta sección explica, modelo por modelo, qué datos se usan, cómo se dividen, cómo se entrena, cómo se reentrena y cómo se calculó la calidad de cada resultado. Todas las cifras se obtienen con semillas fijas, así que se reproducen al volver a ejecutar el código citado.
+
+\subsubsection{Rutas guiadas: un problema de aprendizaje supervisado}
+\textbf{Datos.} Wikispeedia es un juego en el que una persona parte de un artículo de Wikipedia y debe llegar a un artículo meta siguiendo solo enlaces. Se usan tres archivos de \ruta{data/raw/wikispeedia/}: \texttt{paths\_finished.tsv} (recorridos completados con su fecha), \texttt{links.tsv} (grafo de enlaces) y \texttt{categories.tsv} (categorías de cada artículo).
+
+\textbf{Por qué es supervisado.} Cada recorrido trae la respuesta correcta: el artículo que la persona eligió realmente. El modelo aprende la relación entre una entrada y esa respuesta observada, y se evalúa contra respuestas que nunca vio (Tabla~\ref{tab:supervisado}). La función \texttt{temporal\_split} (\ruta{backend/app/ml/route.py}, línea 85) toma de cada recorrido su \emph{primer salto} $a\to b$ hacia la meta $g$ y descarta los saltos inválidos: retroceso, meta alcanzada en un paso o enlace inexistente. Quedan 50\,490 ejemplos etiquetados, uno por recorrido.
+
+\begin{table}[H]\centering\small
+\caption{El modelo de rutas visto como aprendizaje supervisado.}\label{tab:supervisado}
+\begin{tabularx}{\linewidth}{@{}P{3.4cm} Y@{}}\toprule
+\textbf{Elemento} & \textbf{En Quipu}\\\midrule
+Ejemplo & El primer salto de un recorrido humano completado de Wikispeedia\\
+Entrada $x$ & El artículo actual $a$ y el artículo meta $g$\\
+Etiqueta $y$ & El artículo $b$ que la persona eligió a continuación\\
+Espacio de salida & Los enlaces salientes de $a$: unos 30 por paso en el conjunto de prueba\\
+Estimación & Conteos de frecuencia en seis tablas sobre \texttt{train}; no hay función de pérdida ni descenso por gradiente\\
+Predicción & Ordenar los candidatos $v$ por $\mathrm{score}(a,g,v)$ (Figura~\ref{fig:ml-rutas})\\
+Métrica & Exactitud top-5: proporción de pasos de prueba en los que $b$ queda entre los cinco primeros\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Ejemplo.} El recorrido de entrenamiento \textit{Heat} $\to$ \textit{Latin} $\to$ \textit{Europe} $\to$ \textit{Italy} produce el ejemplo $x=(a=\textit{Heat},\ g=\textit{Italy})$ con etiqueta $y=\textit{Latin}$. Al entrenar, suma 1 en $h_{\textit{Heat},\textit{Latin}}$, $p_{\textit{Latin}}$, $m_{\textit{Heat},\textit{Italy},\textit{Latin}}$ y $cl_{\textit{Heat},km(\textit{Italy}),\textit{Latin}}$. Además, cada artículo visitado antes de la meta (\textit{Heat}, \textit{Latin} y \textit{Europe}) suma 1 en $c_{\textit{Italy},v}$ y en $f_v$.
+
+\textbf{Partición temporal.} Se ordenan por fecha los 51\,318 recorridos completos y se fijan los cortes en el 70\,\% y el 85\,\% del historial. Después se comprueba la validez del primer salto. Los 828 descartes dejan 35\,406 ejemplos de entrenamiento, 7\,535 de validación y 7\,549 de prueba (Figura~\ref{fig:split}). El retador limpio incorpora la validación; ninguno de los dos modelos se ajusta con la prueba.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}[font=\sffamily\scriptsize,nohyph]
+  \fill[Accent!85] (0,0) rectangle (10.5,0.9);
+  \fill[Gold] (10.5,0) rectangle (12.75,0.9);
+  \fill[Teal] (12.75,0) rectangle (15,0.9);
+  \node[text=white,font=\sffamily\footnotesize\bfseries] at (5.25,0.45) {train: 35\,406 ejemplos (70\,\%)};
+  \node[text=white,font=\sffamily\scriptsize\bfseries,align=center] at (11.625,0.45) {val\\7\,535};
+  \node[text=white,font=\sffamily\scriptsize\bfseries,align=center] at (13.875,0.45) {test\\7\,549};
+  \draw[-{Stealth[length=2mm]},thick,Muted] (0,1.3) -- node[above,text=Muted]{tiempo: los recorridos más antiguos a la izquierda} (15,1.3);
+  \draw[thick,Accent,decorate] (0,-0.25) -- (0,-0.45) -- (10.5,-0.45) -- (10.5,-0.25);
+  \node[text=Accent,anchor=north] at (5.25,-0.5) {campeón: se entrena solo con \texttt{train}};
+  \draw[thick,Gold] (0,-1.15) -- (0,-1.35) -- (12.75,-1.35) -- (12.75,-1.15);
+  \node[text=WarmFg,anchor=north] at (6.4,-1.4) {retador del lote limpio: \texttt{train} + \texttt{val}};
+  \draw[thick,Teal] (12.75,-0.25) -- (12.75,-0.45) -- (15,-0.45) -- (15,-0.25);
+  \node[text=Teal,anchor=north,align=center] at (13.875,-0.5) {ambos se evalúan\\aquí, paso a paso};
+\end{tikzpicture}
+\caption{Cortes temporales 70/15/15 sobre el historial original y tamaños después del filtrado. El conjunto de prueba es el mismo para el campeón y para el retador.}
+\label{fig:split}
+\end{figure}
+
+\textbf{Entrenamiento.} \texttt{RouteModel.fit} (\ruta{backend/app/ml/route.py}, línea 127) recorre los ejemplos de \texttt{train} y llena seis tablas de conteo: $h_{ab}$ (transiciones de $a$ a $b$), $p_b$ (popularidad de $b$), $m_{agb}$ (transiciones de $a$ a $b$ cuando la meta es $g$), $c_{gv}$ (veces que $v$ aparece en recorridos hacia $g$), $f_v$ (frecuencia de $v$ en los recorridos) y $cl_{a\,km(g)\,b}$ (transiciones según el grupo de la meta). El grupo $km(g)$ sale de K-Means con $k=20$ sobre vectores \emph{one-hot} de la categoría de primer nivel. Estos conteos son estimaciones por frecuencia, del mismo tipo que la máxima verosimilitud de un modelo de transiciones: entrenar equivale a contar. El puntaje de la Figura~\ref{fig:ml-rutas} suma los logaritmos de esos conteos; el logaritmo evita que un solo término muy frecuente domine a los demás.
+
+\textbf{Evaluación de la calidad.} \texttt{top\_k\_hit\_vector} (\ruta{ml_pipelines/ct_protocol.py}, línea 73) calcula, para cada paso de prueba $i$, la posición de la respuesta correcta $b_i$ entre los vecinos de $a_i$, con desempate por nombre:
+\[
+\begin{aligned}
+V_i &= N(a_i)\setminus\{a_i,g_i\},\\
+\mathrm{rank}_i &= 1 + \bigl|\{v\in V_i : s(v)>s(b_i)\ \lor\ (s(v)=s(b_i)\land v<b_i)\}\bigr|,\\
+\mathrm{Acc@5} &= \frac{1}{N}\sum_{i=1}^{N}\mathbf{1}[\mathrm{rank}_i\le 5].
+\end{aligned}
+\]
+Con $N=7\,549$ pasos de prueba, el campeón acierta en 4\,854: $\mathrm{Acc@5}=4\,854/7\,549=0{,}6430$ (64,30\,\%). Como referencia, cada paso ofrece en promedio unos 30 enlaces salientes.
+
+\subsubsection{Reentrenamiento y comparación pareada}
+\texttt{train\_candidate.py} (líneas 95--96) entrena dos modelos con el mismo código: el \textbf{campeón} con \texttt{train} y el \textbf{retador} con \texttt{train} más el lote nuevo (\texttt{challenger\_steps} en \ruta{ml_pipelines/ct_protocol.py}, línea 61). Para el lote limpio, el lote es \texttt{val}; para el envenenado, son 20 copias de \texttt{val}, que imitan un ataque de \emph{replay}. Reentrenar significa volver a contar con más datos. Ambos modelos se evalúan sobre los \emph{mismos} 7\,549 pasos de prueba, así que cada paso produce un par de resultados $(y_i^{C},y_i^{R})\in\{0,1\}^2$ (Figura~\ref{fig:pareado}).
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\sffamily\scriptsize,nohyph]
+  \def\pc{1,1,0,1,0,1,1,0,1,1,0,0,1,1,1,0,1,0,1,1}
+  \def\pr{1,1,1,1,0,1,1,0,1,0,0,0,1,1,1,1,1,0,1,1}
+  \node[anchor=east,text=Accent,font=\sffamily\scriptsize\bfseries] at (-0.15,0.2) {Campeón};
+  \node[anchor=east,text=WarmFg,font=\sffamily\scriptsize\bfseries] at (-0.15,-0.45) {Retador};
+  \foreach \v [count=\i] in \pc {\ifnum\v=1\relax\def\pareadocolor{Accent}\else\def\pareadocolor{Border}\fi\fill[\pareadocolor] ({(\i-1)*0.36},0) rectangle ++(0.3,0.4);}
+  \foreach \v [count=\i] in \pr {\ifnum\v=1\relax\def\pareadocolor{WarmFg}\else\def\pareadocolor{Border}\fi\fill[\pareadocolor] ({(\i-1)*0.36},-0.65) rectangle ++(0.3,0.4);}
+  \foreach \i in {3,10,16} {\draw[Gold,thick,rounded corners=1pt] ({(\i-1)*0.36-0.04},-0.7) rectangle ++(0.38,1.15);}
+  \node[anchor=north west,text=Muted,text width=7cm] at (0,-0.85) {Mismos pasos de prueba, en orden temporal (fragmento ilustrativo). Color: acierto top-5. Recuadro: par discordante.};
+  \node[anchor=west] (tab) at (8.0,-0.1) {%
+    \renewcommand{\arraystretch}{1.25}\begin{tabular}{@{}l|c|c@{}}
+     & \textbf{Retador acierta} & \textbf{Retador falla}\\\hline
+    \textbf{Campeón acierta} & 4\,755 & \textcolor{AlertFg}{$n_{10}=99$}\\\hline
+    \textbf{Campeón falla} & \textcolor{Teal}{$n_{01}=166$} & 2\,529\\
+    \end{tabular}};
+  \node[mb,text width=3.4cm,anchor=north west] (d) at (0,-2.1) {\textbf{Diferencia}\\$\bar\delta=(166-99)/7\,549$\\$=+0{,}89$ pp};
+  \node[mb,text width=3.4cm,anchor=north west] (b) at (3.9,-2.1) {\textbf{\emph{Bootstrap} pareado}\\2\,000 remuestreos\\IC95: [0,46; 1,30] pp};
+  \node[mb,text width=3.4cm,anchor=north west] (m) at (7.8,-2.1) {\textbf{McNemar exacto}\\$n=265$ pares discordantes\\$p=4{,}6\times10^{-5}$};
+  \node[mb,text width=3.4cm,anchor=north west] (q) at (11.7,-2.1) {\textbf{Peor cuartil temporal}\\$+0{,}42$ pp};
+  \node[mb=WarmFg,fill=WarmBg,text width=14.4cm,anchor=north west,minimum height=8mm] (v) at (0,-4.0) {\textbf{Filtro 7:} el IC y McNemar pasan, pero $+0{,}89$ pp $<$ $+1{,}0$ pp de mejora mínima $\Rightarrow$ \textcolor{WarmFg}{\textbf{WAIT}}};
+  \foreach \n in {d,b,m,q} \draw[mreq] (\n.south) -- (\n.south|-v.north);
+\end{tikzpicture}}
+\caption{Evaluación pareada del campeón y el retador del lote limpio sobre los mismos 7\,549 pasos de prueba. La tabla de contingencia y las cifras son las reales; la fila de celdas es solo ilustrativa.}
+\label{fig:pareado}
+\end{figure}
+
+Las estadísticas están en \ruta{backend/app/mlops/stats.py}. Con $\delta_i=y_i^{R}-y_i^{C}\in\{-1,0,1\}$:
+\begin{itemize}
+\item \textbf{Diferencia top-5.} $\bar\delta=\frac{1}{N}\sum_i\delta_i=\frac{n_{01}-n_{10}}{N}$, donde $n_{01}$ cuenta los pasos que solo acierta el retador y $n_{10}$ los que solo acierta el campeón. Se expresa en puntos porcentuales (pp).
+\item \textbf{IC95 por \emph{bootstrap} pareado.} Se generan $B=2\,000$ muestras de $N$ índices con reemplazo (semilla 42). Cada muestra conserva juntos los dos resultados de un mismo paso y da una media $\bar\delta^{*}_{(b)}$. El intervalo es $[\,q_{2,5\text{\,\%}},\,q_{97,5\text{\,\%}}\,]$ de esas medias. La compuerta exige que el límite inferior sea mayor que 0.
+\item \textbf{McNemar exacto.} Los pasos concordantes no informan sobre la diferencia, así que solo cuentan los $n=n_{01}+n_{10}$ discordantes. Si ambos modelos fueran igual de buenos, cada discordante caería de un lado u otro con probabilidad $\tfrac12$:
+\[
+p=\min\Bigl(1,\ 2\sum_{k=0}^{\min(n_{01},n_{10})}\binom{n}{k}\,2^{-n}\Bigr).
+\]
+Con $n_{01}=166$ y $n_{10}=99$, $p=4{,}6\times10^{-5}<0{,}05$.
+\item \textbf{Peor cuartil temporal.} Los pasos se dividen en cuatro bloques consecutivos. Se rechaza al retador si pierde más de dos puntos porcentuales en cualquiera de ellos.
+\end{itemize}
+
+La Tabla~\ref{tab:ct-resultados} resume los dos reentrenamientos y el filtro de la compuerta que decidió cada uno (Tabla~\ref{tab:gate}). Las cifras se obtienen al ejecutar el protocolo de \ruta{ml_pipelines/ct_protocol.py}, que es determinista. Los aciertos coinciden con las ejecuciones registradas en la sección~\ref{sec:evidencia}.
+
+\begin{table}[H]\centering\small
+\caption{Resultados de reentrenamiento: campeón (4\,854 aciertos) frente a cada retador, sobre los mismos 7\,549 pasos.}\label{tab:ct-resultados}
+\begin{tabularx}{\linewidth}{@{}Y P{3.2cm} P{3.2cm} P{2.6cm}@{}}\toprule
+\textbf{Medida} & \textbf{Lote limpio} & \textbf{Lote envenenado} & \textbf{Exigencia}\\\midrule
+Ejemplos del retador & 42\,941 & 186\,106 & ---\\
+Fracción contaminada (duplicados) & 0,00 & 0,95 (19/20) & $\le 0{,}25$\\
+Cuarentena: ROC-AUC, recall, FP & 1,0; 1,0; 0,01 & 1,0; 1,0; 0,01 & $\ge$0,98; $\ge$0,95; $\le$0,02\\
+Aciertos top-5 del retador & 4\,921 & 4\,815 & ---\\
+$\bar\delta$ top-5 & $+0{,}89$ pp & $-0{,}52$ pp & $\ge +1{,}0$ pp\\
+IC95 \emph{bootstrap} & [0,46; 1,30] pp & [$-1{,}18$; 0,11] pp & límite inferior $>0$\\
+McNemar ($n_{01}$ frente a $n_{10}$) & $p=4{,}6\times10^{-5}$ (166 / 99) & $p=0{,}119$ (278 / 317) & $p<0{,}05$\\
+Peor cuartil & $+0{,}42$ pp & $-1{,}43$ pp & $\ge -2{,}0$ pp\\\midrule
+\textbf{Veredicto} & \textcolor{WarmFg}{\texttt{WAIT}}, filtro 7 & \textcolor{AlertFg}{\texttt{REJECT}}, filtro 2 & ---\\\bottomrule
+\end{tabularx}
+\end{table}
+
+El lote envenenado se detiene en el filtro 2, antes de mirar el rendimiento; de todos modos, también habría fallado el filtro 6, porque empeora el top-5. En ambos casos el campeón activo no cambió. La compuerta nunca activa un modelo por sí misma: su máximo es \texttt{PROPOSE\_PILOT}.
+
+\subsubsection{Cuarentena: Isolation Forest (no supervisado)}
+El protocolo T-ML-05 (\texttt{evaluate\_isolation\_forest}, \ruta{ml_pipelines/ct_protocol.py}, línea 131) usa sesiones reales de Wikispeedia con duración positiva. Con semilla 42 las baraja y toma 300 para entrenar y otras 200 como humanos retenidos; además genera 40 sesiones sintéticas de bot o \emph{replay}. El modelo se ajusta \emph{solo con humanos y sin etiquetas}: aprende qué es normal. Las etiquetas (humano $=0$, ataque $=1$) se usan únicamente para medir. Cada sesión se resume en los cinco rasgos de \texttt{session\_features} (\ruta{backend/app/ml/anomaly.py}).
+
+Con $s(x)$ como puntaje de anomalía, $A$ los 40 ataques y $H$ los 200 humanos retenidos:
+\[
+\begin{gathered}
+\mathrm{AUC}=\frac{1}{|A|\,|H|}\sum_{i\in A}\sum_{j\in H}\Bigl(\mathbf{1}[s_i>s_j]+\tfrac12\,\mathbf{1}[s_i=s_j]\Bigr),\\[4pt]
+\mathrm{recall}=\frac{|\{i\in A:\text{cuarentena}\}|}{|A|},\qquad
+\mathrm{FP}=\frac{|\{j\in H:\text{cuarentena}\}|}{|H|}.
+\end{gathered}
+\]
+Resultado: ROC-AUC $=1{,}0$, recall $=40/40$ y FP $=2/200=0{,}01$, dentro de los umbrales del filtro 2.
+
+\subsubsection{Ranking híbrido (no supervisado, evaluado con juicios humanos)}
+El ranking no se entrena con etiquetas: BM25, TF-IDF y SVD se ajustan sobre los textos del corpus. La calidad se mide con BEIR/SciFact en \ruta{backend/tests/ml/test_ranking.py}: 300 consultas de prueba, 5\,183 resúmenes científicos y juicios de relevancia hechos por personas (\emph{qrels}). Las consultas provienen del dataset. Para cada consulta se ordena el corpus y se calcula NDCG@5 con \texttt{ndcg\_at\_k} (\ruta{backend/app/ml/metrics.py}, línea 9):
+\[
+\mathrm{DCG@5}=\sum_{r=1}^{5}\frac{\mathrm{rel}_r}{\log_2(r+1)},\qquad
+\mathrm{NDCG@5}=\frac{\mathrm{DCG@5}}{\mathrm{IDCG@5}},
+\]
+donde $\mathrm{rel}_r$ es la relevancia del documento en la posición $r$ e IDCG es el DCG del orden ideal. El valor final es el promedio sobre las 300 consultas: híbrido 0,6518; BM25 solo 0,6424; TF-IDF solo 0,6261. El umbral es 0,55. Las pruebas también exigen que el híbrido supere a TF-IDF en NanoSciDocs (español) y en una muestra fija de 500 consultas de MessIRve-PE.
+
+\subsubsection{Plan del paquete (aprendizaje por refuerzo)}
+El Q-Learning no usa un dataset etiquetado: aprende por ensayo y recompensa sobre los candidatos de cada búsqueda. En cada episodio elige clústeres, recibe la recompensa de la Figura~\ref{fig:ml-qlearning} y actualiza su tabla:
+\[
+Q(s,a)\leftarrow Q(s,a)+\alpha\bigl[r+\gamma\max_{a'}Q(s',a')-Q(s,a)\bigr],\qquad
+\varepsilon_e=0{,}45+(0{,}05-0{,}45)\,\frac{e}{699},\quad e=0,\dots,699.
+\]
+En el último paso no hay término futuro. En las pruebas de extremo a extremo de \texttt{/api/search} y \texttt{/api/pack/plan}, el paquete final igualó la cobertura de Greedy en 15 de 15 casos (cinco temas y tres presupuestos), en 43--80\,ms. Esto mide el sistema con su mecanismo de respaldo. Para atribuir una mejora a la política por sí sola habría que separar los casos en que \texttt{fell\_back\_to\_greedy} fue verdadero. Las pruebas de \ruta{backend/tests/ml/test_packer.py} verifican presupuesto, cobertura y ausencia de repetidos.
+
+\subsubsection{Subtemas (no supervisado)}
+K-Means y NMF no tienen respuestas correctas; la calidad se mide con la cohesión de los grupos. Para cada punto $i$, $a(i)$ es la distancia media a su propio grupo y $b(i)$ la distancia media al grupo vecino más cercano:
+\[
+s(i)=\frac{b(i)-a(i)}{\max\{a(i),\,b(i)\}}\in[-1,1],\qquad \mathrm{Silhouette}=\frac{1}{n}\sum_i s(i).
+\]
+En cada búsqueda, \texttt{auto\_kmeans} prueba los valores viables de $k\in\{3,4,5\}$, con diez inicializaciones por valor y semilla 42. Elige la mayor Silhouette y, si hay empate, el menor $k$. Si no puede separar los documentos, devuelve un único grupo. NMF extrae palabras clave de forma independiente. En el modelo de rutas se usa otro conjunto: las categorías de Wikispeedia, con $k=20$ fijo y Silhouette $=0{,}9573$. Esta cifra no mide los subtemas del paquete del lago.
+
 \subsection{Resultados medidos}
-La Tabla~\ref{tab:metricas} resume las métricas que obtuvo el equipo con datasets públicos y los umbrales que las pruebas automatizadas exigen. Si una métrica cae por debajo de su umbral, el pipeline bloquea el cambio; los umbrales nunca se relajan para aprobar un modelo.
+La Tabla~\ref{tab:metricas} resume las métricas que obtuvo el equipo con datasets públicos y los umbrales que las pruebas automatizadas exigen. Si una métrica cae por debajo de su umbral, el pipeline bloquea el cambio; los umbrales nunca se relajan para aprobar un modelo. La Figura~\ref{fig:ct-ic} sitúa el intervalo de confianza del reentrenamiento limpio frente a la mejora mínima exigida.
 
 \begin{table}[H]\centering\small
 \caption{Métricas medidas por el equipo y umbral exigido por las pruebas.}\label{tab:metricas}
@@ -307,14 +658,19 @@ La Tabla~\ref{tab:metricas} resume las métricas que obtuvo el equipo con datase
 Ranking de lecturas & NDCG@5 en BEIR/SciFact & \textbf{0,6518} (TF-IDF solo: 0,6261) & $\geq 0{,}55$\\
 Cuarentena & ROC-AUC, ataques bloqueados y falsos positivos (semilla 42) & \textbf{1,0}; 40 de 40 ataques; 1,0\,\% de falsos positivos & ROC-AUC $\geq 0{,}98$\\
 Plan del paquete & Cobertura de temas frente a Greedy & Igual a Greedy en los \textbf{15} casos (5 temas $\times$ 3 presupuestos), 43--80\,ms & $\geq$ Greedy\\
-Subtemas & Silhouette en Wikispeedia ($k=20$) & \textbf{0,9573} (Davies-Bouldin 0,1670) & $\geq 0{,}90$\\
+Categorías de rutas & Silhouette en Wikispeedia ($k=20$) & \textbf{0,9573} (Davies-Bouldin 0,1670) & $\geq 0{,}90$\\
 Rutas guiadas & Aciertos top-5 sobre los pasos de prueba & \textbf{4\,854 de 7\,549} (64,30\,\%) & Release activo\\\bottomrule
 \end{tabularx}
 \end{table}
 
-\textbf{Reentrenamiento con evidencia.} Las dos ejecuciones de entrenamiento continuo de la sección~\ref{sec:evidencia} entrenaron modelos reales. Con el lote limpio, el retador subió los aciertos top-5 de 4\,854 a 4\,921 (+0,89 puntos porcentuales). No alcanzó la mejora mínima de 1,0 punto, y la compuerta respondió \texttt{WAIT}. El lote envenenado fue rechazado (\texttt{REJECT}). En ambos casos el campeón activo no cambió.
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\qCompare}
+\caption{Lote limpio de la sección~\ref{sec:evidencia}. El intervalo de confianza excluye cero, pero la mejora observada queda a la izquierda del mínimo exigido. Con el lote contaminado, la proporción de duplicados activa \texttt{REJECT} antes de evaluar el rendimiento. El campeón se conserva en ambos casos.}
+\label{fig:ct-ic}
+\end{figure}
 
 % =====================================================================
+\clearpage
 \section{Herramientas, plataformas y aplicaciones}\label{sec:herramientas}
 \subsection{Plataformas de despliegue}
 \begin{table}[H]\centering\small
@@ -400,7 +756,7 @@ El repositorio es un monorepo con backend, pipelines de ML, frontend y datos ver
 \ruta{.github/workflows/} & \texttt{ci.yml}, \texttt{cd.yml}, \texttt{ct\_retrain.yml}, \texttt{monitoring.yml}\\
 \ruta{.github/scripts/} & \texttt{smoke.sh}, \texttt{test-smoke.sh}, \texttt{check-gate.sh}\\\midrule
 \ruta{backend/app/api/} & Routers FastAPI: \texttt{public}, \texttt{admin}, \texttt{ingest}, \texttt{telemetry} y \texttt{deps} (seguridad)\\
-\ruta{backend/app/connectors/} & Wikipedia, arXiv, CrossRef, DOAJ, ALICIA, LA Referencia y VuFind, con límite de tasa, caché y \emph{snapshot}\\
+\ruta{backend/app/connectors/} & Wikipedia, Wikibooks, arXiv, CrossRef, DOAJ, ALICIA y LA Referencia, con límite de tasa, caché y \emph{snapshot}\\
 \ruta{backend/app/db/} & \texttt{postgres.py} (TLS), \texttt{sqlite.py}, \texttt{registry\_sqlite.py} y esquemas SQL de PostgreSQL y SQLite\\
 \ruta{backend/app/ml/} & Ranking, clustering, anomalías (Isolation Forest), \emph{packer} (Q-Learning), rutas y métricas\\
 \ruta{backend/app/mlops/} & \texttt{feature\_store}, \texttt{gate} (\emph{champion--challenger}), \texttt{registry}, \texttt{stats}, \texttt{route\_artifact}\\
@@ -449,7 +805,7 @@ El backend reúne \textbf{486 pruebas en 31 archivos} (\texttt{uv run pytest --c
 
 % =====================================================================
 \section{Consideraciones de despliegue inicial}\label{sec:despliegue}
-El despliegue inicial se realizó una sola vez y en el orden de esta sección. Una reinstalación desde cero debe respetar el mismo orden, porque cada paso depende del anterior.
+El despliegue inicial se realizó una sola vez y en el orden de esta sección. Una reinstalación desde cero debe respetar el mismo orden, porque cada paso depende del anterior (Figura~\ref{fig:orden}).
 
 \begin{figure}[H]\centering
 \resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\sffamily\scriptsize,
@@ -903,15 +1259,25 @@ CI falla en \emph{Set up job} & Versión de acción no publicada & Ocurrió en \
 % =====================================================================
 \newpage
 \section{Video de la exposición}\label{sec:video}
-\textbf{URL del video:} \videourl
+\videourl
 
 La exposición, de 20 a 25 minutos, sigue el contenido exigido por las indicaciones del curso:
 \begin{enumerate}
-\item Funcionamiento de la aplicación en inglés: búsqueda, planificación de un paquete bajo presupuesto de datos, descarga verificada, lectura sin conexión y consola de administración.
+\item Funcionamiento en inglés: búsqueda, planificación de un paquete bajo presupuesto de datos, descarga verificada, lectura sin conexión y recuperación de pendientes.
+\item Entrenamiento y evaluación: datos de Wikispeedia y SciFact, selección de grupos, recompensa de Q-Learning, detección de anomalías y comparación pareada de rutas (sección~\ref{sec:metodologia}).
 \item Plataformas de despliegue: Vercel, Azure Container Apps, Supabase y GitHub (Figura~\ref{fig:arquitectura}).
 \item Flujos automatizados de mantenimiento e integración continua: CI, entrega a producción, entrenamiento continuo y monitoreo (Figura~\ref{fig:pipeline}).
 \item Pruebas de funcionamiento de esos flujos: una entrega completa con su \emph{smoke check} y la ejecución de \emph{Demo challenger evaluation} con los lotes \texttt{clean} y \texttt{poisoned} (Tabla~\ref{tab:evidencia}).
 \end{enumerate}
+
+\vspace{7mm}
+\begin{minipage}{.46\linewidth}
+\qLake
+\end{minipage}\hfill
+\begin{minipage}{.48\linewidth}
+\textbf{\textcolor{Accent}{Caso de demostración: lago Titicaca}}\par
+Antes de desconectarse, el estudiante prepara un paquete de lecturas sobre calidad del agua. En modo avión, comprueba que puede leer y buscar. La prueba termina al recuperar la conexión y solicitar el tema que había quedado pendiente.
+\end{minipage}
 
 \vfill
 \begin{center}
