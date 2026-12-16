@@ -268,6 +268,7 @@ Se ejecutaron dos rondas de pruebas directas (`try/offgrid_research/api_probes_l
 
 - La protección de GitHub identificó posibles credenciales en IDs de registros de LA Referencia. Se sustituyeron los 34 identificadores de ese formato por huellas SHA-256 en las auditorías y, para 17 filas conservadas, en `doc_id` del corpus académico. El corpus mantiene 116 filas con los mismos textos, URLs y licencias. Se regeneró el manifiesto del Feature Store y se verificó integridad `1.0`; los snapshots publicados no cambiaron.
 - `backend/tests/pipelines/test_build_snapshots.py` comprueba exclusiones tanto por ID como por huella. Las 87 pruebas focalizadas de snapshots y Dockerfile pasaron. La rama de entrega consolida el estado probado sobre el `main` remoto; se conserva el historial original en local.
+- GitHub aceptó la rama `feat/quipu-delivery`. La primera corrida de CI (`49824316504`) falló en `Set up job`: `astral-sh/setup-uv@v10` no existe en el repositorio de la acción. Se verificó el tag `v7`, se aplicó en CI y CT, y CI quedó fijada a Ubuntu 24.04 para la instalación de Chromium.
 
 ---
 
