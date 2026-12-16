@@ -65,4 +65,5 @@ pnpm-debug.log*
 
 # Local runtime caches
 data/cache/
+data/feature_store/route_releases/
 artifacts/tmp/

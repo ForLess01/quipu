@@ -13,6 +13,8 @@ from app.api.deps import DbDep, SettingsDep
 from app.connectors.errors import NoDataAvailableError
 from app.db.registry_sqlite import SqlRegistryRepository
 from app.db.sqlite import DatabaseConnection
+from app.mlops.feature_store import FeatureStoreError
+from app.mlops.registry import Release
 from app.services.doc_store import DocStore
 from app.services.pack import (
     IneligibleDocsError,
@@ -26,7 +28,7 @@ from app.services.pack import (
     PackTooLargeError,
     UnknownDecisionError,
 )
-from app.services.route import InvalidRouteError, RouteService, load_route_bundle
+from app.services.route import InvalidRouteError, RouteService, load_published_route_bundle, load_route_bundle
 from app.services.route import NoActiveReleaseError as RouteNoActiveReleaseError
 from app.services.search import SearchOrchestrator, SearchRequest, SearchResponse
 
@@ -69,8 +71,26 @@ class ManifestResponse(BaseModel):
     compatible: bool
 
 
-def _active_release(db: DatabaseConnection, env: str):
+def _active_release(db: DatabaseConnection, env: str) -> Release | None:
     return SqlRegistryRepository(db).get_active(env)
+
+
+def _published_bundle(settings: SettingsDep, release: Release):
+    if release.catalog_version != settings.catalog_version:
+        raise ValueError("Route release references a different catalog")
+    return load_published_route_bundle(
+        settings.data_dir, release.release_id, release.artifact_sha256, release.feature_store_sha
+    )
+
+
+def _servable_release(db: DatabaseConnection, settings: SettingsDep) -> Release | None:
+    release = _active_release(db, settings.env)
+    if release is not None and db.dialect == "postgres" and settings.env == "prod":
+        try:
+            _published_bundle(settings, release)
+        except (OSError, ValueError, FeatureStoreError):
+            return None
+    return release
 
 
 @router.get("/health")
@@ -78,7 +98,7 @@ def health(settings: SettingsDep, db: DbDep, store: DocStoreDep, response: Respo
     try:
         db.execute("SELECT 1").fetchone()
         db_ok = True
-        release = _active_release(db, settings.env)
+        release = _servable_release(db, settings)
     except (sqlite3.Error, PostgresError):
         db_ok, release = False, None
     ok = db_ok and release is not None
@@ -104,7 +124,7 @@ def manifest_latest(
     if env is not None and env != settings.env:
         raise HTTPException(status_code=403, detail="environment_mismatch")  # env may only confirm the scope
     try:
-        release = _active_release(db, settings.env)
+        release = _servable_release(db, settings)
     except (sqlite3.Error, PostgresError):
         release = None
     if release is None:
@@ -179,13 +199,23 @@ def route_suggest(
     k: Annotated[int, Query(ge=1, le=14)] = 5,
 ) -> RouteSuggestResponse:
     """Guided route over curated catalog IDs only; free text never reaches the model (docs/06:148)."""
-    bundle = load_route_bundle(settings.data_dir / "raw", settings.data_dir / "feature_store")
-    service = RouteService(db, settings.env, settings.catalog_version, bundle)
     try:
+        release_id = None
+        if db.dialect == "postgres" and settings.env == "prod":
+            release = _active_release(db, settings.env)
+            if release is None:
+                raise RouteNoActiveReleaseError
+            bundle = _published_bundle(settings, release)
+            release_id = release.release_id
+        else:
+            bundle = load_route_bundle(settings.data_dir / "raw", settings.data_dir / "feature_store")
+        service = RouteService(
+            db, settings.env, settings.catalog_version, bundle, bound_release_id=release_id
+        )
         result = service.suggest(start, goal, k)
     except InvalidRouteError:
         raise HTTPException(status_code=422, detail="route_not_in_catalog") from None
-    except RouteNoActiveReleaseError:
+    except (RouteNoActiveReleaseError, OSError, ValueError, FeatureStoreError, PostgresError):
         raise HTTPException(status_code=503, detail="no_active_release") from None
     return RouteSuggestResponse(
         decision_id=result["decision_id"],
