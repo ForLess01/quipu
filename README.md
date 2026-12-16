@@ -10,7 +10,8 @@
   <a href="https://quipu-rouge.vercel.app"><strong>Open the app</strong></a> ·
   <a href="https://quipu-api.ambitiousbay-38f6af96.eastus.azurecontainerapps.io/api/health">API health</a> ·
   <a href="https://github.com/ForLess01/quipu/actions">Pipelines</a> ·
-  <a href="INFORME_TECNICO.md">IT operations report (ES)</a>
+  <a href="reports/Quipu-Informe-Tecnico.pdf">Technical report (ES)</a> ·
+  <a href="reports/Quipu-Presentacion.pdf">Slides (ES)</a>
 </p>
 
 Academic project for SIS320 (Machine Learning), Unit 2 — Universidad Nacional del Altiplano, Puno.
@@ -99,8 +100,14 @@ Remote PostgreSQL connections must use `sslmode=verify-full`.
 
 ## Operations
 
-The technical report for the IT team that maintains Quipu (tools, code organization, initial deployment,
-CI/CD/CT/monitoring flows, runbook and evidence) is in [`INFORME_TECNICO.md`](INFORME_TECNICO.md) (Spanish).
+The course deliverables are in Spanish and built from LaTeX sources in [`reports/`](reports/):
+
+- [`Quipu-Informe-Tecnico.pdf`](reports/Quipu-Informe-Tecnico.pdf): technical report for the IT team that maintains Quipu
+  (tools, code organization, trained models, initial deployment, CI/CD/CT/monitoring flows, runbook and evidence).
+- [`Quipu-Presentacion.pdf`](reports/Quipu-Presentacion.pdf) and [`Quipu-Notas-Orador.pdf`](reports/Quipu-Notas-Orador.pdf):
+  slides and speaker notes for the 20-25 minute exposition.
+
+Rebuild with `sh reports/informe/build.sh` (XeLaTeX) and `sh reports/presentacion/build.sh` (pdfLaTeX).
 
 ## Data and licenses
 

@@ -1,0 +1,235 @@
+% =============================================================================
+% Tema Beamer institucional (UNAP) para la exposición de Quipu (SIS320).
+% Derivado del tema de NCrisis 2.0; la paleta usa los tokens de la interfaz de
+% Quipu (frontend/src/styles/tokens.css): zafiro, verde azulado, oro y tinta.
+% =============================================================================
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[spanish,es-noshorthands,es-nodecimaldot,es-tabla]{babel}
+\usepackage[regular,bold,lining,proportional,scale=0.86]{montserrat}
+\usepackage{amsmath,amssymb}
+\usepackage[scaled=0.8]{DejaVuSansMono}
+\usepackage{microtype}
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{array}
+\usepackage{ragged2e}
+\usepackage{fontawesome5}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,calc,fit,backgrounds,shapes.geometric}
+\usepackage[skins]{tcolorbox}
+
+\graphicspath{{assets/}{../assets/}}
+
+% ---------------------------------------------------------------- Paleta Quipu
+\definecolor{navy}{HTML}{0B1220}       % --q-navy-950 (superficie oscura)
+\definecolor{navyB}{HTML}{111B2E}      % --surface-card (oscuro)
+\definecolor{navyC}{HTML}{1E2D45}      % --border-subtle (oscuro)
+\definecolor{sapphire}{HTML}{0F4C81}   % --q-sapphire-700 (cordón 1, marca)
+\definecolor{sapphireL}{HTML}{5B9BD5}  % --q-sapphire-400
+\definecolor{teal}{HTML}{0F766E}       % --q-teal-600 (cordón 2, listo offline)
+\definecolor{tealL}{HTML}{14B8A6}      % --q-teal-400
+\definecolor{gold}{HTML}{D97706}       % --q-gold-600 (cordón 3)
+\definecolor{goldL}{HTML}{F59E0B}      % --q-gold-400
+\definecolor{ink}{HTML}{0F172A}        % --q-slate-900
+\definecolor{muted}{HTML}{475569}      % --q-slate-600
+\definecolor{palebg}{HTML}{F1F5F9}     % --q-slate-100
+\definecolor{rulegray}{HTML}{E2E8F0}   % --q-slate-200
+\definecolor{frosted}{HTML}{CBD5E1}    % texto secundario sobre navy
+\definecolor{warnbg}{HTML}{FEF3C7}
+\definecolor{warnfg}{HTML}{B45309}     % --status-pending
+\definecolor{dangerbg}{HTML}{FEE2E2}
+\definecolor{danger}{HTML}{B91C1C}     % --q-red-700
+\definecolor{okbg}{HTML}{E6F4F1}
+\colorlet{okfg}{teal}
+
+% ---------------------------------------------------------------- Beamer base
+\setbeamertemplate{navigation symbols}{}
+\setbeamersize{text margin left=9mm,text margin right=9mm}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{structure}{fg=sapphire}
+\setbeamercolor{alerted text}{fg=sapphire}
+\setbeamerfont{normal text}{size=\small}
+\usefonttheme{professionalfonts}
+
+\setbeamertemplate{itemize item}{\raisebox{0.18ex}{\tikz\fill[sapphire] (0,0) rectangle (3.2pt,3.2pt);}}
+\setbeamertemplate{itemize subitem}{\raisebox{0.25ex}{\tikz\fill[teal] (0,0) circle (1.5pt);}}
+\setbeamertemplate{enumerate item}{\textcolor{sapphire}{\bfseries\insertenumlabel.}}
+\setlength{\leftmargini}{1.1em}
+\hyphenpenalty=10000
+\exhyphenpenalty=10000
+\AtBeginDocument{\hyphenpenalty=10000\exhyphenpenalty=10000}
+\newcommand{\gq}{\ensuremath{\geq}}
+
+% ---------------------------------------------------------------- Logotipos
+\newsavebox{\logounap}
+\sbox{\logounap}{\includegraphics[height=8.5mm]{Logo_UNAP.png}}
+\newsavebox{\logoquipu}
+\sbox{\logoquipu}{\includegraphics[height=3.2mm]{quipu-mark-light.pdf}}
+
+% Motivo de cordones del quipu: cordón superior y tres colgantes con nudos.
+% \quipucords{x}{y}{escala}{claro|oscuro}
+\newcommand{\quipucords}[4]{%
+  \begin{scope}[shift={(#1,#2)},scale=#3,line cap=round]
+    \ifx\relax#4\relax
+      \colorlet{qcA}{sapphire}\colorlet{qcB}{teal}\colorlet{qcC}{gold}%
+    \else
+      \colorlet{qcA}{sapphireL}\colorlet{qcB}{tealL}\colorlet{qcC}{goldL}%
+    \fi
+    \draw[qcA,line width=1.6pt] (0,0) .. controls (1.2,-0.55) and (2.4,-0.55) .. (3.6,0);
+    \draw[qcA,line width=0.9pt] (0.75,-0.38) -- ++(0,-1.7);
+    \draw[qcB,line width=0.9pt] (1.8,-0.42) -- ++(0,-2.1);
+    \draw[qcC,line width=0.9pt] (2.85,-0.38) -- ++(0,-1.5);
+    \foreach \kk in {0.55,1.05} {\fill[qcA,rounded corners=0.6pt] (0.59,-0.38-\kk) rectangle ++(0.32,-0.13);}
+    \foreach \kk in {0.6,1.15,1.35} {\fill[qcB,rounded corners=0.6pt] (1.64,-0.42-\kk) rectangle ++(0.32,-0.13);}
+    \foreach \kk in {0.75,0.95} {\fill[qcC,rounded corners=0.6pt] (2.69,-0.38-\kk) rectangle ++(0.32,-0.13);}
+  \end{scope}}
+
+\setbeamertemplate{background}{%
+  \begin{tikzpicture}
+    \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+    \fill[rulegray!70] (0,0) rectangle (\paperwidth,1.1mm);
+    \pgfmathsetmacro{\progw}{min(1,\insertframenumber/\inserttotalframenumber)}
+    \fill[sapphire] (0,0) rectangle (\progw\paperwidth,1.1mm);
+    \fill[sapphire] (0,\paperheight) rectangle (2.2mm,\paperheight-15mm);
+    \fill[teal] (0,\paperheight-15mm) rectangle (2.2mm,\paperheight-18mm);
+    \fill[gold] (0,\paperheight-18mm) rectangle (2.2mm,\paperheight-19.5mm);
+    \node[anchor=north east,inner sep=0pt] at (\paperwidth-6mm,\paperheight-4.5mm) {\usebox{\logounap}};
+  \end{tikzpicture}%
+}
+
+\makeatletter
+\setbeamertemplate{frametitle}{%
+  \vspace*{4.2mm}%
+  \begin{minipage}[t]{\dimexpr\textwidth-14mm\relax}
+    {\fontsize{7}{8}\selectfont\bfseries\color{teal}%
+      \ifnum\insertsectionnumber=0 Presentación\else
+      \ifnum\insertsectionnumber<10 0\fi\insertsectionnumber\enspace\textperiodcentered\enspace\insertsectionhead\fi\par}%
+    \vspace{0.9mm}%
+    {\fontsize{16}{19}\selectfont\bfseries\color{navy}\insertframetitle\par}%
+    \ifx\insertframesubtitle\@empty\else
+      \vspace{0.5mm}{\footnotesize\color{muted}\insertframesubtitle\par}%
+    \fi
+  \end{minipage}%
+  \par\vspace{1.2mm}%
+}
+\makeatother
+
+\setbeamertemplate{footline}{%
+  \leavevmode\hbox to\paperwidth{%
+    \hspace*{9mm}{\fontsize{6.2}{7}\selectfont\color{muted}Grupo 5\enspace\textperiodcentered\enspace UNAP · Ingeniería de Sistemas}%
+    \hfill\raisebox{-0.7mm}{\usebox{\logoquipu}}\hspace*{1.2mm}{\fontsize{6.2}{7}\selectfont\color{muted}Quipu · Aprendizaje de Máquina (SIS320)}%
+    \hfill{\fontsize{7}{8}\selectfont\color{sapphire}\bfseries\insertframenumber}{\fontsize{6.2}{7}\selectfont\color{muted}\,/\,\inserttotalframenumber}\hspace*{9mm}}%
+  \vspace*{3.4mm}%
+}
+
+% ---------------------------------------------------------------- Fondo oscuro
+\newcommand{\darkcanvas}{%
+  \begin{tikzpicture}
+    \useasboundingbox (0,0) rectangle (\paperwidth,\paperheight);
+    \fill[navy] (0,0) rectangle (\paperwidth,\paperheight);
+    \begin{scope}
+      \clip (0,0) rectangle (\paperwidth,\paperheight);
+      \fill[navyB] (\paperwidth+28mm,-24mm) circle (62mm);
+      \fill[navyC] (\paperwidth+28mm,-24mm) circle (40mm);
+      \draw[sapphireL,line width=0.9pt] (\paperwidth+28mm,-24mm) circle (75mm);
+      \draw[tealL!70,line width=0.5pt,dash pattern=on 2pt off 3pt] (\paperwidth+28mm,-24mm) circle (86mm);
+      \foreach \i in {0,...,5}{\foreach \j in {0,...,3}{
+        \fill[frosted!35] (\paperwidth-34mm+\i*4mm,\paperheight-30mm-\j*4mm) circle (0.45mm);}}
+    \end{scope}
+    \fill[sapphireL] (0,0) rectangle (0.333\paperwidth,1.1mm);
+    \fill[tealL] (0.333\paperwidth,0) rectangle (0.667\paperwidth,1.1mm);
+    \fill[goldL] (0.667\paperwidth,0) rectangle (\paperwidth,1.1mm);
+  \end{tikzpicture}%
+}
+
+% ---------------------------------------------------------------- Componentes
+\newtcolorbox{card}[2][sapphire]{enhanced,before skip=0pt,after skip=0pt,colback=palebg,colframe=palebg,boxrule=0pt,arc=1.6mm,
+  borderline west={1mm}{0mm}{#1},left=3.2mm,right=2.4mm,top=1.6mm,bottom=1.6mm,
+  fontupper=\scriptsize,halign=flush left,before upper={{\footnotesize\bfseries\color{#1}#2}\par\vspace{0.7mm}}}
+
+\newtcolorbox{plaincard}[1][palebg]{enhanced,before skip=0pt,after skip=0pt,colback=#1,colframe=#1,boxrule=0pt,arc=1.6mm,
+  left=2.6mm,right=2.6mm,top=1.6mm,bottom=1.6mm,fontupper=\scriptsize,halign=flush left}
+
+\newtcolorbox{darkbanner}{enhanced,before skip=0pt,after skip=0pt,colback=navy,colframe=navy,boxrule=0pt,arc=1.6mm,
+  left=3.5mm,right=3.5mm,top=2mm,bottom=2mm,fontupper=\footnotesize\color{white},halign=flush left}
+
+\newcommand{\bignum}[2][sapphire]{{\color{#1}\fontsize{20}{22}\selectfont\bfseries #2}}
+\newcommand{\chip}[2][sapphire]{\tikz[baseline=(c.base)]\node[fill=#1,text=white,rounded corners=1.2pt,inner xsep=2.2pt,inner ysep=1.3pt,font=\tiny\bfseries](c){#2};}
+\newcommand{\okchip}[1]{\chip[teal]{#1}}
+\newcommand{\badchip}[1]{\chip[danger]{#1}}
+\newcommand{\waitchip}[1]{\chip[warnfg]{#1}}
+\newcommand{\thd}[1]{\textcolor{muted}{\mdseries #1}}
+\newcommand{\src}[1]{{\fontsize{5.8}{7}\selectfont\color{muted}\textit{Fuente:} #1}}
+\newcommand{\code}[1]{{\ttfamily\fontsize{6.6}{8}\selectfont #1}}
+
+% Captura de pantalla con marco redondeado: \shot[ancho|altura=..]{archivo}{pie}
+\newcommand{\shot}[3][height=46mm]{%
+  \begin{tikzpicture}[baseline=(img.south)]
+    \node[inner sep=0pt] (img) {\includegraphics[#1]{#2}};
+    \draw[rulegray,line width=0.6pt,rounded corners=1.2mm] (img.south west) rectangle (img.north east);
+    \node[anchor=north,font=\fontsize{6}{7}\selectfont\color{muted},align=center] at (img.south) {#3};
+  \end{tikzpicture}}
+
+% Diapositiva de pausa para la demostración en vivo
+\newcommand{\democue}[3]{% título, minutos, lista
+  {\setbeamertemplate{background}{\darkcanvas}
+   \begin{frame}[plain]
+     \begin{tikzpicture}[remember picture,overlay]
+       \node[anchor=north west,text=tealL,font=\scriptsize\bfseries] at ([xshift=14mm,yshift=-14mm]current page.north west) {\faPlay\enspace DEMOSTRACIÓN EN VIVO\enspace\textperiodcentered\enspace #2};
+       \node[anchor=north west,text=white,text width=110mm,align=left,inner sep=0pt,font=\fontsize{20}{24}\selectfont\bfseries]
+         at ([xshift=14mm,yshift=-21mm]current page.north west) {#1};
+       \node[anchor=north west,text=frosted,text width=104mm,align=left,inner sep=0pt,font=\small]
+         at ([xshift=14mm,yshift=-35mm]current page.north west) {%
+         \setbeamercolor{itemize/enumerate body}{fg=frosted}%
+         \setbeamertemplate{enumerate item}{\textcolor{tealL}{\bfseries\insertenumlabel.}}%
+         \color{frosted}#3};
+       \begin{scope}[shift={([xshift=-38mm,yshift=-16mm]current page.north east)}]
+         \quipucords{0}{0}{0.62}{oscuro}
+       \end{scope}
+     \end{tikzpicture}
+   \end{frame}}}
+
+\providecommand{\notastotal}{?}
+
+% ---------- Notas del orador ---------------------------------------------------
+% \nota{segundos}{idea clave}{guion}: se coloca después de cada diapositiva.
+% Solo aparece al compilar presentacion-notas.tex (show only notes); la miniatura
+% se toma del PDF ya compilado de la presentación (\notaspdf).
+\providecommand{\notaspdf}{build/presentacion.pdf}
+\newcount\notaacum
+\newcommand{\notareloj}[1]{%
+  \pgfmathtruncatemacro\nmin{#1/60}%
+  \pgfmathtruncatemacro\nsec{#1-60*\nmin}%
+  \nmin:\ifnum\nsec<10 0\fi\nsec}
+\setbeamertemplate{note page}{\insertnote}
+\newcommand{\nota}[3]{\note{%
+  \global\advance\notaacum by #1\relax
+  \vspace*{1mm}%
+  {\fontsize{7.5}{9}\selectfont\bfseries
+    \textcolor{sapphire}{PÁGINA \insertpagenumber\,/\,\notastotal}\hfill
+    \textcolor{muted}{\faClock[regular]\ \notareloj{#1}\quad
+      \textcolor{navy}{al terminar: \notareloj{\the\notaacum}}}\par}%
+  \vspace{1mm}{\color{rulegray}\hrule height 0.4pt}\vspace{2.5mm}%
+  \noindent
+  \begin{minipage}[t]{62mm}
+    \vspace{0pt}%
+    {\setlength{\fboxsep}{0pt}\setlength{\fboxrule}{0.3pt}\color{rulegray}\fbox{\includegraphics[page=\number\value{page},width=\dimexpr\linewidth-2\fboxrule\relax]{\notaspdf}}}\par
+    \vspace{3mm}%
+    \begin{tcolorbox}[enhanced,colback=palebg,colframe=palebg,
+      borderline west={1.2mm}{0pt}{teal},sharp corners,
+      left=3mm,right=2mm,top=1.5mm,bottom=1.5mm,
+      before skip=0pt,after skip=0pt,halign=flush left,
+      fontupper=\fontsize{8}{10}\selectfont\color{ink}]
+      {\fontsize{5.6}{6.5}\selectfont\bfseries\color{teal}IDEA CLAVE}\par\vspace{0.6mm}
+      \textbf{#2}
+    \end{tcolorbox}
+  \end{minipage}\hfill
+  \begin{minipage}[t]{75mm}
+    \vspace{0pt}%
+    \raggedright
+    \fontsize{9.4}{12.6}\selectfont\color{ink}%
+    \setlength{\parskip}{2.4mm}%
+    #3\par
+  \end{minipage}}}

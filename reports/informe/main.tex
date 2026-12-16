@@ -1,0 +1,921 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\defaultfontfeatures{Ligatures=TeX}
+\setmainfont{GoogleSans}[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\setsansfont{Montserrat}[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\newfontfamily\subheadingfont{Raleway}[Path=fonts/,Extension=.ttf,UprightFont=*-Regular,BoldFont=*-Bold,ItalicFont=*-Italic,BoldItalicFont=*-BoldItalic]
+\setmonofont{lmmono10-regular.otf}[BoldFont=lmmonolt10-bold.otf,ItalicFont=lmmono10-italic.otf,Scale=1.05,Ligatures=TeXOff]
+\usepackage[spanish,es-noshorthands,es-tabla]{babel}
+\usepackage{microtype,titlesec,needspace,longtable}
+\usepackage[a4paper,margin=2.15cm,headheight=23pt]{geometry}
+\usepackage{xcolor,graphicx,booktabs,tabularx,array,amsmath,enumitem,fancyhdr,float,hyperref,tikz,pgfplots}
+\usepackage{xurl}
+\usepackage{fvextra}
+\usepackage[most]{tcolorbox}
+\pgfplotsset{compat=1.18}
+\usetikzlibrary{positioning,arrows.meta,fit,shapes.geometric,backgrounds,calc}
+
+% --- Quipu palette (frontend/src/styles/tokens.css), print-safe on white ---
+\definecolor{Ink}{HTML}{0F172A}        % slate-900, text-primary
+\definecolor{Accent}{HTML}{0F4C81}     % sapphire-700, brand-primary / cord 1
+\definecolor{Teal}{HTML}{0F766E}       % teal-600, offline-ready / cord 2
+\definecolor{Gold}{HTML}{D97706}       % gold-600, cord 3 (decorative only)
+\definecolor{Muted}{HTML}{475569}      % slate-600, text-muted
+\definecolor{Highlight}{HTML}{E7EEF6}  % sapphire tint
+\definecolor{TealBg}{HTML}{E6F2F1}     % teal tint
+\definecolor{Surface}{HTML}{F8FAFC}    % slate-50, surface-canvas
+\definecolor{Border}{HTML}{E2E8F0}     % slate-200, border-subtle
+\definecolor{WarmBg}{HTML}{FEF3E2}     % gold tint
+\definecolor{WarmFg}{HTML}{B45309}     % status-pending
+\definecolor{AlertBg}{HTML}{FDECEC}    % red tint
+\definecolor{AlertFg}{HTML}{B91C1C}    % status-danger
+\definecolor{Deep}{HTML}{0B1220}       % navy-950
+
+\pgfplotsset{
+  quipu/.style={
+    tick label style={font=\sffamily\scriptsize,color=Muted,/pgf/number format/use comma,/pgf/number format/1000 sep={\,}},
+    label style={font=\sffamily\scriptsize\bfseries,color=Ink},
+    title style={font=\sffamily\footnotesize\bfseries,color=Ink},
+    legend style={font=\sffamily\scriptsize,draw=Border,fill=white,rounded corners=2pt,inner sep=3pt},
+    axis line style={color=Border,thick},
+    major grid style={color=Border,dashed,line width=0.4pt},
+    tick style={color=Border},
+  }
+}
+\titleformat{\section}{\sffamily\bfseries\large\color{Ink}}{\thesection.}{.65em}{}
+\titleformat{\subsection}{\subheadingfont\bfseries\normalsize\color{Accent}}{\thesubsection}{.65em}{}
+\titleformat{\subsubsection}{\subheadingfont\bfseries\small\color{Teal}}{\thesubsubsection}{.65em}{}
+\titlespacing*{\section}{0pt}{17pt}{8pt}
+\titlespacing*{\subsection}{0pt}{12pt}{5pt}
+\titlespacing*{\subsubsection}{0pt}{9pt}{4pt}
+\hypersetup{colorlinks=true,urlcolor=Accent,linkcolor=Ink,citecolor=Accent,
+  pdftitle={Quipu: informe técnico de despliegue, mantenimiento e integración continua},
+  pdfauthor={Grupo 5: Rendo Alfonte Tarqui, Yimmy Yeyson Cuyo Zamata, José Eduardo Chávez Mamani, Juan Pablo Callacondo Acero},
+  pdfsubject={Aprendizaje de Máquina (SIS320), Universidad Nacional del Altiplano}}
+\graphicspath{{assets/}}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\textcolor{Ink}{Quipu | Informe técnico}}
+\fancyhead[R]{\small Aprendizaje de Máquina (SIS320)}
+\fancyfoot[C]{\small\thepage}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{Border}\leaders\hrule height \headrulewidth\hfill}}
+\setlength{\parindent}{0pt}\setlength{\parskip}{5pt}
+\setlength{\intextsep}{8pt}
+\clubpenalty=10000\widowpenalty=10000
+\setlist[itemize]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\setlist[enumerate]{leftmargin=*,itemsep=2pt,topsep=3pt}
+\renewcommand{\arraystretch}{1.2}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+\newcolumntype{P}[1]{>{\raggedright\arraybackslash}p{#1}}
+\raggedbottom
+\newcommand{\figura}[4][.34]{\begin{figure}[H]\centering\includegraphics[width=#3\linewidth,height=#1\textheight,keepaspectratio]{#2}\caption{#4}\end{figure}}
+\setcounter{tocdepth}{2}
+
+% --- Project macros ---
+% Video URL: replace the bracketed text with \url{...} once the recording is published.
+\newcommand{\videourl}{\textcolor{AlertFg}{[URL del video: pendiente]}}
+\newcommand{\repourl}{\url{https://github.com/ForLess01/quipu}}
+\newcommand{\appurl}{\url{https://quipu-rouge.vercel.app}}
+\newcommand{\apiurl}{\url{https://quipu-api.ambitiousbay-38f6af96.eastus.azurecontainerapps.io}}
+\newcommand{\ruta}[1]{\nolinkurl{#1}}
+\newcommand{\run}[1]{\href{https://github.com/ForLess01/quipu/actions/runs/#1}{\texttt{#1}}}
+\newcommand{\sha}[1]{\texttt{\textcolor{Muted}{#1}}}
+\newcommand{\ok}{\textcolor{Teal}{\textbf{success}}}
+\newcommand{\fail}{\textcolor{AlertFg}{\textbf{failure}}}
+\newcommand{\omitido}{\textcolor{Muted}{\textbf{skipped}}}
+
+\fvset{fontsize=\footnotesize,breaklines=true,breakafter={/.},breaksymbolleft={\tiny\textcolor{Muted}{\ensuremath{\hookrightarrow}}}}
+% Allow line breaks after underscores in identifiers; monospace runs do not hyphenate.
+\renewcommand{\_}{\textunderscore\allowbreak}
+\pdfstringdefDisableCommands{\def\_{\textunderscore}}
+\setlength{\emergencystretch}{3em}
+\setlength{\LTcapwidth}{\linewidth}
+\Urlmuskip=0mu
+\newtcolorbox{codigo}{enhanced,breakable,colback=Surface,colframe=Border,boxrule=0.5pt,
+  borderline west={2.2pt}{0pt}{Accent},arc=2pt,left=8pt,right=6pt,top=3pt,bottom=3pt,before skip=6pt,after skip=8pt}
+\newtcolorbox{nota}[1][Nota]{enhanced,breakable,colback=TealBg,colframe=Teal,boxrule=0pt,
+  borderline west={2.2pt}{0pt}{Teal},arc=2pt,left=8pt,right=8pt,top=4pt,bottom=4pt,
+  fontupper=\small,before upper={\textbf{\textcolor{Teal}{#1.}}\ },before skip=6pt,after skip=8pt}
+\newtcolorbox{aviso}[1][Atención]{enhanced,breakable,colback=WarmBg,colframe=WarmFg,boxrule=0pt,
+  borderline west={2.2pt}{0pt}{WarmFg},arc=2pt,left=8pt,right=8pt,top=4pt,bottom=4pt,
+  fontupper=\small,before upper={\textbf{\textcolor{WarmFg}{#1.}}\ },before skip=6pt,after skip=8pt}
+
+\begin{document}
+% =====================================================================
+\begin{titlepage}
+\color{Ink}
+\vspace*{0.2cm}
+{\renewcommand\tabularxcolumn[1]{m{#1}}\noindent\begin{tabularx}{\linewidth}{@{}m{2.05cm}>{\centering\arraybackslash}X m{2.05cm}@{}}
+\raggedright\includegraphics[height=2.0cm,keepaspectratio]{Logo_UNAP.png} &
+{\sffamily\normalsize\bfseries UNIVERSIDAD NACIONAL DEL ALTIPLANO\par}
+\vspace{2.5pt}
+{\small\textcolor{Muted}{Facultad de Ingeniería Mecánica Eléctrica, Electrónica y Sistemas}\par}
+\vspace{1.5pt}
+{\small\sffamily\bfseries\textcolor{Accent}{Escuela Profesional de Ingeniería de Sistemas}\par} &
+\raggedleft\includegraphics[height=2.0cm,keepaspectratio]{Sistemas.png}
+\end{tabularx}}
+\vspace{.45cm}\noindent\textcolor{Accent}{\rule{.5\linewidth}{1.8pt}}\textcolor{Teal}{\rule{.3\linewidth}{1.8pt}}\textcolor{Gold}{\rule{.2\linewidth}{1.8pt}}\par
+\vspace{1.0cm}
+
+{\sffamily\small\bfseries\textcolor{Accent}{APRENDIZAJE DE MÁQUINA (SIS320) \enspace\textperiodcentered\enspace UNIDAD II \enspace\textperiodcentered\enspace INFORME TÉCNICO}\par}
+\vspace{.7cm}
+\noindent\raisebox{-0.22\height}{\includegraphics[height=1.7cm]{quipu-mark.pdf}}\hspace{0.35cm}{\sffamily\fontsize{40}{46}\selectfont\bfseries Quipu\par}
+\vspace{.35cm}
+{\sffamily\small\textcolor{Muted}{Predictive Offline Knowledge Engine}\par}
+\vspace{.55cm}
+{\subheadingfont\LARGE\raggedright Informe técnico de despliegue, mantenimiento\\e integración continua\par}
+\vspace{1.3cm}
+\begin{tabularx}{\linewidth}{@{}p{3.1cm}Y@{}}
+\textbf{Asignatura} & Aprendizaje de Máquina (SIS320)\\[6pt]
+\textbf{Docentes} & Ing. Mayenka Fernández Chambi\newline Ing. Alodia Flores Arnao\\[6pt]
+\textbf{Equipo} & \textbf{Grupo 5}\newline Rendo Alfonte Tarqui\newline Yimmy Yeyson Cuyo Zamata\newline José Eduardo Chávez Mamani\newline Juan Pablo Callacondo Acero\\[6pt]
+\textbf{Fecha} & Puno, diciembre de 2026\\[6pt]
+\textbf{Repositorio} & \repourl\\[6pt]
+\textbf{Aplicación} & \appurl\\[6pt]
+\textbf{Video} & \videourl\\
+\end{tabularx}
+\vfill
+\textcolor{Muted}{\small Documento dirigido al equipo de TI que asume la operación, el mantenimiento y la integración continua de Quipu. Los valores secretos se nombran solo por el nombre de la variable o del secreto que los contiene; nunca se transcriben.}
+\end{titlepage}
+
+{\small\setlength{\parskip}{1.5pt}\tableofcontents}
+\newpage
+
+% =====================================================================
+\section{Resumen ejecutivo}\label{sec:resumen}
+Quipu es una aplicación web progresiva (PWA) \emph{offline-first} que planifica, descarga y verifica paquetes de lectura académica para estudiantes con conectividad intermitente. Su lógica inteligente combina aprendizaje no supervisado (ranking híbrido BM25/TF-IDF/SVD, clustering e Isolation Forest para poner en cuarentena la telemetría anómala), aprendizaje por refuerzo (un planificador Q-Learning que respeta un presupuesto de datos) y un modelo de rutas guiadas entrenado con Wikispeedia y Clickstream.
+
+\textbf{Estado de producción.} Al cierre de este informe el sistema opera con los siguientes componentes:
+\begin{itemize}
+\item La PWA se sirve como sitio estático en \textbf{Vercel} y reenvía \texttt{/api/*} a la API, de modo que el navegador se comunica con un único origen.
+\item La API (FastAPI y modelos) corre en \textbf{Azure Container Apps} a partir de una imagen \texttt{linux/amd64} publicada en \textbf{GitHub Container Registry} (GHCR) y fijada por \emph{digest}.
+\item La persistencia (registro de modelos, decisiones, telemetría y auditoría) reside en \textbf{Supabase PostgreSQL} (región \texttt{sa-east-1}), con TLS \texttt{verify-full} y un rol de mínimo privilegio.
+\item El release de modelo activo es \texttt{bootstrap-route-v1}.
+\item Cuatro workflows de \textbf{GitHub Actions} cubren la integración continua (CI), la entrega a producción con verificación y reversión automática (CD), la evaluación \emph{champion--challenger} de entrenamiento continuo (CT) y el monitoreo periódico.
+\item La rama \texttt{main} está protegida y exige los dos checks de CI; la entrega es automática después de un CI verde en \texttt{main}.
+\end{itemize}
+
+\textbf{Verificación rápida.} El punto de control de salud es público:
+\begin{codigo}
+\begin{Verbatim}
+curl https://quipu-api.ambitiousbay-38f6af96.eastus.azurecontainerapps.io/api/health
+# {"status":"ok","db_ok":true,"active_release":"bootstrap-route-v1",...}
+\end{Verbatim}
+\end{codigo}
+La API escala a cero réplicas: la primera petición tras un periodo de inactividad tardó $\approx$14,5\,s en la medición del 16 de diciembre de 2026; en caliente, $\approx$0,7\,s.
+
+\subsection{Correspondencia con la rúbrica}
+La Tabla~\ref{tab:rubrica} relaciona cada criterio del informe técnico con la sección que lo desarrolla.
+
+\begin{table}[H]\centering\small
+\caption{Criterios de la rúbrica del informe técnico y su ubicación en este documento.}\label{tab:rubrica}
+\begin{tabularx}{\linewidth}{@{}Y P{1.4cm} P{5.2cm}@{}}\toprule
+\textbf{Criterio} & \textbf{Puntos} & \textbf{Sección}\\\midrule
+Herramientas, plataformas y aplicaciones necesarias para el despliegue, mantenimiento e integración continua & 1 & §\ref{sec:herramientas}\\
+Organización del código fuente & 1 & §\ref{sec:codigo}\\
+Consideraciones de despliegue inicial de la aplicación & 1 & §\ref{sec:despliegue}\\
+Flujos de mantenimiento e integración continua & 2 & §\ref{sec:flujos} (flujos) y §\ref{sec:evidencia} (pruebas)\\
+Video grabado de la exposición & 3 & §\ref{sec:video}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Arquitectura del sistema}\label{sec:arquitectura}
+La Figura~\ref{fig:arquitectura} muestra los cuatro entornos que intervienen en producción y las rutas por las que viajan las peticiones de usuario (trazo continuo) y los artefactos de entrega (trazo discontinuo).
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\sffamily\footnotesize,
+  box/.style={draw=Accent,rounded corners=3pt,fill=white,thick,align=center,minimum height=17mm,text width=3.6cm,execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},inner sep=3pt,text=Ink},
+  gh/.style={draw=Ink!60,rounded corners=3pt,fill=white,thick,align=center,minimum height=11mm,text width=2.9cm,execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},inner sep=3pt,text=Ink},
+  zone/.style={rounded corners=5pt,inner sep=6pt,thick},
+  zlabel/.style={font=\sffamily\scriptsize\bfseries,anchor=south west,inner sep=2pt},
+  req/.style={-{Stealth[length=2.2mm]},thick,color=Ink!75},
+  dep/.style={-{Stealth[length=2.2mm]},thick,dashed,color=Teal},
+  lbl/.style={font=\sffamily\scriptsize,text=Muted,inner sep=1.5pt,align=center}]
+
+  \node[box,fill=Highlight] (user) at (0,0) {\textbf{Teléfono o navegador}\\PWA\\Service Worker\\IndexedDB · SHA-256};
+  \node[box] (vercel) at (5.6,0) {\textbf{Sitio estático}\\PWA (React + Vite)\\rewrite \texttt{/api/*}};
+  \node[box] (aca) at (11.2,0) {\textbf{quipu-api}\\FastAPI\\modelos ML\\0,5 vCPU · 1 GiB\\0--1 réplicas};
+  \node[box,fill=TealBg] (db) at (16.8,0) {\textbf{PostgreSQL}\\esquema \texttt{quipu}\\registro · decisiones\\telemetría · auditoría};
+
+  \draw[req] (user) -- node[lbl,above=1pt]{HTTPS} (vercel);
+  \draw[req] (vercel) -- node[lbl,above=1pt]{\texttt{/api/*}} (aca);
+  \draw[req] (aca) -- node[lbl,above=1pt]{TLS\\verify-full} (db);
+
+  \node[gh] (ci) at (0.6,-4.0) {\textbf{CI}\\\texttt{ci.yml}};
+  \node[gh] (cd) at (5.6,-4.0) {\textbf{Production delivery}\\\texttt{cd.yml}};
+  \node[gh] (ghcr) at (11.2,-4.0) {\textbf{GHCR}\\\texttt{quipu-backend}};
+  \node[gh] (ct) at (0.6,-5.9) {\textbf{Demo challenger}\\\texttt{ct\_retrain.yml}};
+  \node[gh] (mon) at (5.6,-5.9) {\textbf{Monitoring}\\\texttt{monitoring.yml}};
+
+  \draw[dep] (ci) -- node[lbl,above=1pt]{\texttt{workflow\_run}} (cd);
+  \draw[dep] (cd) -- node[lbl,above=1pt]{imagen \texttt{:sha}} (ghcr);
+  \draw[dep] (ghcr) -- node[lbl,left=3pt,pos=0.45]{\texttt{az containerapp}\\\texttt{update} por \emph{digest}} (aca);
+  \draw[dep] (cd) -- node[lbl,left=3pt,pos=0.45]{\texttt{vercel deploy}\\\texttt{--prebuilt} y \texttt{promote}} (vercel);
+  \draw[dep,color=WarmFg] (mon.east) -| node[lbl,pos=0.22,below=1pt]{\emph{smoke check} cada 6\,h} ([xshift=13mm]aca.south);
+
+  \begin{scope}[on background layer]
+    \node[zone,draw=Accent!35,fill=Surface,fit=(user)] (zc) {};
+    \node[zone,draw=Ink!35,fill=Surface,fit=(vercel)] (zv) {};
+    \node[zone,draw=Accent!35,fill=Surface,fit=(aca)] (za) {};
+    \node[zone,draw=Teal!45,fill=Surface,fit=(db)] (zs) {};
+    \node[zone,draw=Ink!30,fill=Surface,fit=(ci)(cd)(ghcr)(ct)(mon),inner sep=9pt] (zg) {};
+  \end{scope}
+  \node[zlabel,text=Accent] at (zc.north west) {Cliente};
+  \node[zlabel,text=Ink] at (zv.north west) {Vercel};
+  \node[zlabel,text=Accent] at (za.north west) {Azure Container Apps · \texttt{eastus}};
+  \node[zlabel,text=Teal] at (zs.north west) {Supabase · \texttt{sa-east-1}};
+  \node[zlabel,text=Ink,anchor=north west] at (zg.south west) {GitHub: Actions y Container Registry};
+\end{tikzpicture}}
+\caption{Arquitectura de producción. El trazo continuo representa peticiones de usuario; el discontinuo, artefactos de entrega y verificaciones automáticas. El navegador solo conoce el origen de Vercel, que reenvía \texttt{/api/*} a la API.}
+\label{fig:arquitectura}
+\end{figure}
+
+\begin{table}[H]\centering\small
+\caption{Componentes y responsabilidades.}\label{tab:componentes}
+\begin{tabularx}{\linewidth}{@{}P{3.3cm} Y P{4.4cm}@{}}\toprule
+\textbf{Componente} & \textbf{Responsabilidad} & \textbf{Ubicación}\\\midrule
+PWA (React, Vite, Workbox) & Interfaz, almacenamiento offline en IndexedDB, verificación SHA-256 de paquetes, búsqueda y notas locales & \ruta{frontend/src/}, \ruta{frontend/vite.config.ts}\\
+API FastAPI & Búsqueda, plan de paquete (Q-Learning), descarga, sugerencia de ruta, manifiesto del modelo y consola de administración & \ruta{backend/app/api/}, \ruta{backend/app/services/}\\
+Modelos & Ranking híbrido, clustering, Isolation Forest, Q-Learning y rutas guiadas & \ruta{backend/app/ml/}\\
+MLOps & Feature Store, compuerta \emph{champion--challenger}, registro de releases y artefacto de rutas & \ruta{backend/app/mlops/}, \ruta{ml_pipelines/}\\
+Persistencia & PostgreSQL en producción; SQLite en desarrollo local cuando \texttt{QUIPU\_DATABASE\_URL} no está definida & \ruta{backend/app/db/}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Superficie HTTP.} La Tabla~\ref{tab:endpoints} enumera los endpoints de la API. Los administrativos exigen la cabecera \texttt{X-Admin-Key}, validada en \ruta{backend/app/api/deps.py}.
+
+{\small\begin{longtable}{@{}P{1.4cm} P{4.8cm} P{2.6cm} P{6.0cm}@{}}
+\caption{Endpoints de la API.}\label{tab:endpoints}\\\toprule
+\textbf{Método} & \textbf{Ruta} & \textbf{Acceso} & \textbf{Archivo}\\\midrule\endfirsthead
+\toprule\textbf{Método} & \textbf{Ruta} & \textbf{Acceso} & \textbf{Archivo}\\\midrule\endhead
+\bottomrule\endfoot
+\texttt{GET} & \texttt{/api/health} & público & \ruta{backend/app/api/public.py}\\
+\texttt{GET} & \texttt{/api/manifest/latest} & público & \ruta{backend/app/api/public.py}\\
+\texttt{POST} & \texttt{/api/search} & público & \ruta{backend/app/api/public.py}\\
+\texttt{POST} & \texttt{/api/pack/plan} & público & \ruta{backend/app/api/public.py}\\
+\texttt{POST} & \texttt{/api/pack/download} & público & \ruta{backend/app/api/public.py}\\
+\texttt{GET} & \texttt{/api/route/suggest} & público & \ruta{backend/app/api/public.py}\\
+\texttt{POST} & \texttt{/api/telemetry/sync} & público & \ruta{backend/app/api/telemetry.py}\\\midrule
+\texttt{GET} & \texttt{/api/admin/overview} & \texttt{X-Admin-Key} & \ruta{backend/app/api/admin.py}\\
+\texttt{POST} & \texttt{/api/admin/ct/run} & \texttt{X-Admin-Key} & \ruta{backend/app/api/admin.py}\\
+\texttt{POST} & \texttt{/api/admin/rollout} & \texttt{X-Admin-Key} & \ruta{backend/app/api/admin.py}\\
+\texttt{POST} & \texttt{/api/admin/rollback} & \texttt{X-Admin-Key} & \ruta{backend/app/api/admin.py}\\
+\texttt{POST} & \texttt{/api/ingest/pdf} & \texttt{X-Admin-Key} & \ruta{backend/app/api/ingest.py}\\\end{longtable}}
+
+\textbf{Punto de salud.} \texttt{GET /api/health} ejecuta \texttt{SELECT 1} contra la base de datos y comprueba que exista un release servible; devuelve \texttt{503} si cualquiera de las dos condiciones falla. Por esa razón es el punto de verificación de todos los \emph{smoke checks} descritos en la sección~\ref{sec:flujos}.
+
+% =====================================================================
+\section{Modelos de aprendizaje automático entrenados}\label{sec:modelos}
+Las fuentes externas (Wikipedia, Wikibooks, arXiv, CrossRef, DOAJ, ALICIA y LA Referencia) solo aportan \emph{datos}: documentos candidatos y sus metadatos. El aprendizaje ocurre en el código de Quipu, en \ruta{backend/app/ml/} y \ruta{ml_pipelines/}. Se entrenan cinco componentes que cubren aprendizaje supervisado, no supervisado y por refuerzo (Tabla~\ref{tab:modelos}). Ninguno es una red neuronal. El sistema se diseñó para ejecutarse en CPU, sin conexión permanente y con decisiones explicables.
+
+\begin{table}[H]\centering\small
+\caption{Modelos que entrena Quipu: tipo de aprendizaje, datos e hiperparámetros fijados en el código.}\label{tab:modelos}
+\begin{tabularx}{\linewidth}{@{}P{2.6cm} P{2.9cm} Y P{3.6cm}@{}}\toprule
+\textbf{Modelo} & \textbf{Aprendizaje} & \textbf{Datos de entrenamiento} & \textbf{Hiperparámetros}\\\midrule
+Rutas guiadas \newline\ruta{route.py} & Supervisado: frecuencias de transición entre artículos & Recorridos completados de Wikispeedia con partición temporal 70/15/15; grupos de categorías por K-Means & Seis tablas de conteo; $\beta_{\text{local}}\in\{0;\,0{,}10;\,0{,}25\}$\\
+Plan del paquete \newline\ruta{packer.py} & Por refuerzo: Q-Learning tabular sobre un MDP & Documentos candidatos de cada búsqueda, con su tamaño y el presupuesto de datos & 700 episodios; $\alpha=0{,}2$; $\gamma=0{,}9$; $\varepsilon$ de 0,45 a 0,05\\
+Cuarentena de telemetría \newline\ruta{anomaly.py} & No supervisado: Isolation Forest & Sesiones humanas reales de Wikispeedia (300 de entrenamiento) & 200 árboles; contaminación 0,01; lectura acotada a 180\,s por paso\\
+Ranking de lecturas \newline\ruta{ranking.py} & No supervisado: BM25 + TF-IDF + SVD & Corpus de candidatos de cada búsqueda & Pesos 0,80 / 0,15 / 0,05; SVD con hasta 8 componentes\\
+Subtemas \newline\ruta{topics.py}, \ruta{clustering.py} & No supervisado: NMF, K-Means y Ward & Textos descargados; categorías de Wikispeedia & 3 a 5 temas; $k\in\{3,4,5\}$ por paquete; $k=20$ en Wikispeedia\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Cómo aprende cada modelo}
+\textbf{Rutas guiadas.} \texttt{RouteModel.fit} recorre los pasos de navegación de Wikispeedia y cuenta las transiciones: de un artículo al siguiente, según el artículo objetivo y según su grupo de categorías. Para sugerir el próximo artículo, combina esos conteos en un puntaje logarítmico. Es un modelo estadístico que se estima a partir de datos históricos, no un modelo que se ajuste por gradiente.
+
+\textbf{Plan del paquete.} Cada estado combina los temas ya cubiertos con el presupuesto restante; cada acción elige un grupo de documentos. La recompensa de cada elección suma la relevancia del documento (peso 1,0), un tema nuevo (0,8) y una fuente nueva (0,6). Tras 700 episodios con exploración decreciente, la política aprendida arma el paquete. Hay invariantes que se cumplen sin importar lo aprendido: el paquete nunca excede el presupuesto, nunca repite un documento y, si cubre menos temas que el método Greedy, se usa el resultado Greedy.
+
+\textbf{Cuarentena de telemetría.} Isolation Forest aprende cómo navegan las personas reales. La telemetría que no se parece a ese patrón (\emph{replay}, bots o enlaces forjados) queda en cuarentena antes de llegar al reentrenamiento. Así se evita que un lote envenenado cambie el modelo en producción.
+
+\textbf{Ranking y subtemas.} Se ajustan en cada búsqueda sobre los candidatos recuperados. La consulta proviene del catálogo editorial de temas y nunca del texto que escribe el estudiante.
+
+\subsection{Dónde y cuándo se entrena}
+\begin{itemize}
+\item \textbf{Al iniciar la API.} \ruta{backend/app/services/route.py} ajusta el modelo de rutas con el histórico de Wikispeedia y lo vincula al release activo del registro.
+\item \textbf{En cada búsqueda.} \ruta{backend/app/services/search.py} ajusta el ranking híbrido sobre los candidatos.
+\item \textbf{En cada plan de paquete.} \ruta{backend/app/services/pack.py} entrena la política Q-Learning (700 episodios) para el presupuesto pedido en \texttt{/api/pack/plan}.
+\item \textbf{Por lotes, fuera de la API.} \ruta{ml_pipelines/bootstrap_champion.py} entrenó el primer campeón (\texttt{bootstrap-route-v1}), y \ruta{ml_pipelines/train_candidate.py} entrena un campeón y un retador con cada lote nuevo. El retador solo se promueve si pasa la compuerta estadística de la sección~\ref{sec:ct}.
+\end{itemize}
+
+\subsection{Resultados medidos}
+La Tabla~\ref{tab:metricas} resume las métricas que obtuvo el equipo con datasets públicos y los umbrales que las pruebas automatizadas exigen. Si una métrica cae por debajo de su umbral, el pipeline bloquea el cambio; los umbrales nunca se relajan para aprobar un modelo.
+
+\begin{table}[H]\centering\small
+\caption{Métricas medidas por el equipo y umbral exigido por las pruebas.}\label{tab:metricas}
+\begin{tabularx}{\linewidth}{@{}P{3.3cm} P{3.6cm} Y P{2.3cm}@{}}\toprule
+\textbf{Modelo} & \textbf{Métrica} & \textbf{Resultado} & \textbf{Umbral}\\\midrule
+Ranking de lecturas & NDCG@5 en BEIR/SciFact & \textbf{0,6518} (TF-IDF solo: 0,6261) & $\geq 0{,}55$\\
+Cuarentena & ROC-AUC, ataques bloqueados y falsos positivos (semilla 42) & \textbf{1,0}; 40 de 40 ataques; 1,0\,\% de falsos positivos & ROC-AUC $\geq 0{,}98$\\
+Plan del paquete & Cobertura de temas frente a Greedy & Igual a Greedy en los \textbf{15} casos (5 temas $\times$ 3 presupuestos), 43--80\,ms & $\geq$ Greedy\\
+Subtemas & Silhouette en Wikispeedia ($k=20$) & \textbf{0,9573} (Davies-Bouldin 0,1670) & $\geq 0{,}90$\\
+Rutas guiadas & Aciertos top-5 sobre los pasos de prueba & \textbf{4\,854 de 7\,549} (64,30\,\%) & Release activo\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\textbf{Reentrenamiento con evidencia.} Las dos ejecuciones de entrenamiento continuo de la sección~\ref{sec:evidencia} entrenaron modelos reales. Con el lote limpio, el retador subió los aciertos top-5 de 4\,854 a 4\,921 (+0,89 puntos porcentuales). No alcanzó la mejora mínima de 1,0 punto, y la compuerta respondió \texttt{WAIT}. El lote envenenado fue rechazado (\texttt{REJECT}). En ambos casos el campeón activo no cambió.
+
+% =====================================================================
+\section{Herramientas, plataformas y aplicaciones}\label{sec:herramientas}
+\subsection{Plataformas de despliegue}
+\begin{table}[H]\centering\small
+\caption{Plataformas en la nube utilizadas por Quipu.}\label{tab:plataformas}
+\begin{tabularx}{\linewidth}{@{}P{2.6cm} P{3.6cm} Y P{3.3cm}@{}}\toprule
+\textbf{Plataforma} & \textbf{Uso en Quipu} & \textbf{Plan y límites relevantes} & \textbf{Recurso}\\\midrule
+GitHub & Código, Actions (CI/CD/CT/monitoreo), protección de rama, entornos y secretos & Repositorio público: minutos de Actions sin cargo & \texttt{ForLess01/quipu}\\
+GitHub Container Registry & Imágenes del backend & Paquete público: Azure descarga sin credenciales de registro & \ruta{ghcr.io/forless01/quipu-backend}\\
+Azure Container Apps & Ejecución de la API & Azure for Students, plan Consumption; concesión mensual gratuita de 180\,000 vCPU-s, 360\,000 GiB-s y 2 millones de peticiones con \texttt{minReplicas: 0} & App \texttt{quipu-api}, grupo \texttt{rg-quipu}, entorno \texttt{quipu-env}, región \texttt{eastus}\\
+Supabase & PostgreSQL gestionado & Plan gratuito: 500\,MB de base, 5\,GB/mes de egreso, pausa tras 7 días sin actividad & Proyecto \texttt{quipu}, región \texttt{sa-east-1}\\
+Vercel & Hosting estático de la PWA & Deployment Protection activa en las URL de despliegue no promovidas & Proyecto \texttt{quipu}, dominio \ruta{quipu-rouge.vercel.app}\\\bottomrule
+\end{tabularx}
+\end{table}
+La región \texttt{eastus2} fue rechazada por la política de la suscripción Azure for Students; por ese motivo la API se aloja en \texttt{eastus}.
+
+\subsection{Herramientas de desarrollo y versiones fijadas}
+El toolchain es obligatorio: \textbf{\texttt{uv}} para Python y \textbf{\texttt{pnpm}} para el frontend. No se utilizan \texttt{pip}, \texttt{npm} ni \texttt{yarn} (\ruta{README.md}). Las versiones de la Tabla~\ref{tab:versiones} se tomaron de los archivos de dependencias del repositorio.
+
+{\small\begin{longtable}{@{}P{2.0cm} P{4.0cm} P{4.6cm} P{4.6cm}@{}}
+\caption{Versiones fijadas por capa.}\label{tab:versiones}\\\toprule
+\textbf{Capa} & \textbf{Herramienta} & \textbf{Versión} & \textbf{Fuente}\\\midrule\endfirsthead
+\toprule\textbf{Capa} & \textbf{Herramienta} & \textbf{Versión} & \textbf{Fuente}\\\midrule\endhead
+\bottomrule\endfoot
+Backend & Python & 3.11 (\texttt{>=3.11,<3.12}) & \ruta{backend/pyproject.toml}\\
+Backend & uv & 0.11 en la imagen; \texttt{setup-uv@v7} en CI & \ruta{backend/Dockerfile}, workflows\\
+Backend & FastAPI / Uvicorn & 0.168.1 / 0.57.0 & \ruta{backend/pyproject.toml}\\
+Backend & Pydantic / pydantic-settings & 2.14.4 / 2.16.4 & \ruta{backend/pyproject.toml}\\
+Backend & scikit-learn / NumPy / SciPy & 1.9.1 / 2.4.6 / 1.17.1 (máximos compatibles con Python 3.11) & \ruta{backend/pyproject.toml}, \ruta{backend/uv.lock}\\
+Backend & pandas / pyarrow & 3.1.2 / 26.0.1 & \ruta{backend/pyproject.toml}\\
+Backend & psycopg (binary) & 3.3.10 & \ruta{backend/pyproject.toml}\\
+Backend & pytest / pytest-asyncio / ruff & 9.2.0 / 1.5.0 / 0.17.7 & \ruta{backend/pyproject.toml}\\
+Frontend & Node.js & 24 (CI y CD) & \ruta{.github/workflows/ci.yml}, \ruta{cd.yml}\\
+Frontend & pnpm & 11.9.0 (\texttt{pnpm/action-setup@v6}) & \ruta{.github/workflows/ci.yml}, \ruta{cd.yml}\\
+Frontend & React / React Router & 19.3.1 / 7.18.7 & \ruta{frontend/package.json}\\
+Frontend & TypeScript / Vite & 7.0.2 / 8.4.4 & \ruta{frontend/package.json}\\
+Frontend & vite-plugin-pwa / workbox-window & 2.0.0 / 7.4.1 & \ruta{frontend/package.json}\\
+Frontend & Tailwind CSS & 4.3.5 & \ruta{frontend/package.json}\\
+Frontend & Vitest / Playwright & 5.1.2 / 1.66.0 & \ruta{frontend/package.json}\\
+Contenedor & Imagen base & \texttt{python:3.11-slim}, multietapa, usuario sin privilegios & \ruta{backend/Dockerfile}\\
+CI & PostgreSQL de servicio & \texttt{postgres:16} & \ruta{.github/workflows/ci.yml}\\
+\end{longtable}}
+
+\subsection{Acciones de GitHub}
+\begin{table}[H]\centering\small
+\caption{Acciones de terceros referenciadas por los workflows.}\label{tab:acciones}
+\begin{tabularx}{\linewidth}{@{}P{4.4cm} P{4.6cm} Y@{}}\toprule
+\textbf{Acción} & \textbf{Versión} & \textbf{Workflows}\\\midrule
+\texttt{actions/checkout} & v6 & todos\\
+\texttt{astral-sh/setup-uv} & v7 & \texttt{ci}, \texttt{cd}, \texttt{ct\_retrain}\\
+\texttt{actions/setup-node} & v6 & \texttt{ci}, \texttt{cd}\\
+\texttt{pnpm/action-setup} & v6 & \texttt{ci}, \texttt{cd}\\
+\ruta{actions/upload-artifact} & v4 & \texttt{cd}, \texttt{ct\_retrain}\\
+\texttt{docker/login-action} & v4 & \texttt{cd}\\
+\ruta{docker/build-push-action} & v7 & \texttt{cd}\\
+\texttt{azure/login} & v2 (OIDC, sin secreto de cliente) & \texttt{cd}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\subsection{Interfaces de línea de comandos para operar}
+\begin{table}[H]\centering\small
+\caption{CLI que necesita el operador.}\label{tab:cli}
+\begin{tabularx}{\linewidth}{@{}P{3.4cm} Y P{4.4cm}@{}}\toprule
+\textbf{CLI} & \textbf{Uso} & \textbf{Autenticación}\\\midrule
+\texttt{gh} & Ejecuciones, secretos y variables de GitHub, protección de rama & \texttt{gh auth login} del operador\\
+\texttt{az} + \texttt{containerapp} & Revisiones, imagen, réplicas y secretos de la Container App & \texttt{az login}; en CI, OIDC\\
+\texttt{supabase} & Aplicar SQL al proyecto enlazado mediante la Management API & \texttt{supabase login} + \texttt{supabase link}\\
+\texttt{vercel} (\texttt{pnpm dlx}) & Despliegue, promoción y reversión de la PWA & \texttt{VERCEL\_TOKEN}\\
+\texttt{docker} & Construcción local opcional de la imagen & ---\\
+\texttt{curl}, \texttt{jq}, \texttt{bash} & \emph{Smoke checks} (\ruta{.github/scripts/smoke.sh}) & ---\\
+Gestor de secretos local & Custodia de la clave de administración y de la contraseña del rol de base de datos & Sesión local del operador\\\bottomrule
+\end{tabularx}
+\end{table}
+
+% =====================================================================
+\section{Organización del código fuente}\label{sec:codigo}
+El repositorio es un monorepo con backend, pipelines de ML, frontend y datos versionados. La Tabla~\ref{tab:arbol} resume su estructura.
+
+{\small\begin{longtable}{@{}P{5.0cm} P{10.6cm}@{}}
+\caption{Estructura del repositorio.}\label{tab:arbol}\\\toprule
+\textbf{Ruta} & \textbf{Contenido}\\\midrule\endfirsthead
+\toprule\textbf{Ruta} & \textbf{Contenido}\\\midrule\endhead
+\bottomrule\endfoot
+\ruta{.github/workflows/} & \texttt{ci.yml}, \texttt{cd.yml}, \texttt{ct\_retrain.yml}, \texttt{monitoring.yml}\\
+\ruta{.github/scripts/} & \texttt{smoke.sh}, \texttt{test-smoke.sh}, \texttt{check-gate.sh}\\\midrule
+\ruta{backend/app/api/} & Routers FastAPI: \texttt{public}, \texttt{admin}, \texttt{ingest}, \texttt{telemetry} y \texttt{deps} (seguridad)\\
+\ruta{backend/app/connectors/} & Wikipedia, arXiv, CrossRef, DOAJ, ALICIA, LA Referencia y VuFind, con límite de tasa, caché y \emph{snapshot}\\
+\ruta{backend/app/db/} & \texttt{postgres.py} (TLS), \texttt{sqlite.py}, \texttt{registry\_sqlite.py} y esquemas SQL de PostgreSQL y SQLite\\
+\ruta{backend/app/ml/} & Ranking, clustering, anomalías (Isolation Forest), \emph{packer} (Q-Learning), rutas y métricas\\
+\ruta{backend/app/mlops/} & \texttt{feature\_store}, \texttt{gate} (\emph{champion--challenger}), \texttt{registry}, \texttt{stats}, \texttt{route\_artifact}\\
+\ruta{backend/app/services/} & Casos de uso: \texttt{search}, \texttt{pack}, \texttt{route}, \texttt{ct}, \texttt{telemetry}, \texttt{ingest}, \texttt{doc\_store}\\
+\ruta{backend/app/main.py} & Composición de la aplicación; \texttt{settings.py} carga la configuración con prefijo \texttt{QUIPU\_}\\
+\ruta{backend/certs/} & \texttt{supabase-prod-ca-2021.crt}, CA raíz pública fijada\\
+\ruta{backend/tests/} & Pruebas: \texttt{api}, \texttt{connectors}, \texttt{data}, \texttt{db}, \texttt{ml}, \texttt{mlops}, \texttt{pipelines} y \texttt{test\_architecture.py}\\
+\ruta{backend/Dockerfile} & Imagen multietapa \texttt{linux/amd64}; \texttt{pyproject.toml} y \texttt{uv.lock} fijan dependencias\\\midrule
+\ruta{ml_pipelines/} & \texttt{build\_feature\_store}, \texttt{build\_snapshots}, \texttt{train\_candidate}, \texttt{simulate\_batches}, \texttt{ct\_protocol}, \texttt{bootstrap\_champion}, \texttt{common}\\\midrule
+\ruta{frontend/src/} & \texttt{app} (layout, rutas, PWA), \texttt{api} (cliente tipado), \texttt{components}, \texttt{features/*}, \texttt{offline}\\
+\ruta{frontend/e2e/} & Playwright con API simulada\\
+\ruta{frontend/e2e-real/} & Playwright contra la API FastAPI real\\
+\ruta{frontend/vite.config.ts} & PWA (Workbox \texttt{autoUpdate}) y proxy \texttt{/api} en desarrollo\\\midrule
+\ruta{data/feature_store/} & Parquet, catálogo guiado, \texttt{manifest.json} (SHA-256) y auditorías de licencia\\
+\ruta{data/raw/} & Wikispeedia, SciFact, NanoSciDocs, MessIRve-PE\\
+\ruta{data/snapshots/} & \emph{Snapshot Fallback} por tema, idioma y fuente\\
+\ruta{data/README.md} & Fuentes, licencias y atribución\\\midrule
+\ruta{.dockerignore} & Contexto de imagen sin secretos ni estado local\\
+\end{longtable}}
+
+\subsection{Criterios de organización}
+\begin{itemize}
+\item \textbf{Arquitectura por capas en el backend.} \texttt{api/} solo traduce HTTP; \texttt{services/} orquesta los casos de uso; \texttt{ml/} y \texttt{mlops/} contienen modelos y gobierno; \texttt{db/} y \texttt{connectors/} son adaptadores de infraestructura. Las 9 pruebas de \ruta{backend/tests/test_architecture.py} verifican que \texttt{app.ml} y \texttt{app.mlops} no dependan de HTTP, de bases de datos ni de las capas externas.
+\item \textbf{Frontend organizado por funcionalidad.} \ruta{frontend/src/features/} agrupa cada pantalla (\texttt{search} para \emph{Explore}, \texttt{planner}, \texttt{library}, \texttt{reader}, \texttt{pending}, \texttt{settings}, \texttt{admin} y \texttt{shared} para la lógica común) con sus pruebas al lado; \ruta{frontend/src/offline/} concentra IndexedDB y la verificación de integridad.
+\item \textbf{Pipelines de ML fuera de la API.} \ruta{ml_pipelines/} reutiliza \texttt{backend/app}, pero se ejecuta como scripts por lotes desde \texttt{backend/} (\texttt{uv run python ../ml\_pipelines/<script>.py}); la API no entrena en producción.
+\item \textbf{Datos versionados con integridad.} \ruta{data/feature_store/manifest.json} registra el tamaño y el SHA-256 de cada archivo, y una prueba de calidad de datos lo verifica.
+\item \textbf{Archivos locales excluidos.} La documentación interna, las bitácoras de trabajo y las carpetas de herramientas de agentes están en \texttt{.gitignore}; el contexto de la imagen Docker también las excluye mediante \ruta{.dockerignore}.
+\end{itemize}
+
+\subsection{Pruebas automatizadas}
+El backend reúne \textbf{486 pruebas en 31 archivos} (\texttt{uv run pytest --collect-only}, 16 de diciembre de 2026). El frontend contiene 27 archivos de Vitest en \ruta{frontend/src/} y 7 especificaciones de Playwright: 6 en \ruta{frontend/e2e/} y 1 en \ruta{frontend/e2e-real/}. La Figura~\ref{fig:pruebas} muestra cómo se distribuyen las pruebas del backend.
+
+\begin{figure}[H]\centering
+\begin{tikzpicture}
+\begin{axis}[quipu,xbar,width=0.82\linewidth,height=5.6cm,xmin=0,xmax=155,bar width=9pt,
+  symbolic y coords={raiz,db,data,ml,connectors,mlops,pipelines,api},ytick=data,
+  yticklabels={\texttt{test\_architecture},\texttt{db},\texttt{data},\texttt{ml},\texttt{connectors},\texttt{mlops},\texttt{pipelines},\texttt{api}},
+  xlabel={Pruebas recolectadas por pytest},xmajorgrids,nodes near coords,
+  nodes near coords style={font=\sffamily\scriptsize\bfseries,color=Ink},enlarge y limits=0.09]
+\addplot[fill=Accent,draw=none] coordinates {(9,raiz) (19,db) (34,data) (41,ml) (42,connectors) (93,mlops) (117,pipelines) (131,api)};
+\end{axis}
+\end{tikzpicture}
+\caption{Distribución de las 486 pruebas del backend por carpeta de \ruta{backend/tests/}. Las pruebas de \texttt{pipelines} cubren los workflows, la imagen Docker y los scripts de verificación.}
+\label{fig:pruebas}
+\end{figure}
+
+% =====================================================================
+\section{Consideraciones de despliegue inicial}\label{sec:despliegue}
+El despliegue inicial se realizó una sola vez y en el orden de esta sección. Una reinstalación desde cero debe respetar el mismo orden, porque cada paso depende del anterior.
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\sffamily\scriptsize,
+  st/.style={draw=Accent,rounded corners=3pt,fill=white,thick,align=center,minimum height=13mm,text width=2.25cm,inner sep=3pt,text=Ink},
+  arr/.style={-{Stealth[length=2mm]},thick,color=Muted}]
+  \node[st,fill=TealBg] (s1) at (0,0) {\textbf{1. Base de datos}\\esquema + rol\\\texttt{quipu\_api}};
+  \node[st,right=4mm of s1] (s2) {\textbf{2. Imagen}\\GHCR\\\texttt{linux/amd64}};
+  \node[st,right=4mm of s2] (s3) {\textbf{3. Campeón}\\\texttt{bootstrap-}\\\texttt{route-v1}};
+  \node[st,right=4mm of s3] (s4) {\textbf{4. API}\\Container App\\por \emph{digest}};
+  \node[st,right=4mm of s4] (s5) {\textbf{5. PWA}\\Vercel\\\texttt{/api/*} rewrite};
+  \node[st,right=4mm of s5] (s6) {\textbf{6. GitHub}\\variables, secretos\\y OIDC};
+  \node[st,fill=Highlight,right=4mm of s6] (s7) {\textbf{7. Activación}\\\texttt{DEPLOY\_}\\\texttt{PRODUCTION}\\\texttt{=true}};
+  \foreach \a/\b in {s1/s2,s2/s3,s3/s4,s4/s5,s5/s6,s6/s7} \draw[arr] (\a) -- (\b);
+\end{tikzpicture}}
+\caption{Orden del despliegue inicial. Los pasos 1 a 6 se ejecutaron una vez; desde el paso 7, cada cambio en \texttt{main} se entrega de forma automática.}
+\label{fig:orden}
+\end{figure}
+
+\subsection{Base de datos (Supabase)}
+\begin{enumerate}
+\item Crear el proyecto Supabase \texttt{quipu} en la región \texttt{sa-east-1}.
+\item Aplicar el esquema a través de la Management API, sin necesidad de la contraseña del usuario \texttt{postgres}:
+\begin{codigo}
+\begin{Verbatim}
+supabase link --project-ref <project-ref>
+supabase db query --linked -f backend/app/db/schema_postgres.sql
+\end{Verbatim}
+\end{codigo}
+El script \ruta{backend/app/db/schema_postgres.sql} crea el esquema \texttt{quipu}, revoca permisos a \texttt{PUBLIC} y crea las tablas \texttt{model\_releases}, \texttt{decisions}, \texttt{packs}, \texttt{telemetry\_batches}, \texttt{telemetry\_events} y \texttt{admin\_audit\_log}. CI aplica exactamente el mismo archivo a un PostgreSQL desechable en cada ejecución, de modo que un error en el DDL aparece antes de llegar a producción.
+\item Crear el rol de la aplicación \texttt{quipu\_api} con mínimo privilegio:
+\begin{codigo}
+\begin{Verbatim}
+CREATE ROLE quipu_api LOGIN CONNECTION LIMIT 15 PASSWORD 'SCRAM-SHA-256$4096:<verificador>';
+GRANT USAGE ON SCHEMA quipu TO quipu_api;
+GRANT SELECT, INSERT, UPDATE ON ALL TABLES IN SCHEMA quipu TO quipu_api;
+GRANT USAGE ON ALL SEQUENCES IN SCHEMA quipu TO quipu_api;
+\end{Verbatim}
+\end{codigo}
+\end{enumerate}
+
+\begin{nota}[Por qué un rol dedicado]
+La API solo necesita leer, insertar y actualizar. Sin DDL, \texttt{DELETE} ni \texttt{TRUNCATE}, una vulnerabilidad en la API no puede borrar el registro de modelos ni la bitácora de auditoría; las operaciones prohibidas se probaron y fueron denegadas. El rol se creó con un verificador SCRAM-SHA-256 calculado en la máquina del operador: la contraseña en texto plano nunca salió de esa máquina ni pasó por la Management API.
+\end{nota}
+
+\textbf{Cadena de conexión.} La API se conecta mediante el \emph{pooler} de sesión de Supabase. La forma de la cadena, sin valores, es:
+\begin{codigo}
+\begin{Verbatim}
+postgresql://quipu_api.<project-ref>:<contraseña>@<host-del-pooler>:5432/postgres
+  ?sslmode=verify-full&sslrootcert=/srv/certs/supabase-prod-ca-2021.crt
+\end{Verbatim}
+\end{codigo}
+
+\textbf{TLS \texttt{verify-full} con una CA fijada.} \texttt{connect\_postgres} rechaza cualquier conexión PostgreSQL que no sea de \emph{loopback} si no usa \texttt{sslmode=verify-full} (\ruta{backend/app/db/postgres.py}). El \emph{pooler} de Supabase encadena a la CA privada \emph{Supabase Root 2021 CA}, que no figura en los almacenes de confianza del sistema. El certificado se descargó por HTTPS desde Supabase, se comprobó que su huella SHA-256 coincidía con la raíz que presenta el \emph{pooler} y se versionó en \ruta{backend/certs/supabase-prod-ca-2021.crt}. La imagen lo copia en \texttt{/srv/certs/} y la prueba \texttt{test\_bundled\_supabase\_root\_ca\_matches\_the\_pinned\_fingerprint} (\ruta{backend/tests/pipelines/test_dockerfile.py}) falla si alguien lo reemplaza.
+
+\subsection{Imagen del backend (GHCR)}
+La imagen se construye con el contexto en la \textbf{raíz del repositorio}, porque necesita \texttt{data/} junto a \texttt{backend/}:
+\begin{codigo}
+\begin{Verbatim}
+docker build --platform linux/amd64 -f backend/Dockerfile -t ghcr.io/forless01/quipu-backend .
+\end{Verbatim}
+\end{codigo}
+La etapa final de \ruta{backend/Dockerfile} contiene el entorno virtual, \texttt{backend/app}, \texttt{data/feature\_store}, \texttt{data/raw/wikispeedia}, \texttt{data/snapshots} y la CA de Supabase. No incluye pruebas, documentación, cachés, \texttt{.env} ni claves. Se ejecuta con un usuario sin privilegios, expone el puerto 8000 y define un \texttt{HEALTHCHECK} sobre \texttt{/api/health}. Las variables fijadas en la imagen son \texttt{QUIPU\_ENV=prod}, \texttt{QUIPU\_DATA\_DIR=/srv/data} y \texttt{QUIPU\_DB\_PATH=/srv/var/quipu.sqlite3}; los secretos se inyectan en tiempo de ejecución y nunca forman parte de la imagen.
+
+En producción, la imagen la publica el job \texttt{publish-image} de \emph{Production delivery}, etiquetada con el SHA del commit; el despliegue la referencia por su \emph{digest} inmutable.
+
+\subsection{Primer campeón del modelo}
+\ruta{ml_pipelines/bootstrap_champion.py} opera en dos modos:
+\begin{itemize}
+\item \textbf{Preparar} (sin \texttt{--register}): entrena el modelo de rutas solo con la partición de entrenamiento y escribe \texttt{route\_model.json} y \texttt{metadata.json} (SHA-256, versión de catálogo, huella del Feature Store y métricas). Lo ejecuta el job \texttt{publish-image}, que sube el resultado como artefacto \texttt{initial-champion-<sha>}.
+\item \textbf{Registrar} (\texttt{--register}): vuelve a verificar el artefacto exacto (SHA-256 y métricas recalculadas) y lo registra como release activo del entorno. Nunca reentrena en la máquina del operador y se niega si el entorno ya tiene otro release activo.
+\end{itemize}
+El campeón inicial \texttt{bootstrap-route-v1} se registró en el entorno \texttt{prod} con el artefacto exacto de la ejecución \run{49842749000} (aciertos top-5 de ruta: 4\,854 de 7\,549):
+\begin{codigo}
+\begin{Verbatim}
+cd backend
+QUIPU_ENV=prod QUIPU_DATABASE_URL=<DSN de quipu_api> \
+  uv run --frozen python ../ml_pipelines/bootstrap_champion.py --register --artifacts <carpeta>
+\end{Verbatim}
+\end{codigo}
+
+\subsection{API (Azure Container Apps)}
+\begin{table}[H]\centering\small
+\caption{Configuración vigente de la Container App \texttt{quipu-api}.}\label{tab:aca}
+\begin{tabularx}{\linewidth}{@{}P{4.6cm} Y@{}}\toprule
+\textbf{Parámetro} & \textbf{Valor}\\\midrule
+Grupo de recursos / entorno / región & \texttt{rg-quipu} / \texttt{quipu-env} / \texttt{eastus}\\
+Recursos & 0,5 vCPU, 1 GiB\\
+Réplicas & \texttt{minReplicas: 0}, \texttt{maxReplicas: 1}\\
+Modo de revisiones & \texttt{Single}\\
+Imagen & \texttt{ghcr.io/forless01/quipu-backend@sha256:<digest>}\\
+Ingreso & Externo, puerto 8000\\
+Secretos de la aplicación & \texttt{database-url}, \texttt{admin-key}\\
+Variables & \texttt{QUIPU\_DATABASE\_URL} $\to$ \texttt{secretref:database-url}; \texttt{QUIPU\_ADMIN\_KEY} $\to$ \texttt{secretref:admin-key}; \texttt{QUIPU\_ENV=prod}\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Comando de referencia equivalente a esa configuración (los valores entre \texttt{<>} los custodia el operador):
+\begin{codigo}
+\begin{Verbatim}
+az containerapp create -n quipu-api -g rg-quipu --environment quipu-env \
+  --image ghcr.io/forless01/quipu-backend@sha256:<digest> \
+  --cpu 0.5 --memory 1.0Gi --min-replicas 0 --max-replicas 1 \
+  --ingress external --target-port 8000 --revisions-mode single \
+  --secrets database-url=<DSN> admin-key=<clave> \
+  --env-vars QUIPU_ENV=prod QUIPU_DATABASE_URL=secretref:database-url \
+    QUIPU_ADMIN_KEY=secretref:admin-key
+\end{Verbatim}
+\end{codigo}
+El paso \emph{Require a stable API with production database credentials} de \ruta{.github/workflows/cd.yml} comprueba esta forma (revisión única, revisión lista, un solo contenedor y \texttt{QUIPU\_DATABASE\_URL} como \texttt{secretRef}) antes de cada despliegue; si alguien la altera, la entrega se detiene.
+
+\begin{aviso}[Escala a cero]
+Mantener \texttt{minReplicas: 0} conserva el consumo dentro de la concesión gratuita de Azure for Students. El costo es el arranque en frío, medido en $\approx$14,5\,s. Para la exposición se sube \texttt{minReplicas} a 1 (sección~\ref{sec:runbook-expo}).
+\end{aviso}
+
+\subsection{PWA (Vercel)}
+El primer despliegue fue manual; los siguientes los realiza \texttt{cd.yml}. La PWA se construye como salida estática de Vercel (Build Output API v3) con tres rutas: \texttt{/api/(.*)} hacia la API, los archivos del sistema y, por último, \texttt{index.html} para el enrutado del cliente. El dominio de producción es \texttt{quipu-rouge.vercel.app}; el nombre \texttt{quipu.vercel.app} pertenece a otra cuenta.
+
+\subsection{Configuración de GitHub}
+\begin{table}[H]\centering\small
+\caption{Variables y secretos de GitHub, solo por nombre.}\label{tab:secretos}
+\begin{tabularx}{\linewidth}{@{}P{5.8cm} P{1.5cm} P{2.2cm} Y@{}}\toprule
+\textbf{Nombre} & \textbf{Tipo} & \textbf{Ámbito} & \textbf{Uso}\\\midrule
+\texttt{DEPLOY\_PRODUCTION} & variable & repositorio & Interruptor de entrega y monitoreo (\texttt{true})\\
+\texttt{API\_URL} & variable & repositorio & Origen HTTPS de la API para \emph{smoke checks} y \emph{rewrite}\\
+\texttt{WEB\_URL} & variable & repositorio & Origen HTTPS de la PWA\\
+\texttt{AZURE\_CLIENT\_ID}\newline\texttt{AZURE\_TENANT\_ID}\newline\texttt{AZURE\_SUBSCRIPTION\_ID} & variables & entorno \texttt{production} & \texttt{azure/login} por OIDC\\
+\texttt{AZURE\_CONTAINER\_APP}\newline\texttt{AZURE\_RESOURCE\_GROUP} & variables & entorno \texttt{production} & Destino del despliegue\\
+\texttt{VERCEL\_ORG\_ID}\newline\texttt{VERCEL\_PROJECT\_ID} & variables & entorno \texttt{production} & Proyecto Vercel\\
+\texttt{VERCEL\_TOKEN} & secreto & entorno \texttt{production} & CLI de Vercel; se crea en el panel de Vercel\\
+\texttt{VERCEL\_AUTOMATION\_BYPASS\_SECRET} & secreto & entorno \texttt{production} & Cabecera \texttt{x-vercel-protection-bypass} para verificar despliegues protegidos\\\bottomrule
+\end{tabularx}
+\end{table}
+
+Decisiones no evidentes:
+\begin{itemize}
+\item \textbf{\texttt{DEPLOY\_PRODUCTION}, \texttt{API\_URL} y \texttt{WEB\_URL} son variables de repositorio, no de entorno.} La condición \texttt{if:} de un job se evalúa antes de que el job entre en su entorno; una variable del entorno \texttt{production} sería invisible en ese punto y el job quedaría siempre omitido. \texttt{monitoring.yml} no usa entorno y también las necesita.
+\item \textbf{Azure sin secreto de cliente (OIDC).} El registro de aplicación tiene credenciales federadas limitadas al entorno \texttt{production}, y su asignación de rol se limita al grupo \texttt{rg-quipu}. GitHub emite el \emph{subject} con los identificadores numéricos inmutables del propietario y del repositorio (\texttt{repo:ForLess01@<id>/quipu@<id>:environment:production}); fue necesario añadir una credencial federada con ese \emph{subject} exacto. Sin ella, \texttt{azure/login} falla con \texttt{AADSTS700213} (sección~\ref{sec:problemas}).
+\item \textbf{Protección de \texttt{main}.} Se exigen los checks \texttt{backend-tests} y \texttt{frontend-and-offline-e2e}.
+\item \textbf{Secretos fuera de GitHub.} La contraseña del rol \texttt{quipu\_api} y la clave de administración los custodia el operador en su gestor de secretos local; las copias de trabajo son los secretos \texttt{database-url} y \texttt{admin-key} de la Container App.
+\end{itemize}
+
+\subsection{Activación de la entrega automática}
+Con todo lo anterior en su lugar se fijó \texttt{DEPLOY\_PRODUCTION=true}. La primera entrega automática (\run{49847609673}) falló en \texttt{azure/login} por el \emph{subject} OIDC; tras añadir la credencial federada se reejecutó y terminó en verde.
+
+% =====================================================================
+\section{Flujos de mantenimiento e integración continua}\label{sec:flujos}
+Cuatro workflows de GitHub Actions automatizan el ciclo de vida completo. La Tabla~\ref{tab:workflows} los resume y la Figura~\ref{fig:pipeline} muestra cómo se encadenan.
+
+\begin{table}[H]\centering\small
+\caption{Workflows de GitHub Actions.}\label{tab:workflows}
+\begin{tabularx}{\linewidth}{@{}P{2.9cm} P{2.8cm} P{4.1cm} Y@{}}\toprule
+\textbf{Workflow} & \textbf{Archivo} & \textbf{Disparadores} & \textbf{Propósito}\\\midrule
+CI & \texttt{ci.yml} & \texttt{push} y \texttt{pull\_request} en cualquier rama & Estilo, DDL real, pruebas del backend, tipado, build y E2E offline\\
+Production delivery & \texttt{cd.yml} & \texttt{workflow\_run} de CI en \texttt{main}; \texttt{workflow\_dispatch} & Imagen por \emph{digest}, despliegue verificado y reversión automática\\
+Demo challenger evaluation & \texttt{ct\_retrain.yml} & Semanal (\texttt{17 5 * * 1}); \texttt{workflow\_dispatch} & Entrenamiento continuo con compuerta \emph{champion--challenger} en \texttt{demo}\\
+Production monitoring & \texttt{monitoring.yml} & Cada 6\,h (\texttt{23 */6 * * *}); \texttt{workflow\_dispatch} & Despertar la API y \emph{smoke check} de 3\,s\\\bottomrule
+\end{tabularx}
+\end{table}
+
+\begin{figure}[H]\centering
+\resizebox{\linewidth}{!}{\begin{tikzpicture}[font=\sffamily\scriptsize,
+  st/.style={draw=Accent,rounded corners=3pt,fill=white,thick,align=center,minimum height=13mm,text width=2.3cm,inner sep=2.5pt,execute at begin node={\hyphenpenalty=10000\exhyphenpenalty=10000},text=Ink},
+  ok/.style={st,draw=Teal,fill=TealBg},
+  bad/.style={st,draw=AlertFg,fill=AlertBg},
+  trig/.style={st,draw=Ink!55,fill=Surface},
+  arr/.style={-{Stealth[length=2mm]},thick,color=Muted},
+  farr/.style={-{Stealth[length=2mm]},thick,dashed,color=AlertFg},
+  lane/.style={font=\sffamily\footnotesize\bfseries,anchor=west},
+  lbl/.style={font=\sffamily\tiny,text=AlertFg,inner sep=1pt}]
+
+  % --- Lane A: CI / CD ---
+  \node[lane,text=Accent] (la) at (-0.15,1.25) {A. Integración y entrega continua (CI $\to$ CD)};
+  \node[trig] (a1) at (1.15,0) {\textbf{CI} (\texttt{push})\\\texttt{backend-tests}\\\texttt{frontend-and-}\\\texttt{offline-e2e}};
+  \node[st,right=4mm of a1] (a2) {\textbf{Compuerta}\\SHA = punta de \texttt{main}\\y 2 checks verdes};
+  \node[st,right=4mm of a2] (a3) {\textbf{publish-image}\\campeón verificado\\GHCR \texttt{:sha}};
+  \node[st,right=4mm of a3] (a4) {\textbf{API}\\forma estable\\update por \emph{digest}};
+  \node[st,right=4mm of a4] (a5) {\textbf{PWA staged}\\\texttt{--skip-domain}\\+ smoke con \emph{bypass}};
+  \node[ok,right=4mm of a5] (a6) {\textbf{Promote}\\+ smoke de\\dominios públicos};
+  \node[bad,below=7mm of a5] (rb) {\textbf{Reversión}\\\texttt{vercel rollback}\\+ imagen anterior};
+  \foreach \a/\b in {a1/a2,a2/a3,a3/a4,a4/a5,a5/a6} \draw[arr] (\a) -- (\b);
+  \draw[farr] (a4.south) |- node[lbl,pos=0.75,above]{falla} (rb.west);
+  \draw[farr] (a5) -- node[lbl,right]{falla} (rb);
+  \draw[farr] (a6.south) |- node[lbl,pos=0.75,above]{falla} (rb.east);
+
+  % --- Lane B: CT ---
+  \node[lane,text=Teal] (lb) at (-0.15,-3.75) {B. Entrenamiento continuo (\emph{Demo challenger evaluation})};
+  \node[trig] (b0) at (1.15,-5.0) {\textbf{Lunes 05:17 UTC}\\o manual\\\texttt{clean} / \texttt{poisoned}};
+  \node[st,right=4mm of b0] (b1) {\textbf{Feature Store}\\verificación\\SHA-256};
+  \node[st,right=4mm of b1] (b2) {\textbf{Challenger}\\registro SQLite\\aislado \texttt{demo}};
+  \node[st,right=4mm of b2] (b3) {\textbf{Compuerta}\\8 filtros\\\texttt{gate.py}};
+  \node[st,right=4mm of b3] (b4) {\textbf{check-gate.sh}\\veredicto registrado\\y campeón intacto};
+  \node[ok,right=4mm of b4] (b5) {\textbf{Artefacto}\\evidencia\\14 días};
+  \foreach \a/\b in {b0/b1,b1/b2,b2/b3,b3/b4,b4/b5} \draw[arr] (\a) -- (\b);
+
+  % --- Lane C: Monitoring ---
+  \node[lane,text=WarmFg] (lc) at (-0.15,-7.05) {C. Monitoreo de producción};
+  \node[trig] (c0) at (1.15,-8.3) {\textbf{Cada 6\,h}\\o manual};
+  \node[st,right=4mm of c0] (c1) {\textbf{Despertar API}\\hasta 60\,s\\y 3 reintentos};
+  \node[st,right=4mm of c1] (c2) {\textbf{smoke.sh}\\HTTP 200 en $<$3\,s\\release coherente};
+  \node[ok,right=4mm of c2] (c3) {\textbf{Verde}\\\texttt{SELECT 1} mantiene\\activa la base};
+  \node[bad,right=4mm of c3] (c4) {\textbf{Rojo}\\anotación\\\texttt{::error::}};
+  \foreach \a/\b in {c0/c1,c1/c2,c2/c3} \draw[arr] (\a) -- (\b);
+  \draw[farr] (c2.south) -- ++(0,-3.5mm) -| node[lbl,pos=0.25,below]{falla} (c4.south);
+
+  \begin{scope}[on background layer]
+    \node[draw=Accent!30,fill=Surface,rounded corners=4pt,inner sep=5pt,fit=(la)(a1)(a6)(rb)] {};
+    \node[draw=Teal!35,fill=Surface,rounded corners=4pt,inner sep=5pt,fit=(lb)(b0)(b5)] {};
+    \node[draw=WarmFg!35,fill=Surface,rounded corners=4pt,inner sep=5pt,fit={(lc)(c0)(c4)(c4 -| b5.east)([yshift=-6mm]c2.south)}] {};
+  \end{scope}
+\end{tikzpicture}}
+\caption{Flujos automatizados. A: un commit en \texttt{main} con CI verde se publica, se despliega en modo \emph{staged}, se verifica y solo entonces recibe tráfico; cualquier verificación fallida revierte la PWA y la imagen de la API. B: el entrenamiento continuo evalúa un \emph{challenger} en un registro aislado sin tocar producción. C: el monitoreo verifica coherencia y latencia cada seis horas.}
+\label{fig:pipeline}
+\end{figure}
+
+\subsection{Flujo de entrega de un cambio}
+\begin{enumerate}
+\item El trabajo se realiza en una rama; el \texttt{git push} de la rama dispara \emph{CI}.
+\item Con CI verde en ese SHA, se hace \emph{fast-forward} de \texttt{main} a ese commit; la protección de rama exige los dos checks.
+\item El push a \texttt{main} dispara de nuevo \emph{CI} sobre el mismo SHA. Por eso la evidencia muestra dos ejecuciones de CI por commit.
+\item Cuando \emph{CI} termina con éxito en \texttt{main}, el evento \texttt{workflow\_run} dispara \emph{Production delivery}.
+\end{enumerate}
+
+\subsection{CI (\texttt{ci.yml})}
+\begin{table}[H]\centering\small
+\caption{Jobs del workflow de integración continua.}\label{tab:ci}
+\begin{tabularx}{\linewidth}{@{}P{3.4cm} Y P{4.6cm}@{}}\toprule
+\textbf{Job} & \textbf{Pasos} & \textbf{Qué garantiza}\\\midrule
+\texttt{backend-tests} (\texttt{ubuntu-24.04}, servicio \texttt{postgres:16}) & \texttt{uv sync --frozen}; \texttt{ruff check}; \emph{Apply the production schema to the disposable test database}; \texttt{pytest tests} con \texttt{QUIPU\_TEST\_POSTGRES\_URL} & Estilo, el DDL real de producción y las 486 pruebas del backend, incluida la paridad con PostgreSQL\\
+\ruta{frontend-and-offline-e2e} (\texttt{ubuntu-24.04}) & \texttt{tsc --noEmit}; \texttt{vitest run}; \texttt{pnpm build}; \emph{Exercise rollout checks against the built PWA and offline API fixtures}; Playwright con API simulada; Playwright contra FastAPI real & Tipado, pruebas unitarias, build de producción, la lógica de \texttt{smoke.sh} y los escenarios E2E offline\\\bottomrule
+\end{tabularx}
+\end{table}
+\ruta{.github/scripts/test-smoke.sh} sustituye únicamente \texttt{curl} y comprueba que \texttt{smoke.sh} rechace una base de datos caída, una latencia de 3\,s, una respuesta HTTP 503, un release distinto entre API y PWA y la ausencia de la cabecera de \emph{bypass} cuando se espera. También comprueba que esa cabecera nunca llegue al origen de la API.
+
+\subsection{Production delivery (\texttt{cd.yml})}
+Se dispara con \texttt{workflow\_run} de \emph{CI} en \texttt{main} (tipo \texttt{completed}) y con \texttt{workflow\_dispatch}. La política de \texttt{concurrency} con \texttt{cancel-in-progress: false} impide dos entregas simultáneas.
+
+\textbf{Job \texttt{publish-image}.} Corre si el CI terminó con éxito, fue un \texttt{push} del propio repositorio y \texttt{DEPLOY\_PRODUCTION == 'true'}, o bien por \texttt{workflow\_dispatch} desde \texttt{main}:
+\begin{enumerate}
+\item \emph{Require a current main commit with both CI checks green}: el SHA debe ser la punta actual de \texttt{main} y tener ambos checks en \texttt{success}.
+\item \emph{Prepare the verified initial model for the image}: ejecuta \texttt{bootstrap\_champion.py} en modo preparar y sube el artefacto \texttt{initial-champion-<sha>}.
+\item Construye y publica \texttt{ghcr.io/forless01/quipu-backend:<sha>} (\texttt{linux/amd64}) y expone su \emph{digest}.
+\end{enumerate}
+
+\textbf{Job \texttt{deploy}.} Usa el entorno \texttt{production} con permiso \texttt{id-token: write} y solo corre con \texttt{workflow\_run} y \texttt{DEPLOY\_PRODUCTION == 'true'}. Un \texttt{workflow\_dispatch} publica la imagen pero no despliega; así se generó el artefacto del primer campeón en \run{49842749000}.
+
+{\small\begin{longtable}{@{}P{6.0cm} P{9.6cm}@{}}
+\caption{Pasos del job \texttt{deploy}.}\label{tab:deploy}\\\toprule
+\textbf{Paso} & \textbf{Función}\\\midrule\endfirsthead
+\toprule\textbf{Paso} & \textbf{Función}\\\midrule\endhead
+\bottomrule\endfoot
+\emph{Reject superseded commits and missing production settings} & Aborta si \texttt{main} avanzó o falta alguna variable; valida que \texttt{API\_URL} y \texttt{WEB\_URL} sean orígenes HTTPS\\
+\emph{Prepare a static PWA with same-origin API routing} & \texttt{pnpm build} con \texttt{VITE\_QUIPU\_ENV=prod} y \texttt{config.json} con el \emph{rewrite} \texttt{/api/*}\\
+\texttt{azure/login@v2} & Autenticación OIDC\\
+\emph{Require a stable API with production database credentials} & Verifica la forma de la Container App y guarda la imagen actual para una posible reversión\\
+\emph{Update the provisioned API by immutable digest} & \texttt{az containerapp update --image <imagen>@<digest>}; verifica la imagen de la revisión nueva y espera hasta 300\,s a que esté lista\\
+\emph{Stage the PWA and verify it before assigning production traffic} & \texttt{vercel deploy --prebuilt --prod --skip-domain}, \texttt{smoke.sh} contra la URL \emph{staged} con la cabecera de \emph{bypass} y \texttt{vercel promote}\\
+\emph{Verify the public domains} & \texttt{smoke.sh} contra los dominios públicos\\
+\emph{Restore previous PWA if the public smoke check fails} & \texttt{vercel rollback} si la promoción ya ocurrió\\
+\emph{Restore previous API image on failure} & \texttt{az containerapp update --image <imagen anterior>}\\
+\end{longtable}}
+
+\textbf{Qué verifica \texttt{smoke.sh}.} Con un límite de 3\,s por petición y HTTP 200 obligatorio, comprueba \texttt{/api/health} (\texttt{status ok}, \texttt{db\_ok true}, release y catálogo no vacíos), \texttt{index.html} con enlace al manifiesto, un \texttt{manifest.webmanifest} válido y \texttt{/api/manifest/latest} \textbf{a través de la PWA}, cuyo release y catálogo deben coincidir con los de la API. Esta última comprobación detecta una PWA que apunte a otra versión del backend.
+
+\subsection{Entrenamiento continuo (\texttt{ct\_retrain.yml})}\label{sec:ct}
+\emph{Demo challenger evaluation} se dispara cada lunes a las 05:17 UTC y con \texttt{workflow\_dispatch}, cuya entrada \texttt{batch\_type} admite \texttt{clean} o \texttt{poisoned}:
+\begin{enumerate}
+\item \emph{Verify feature store and train in an isolated demo registry}: \texttt{build\_feature\_store.py} verifica el Feature Store y \texttt{train\_candidate.py} entrena un \emph{challenger} en un registro SQLite temporal del entorno \texttt{demo}.
+\item \emph{Verify the recorded verdict and unchanged champion}: \ruta{.github/scripts/check-gate.sh} lee el \textbf{registro real}, no solo el informe, y exige integridad del 100\,\%, que el campeón activo no haya cambiado, que el veredicto registrado coincida con el del informe, \texttt{REJECT} para el lote envenenado y \texttt{WAIT} o \texttt{PROPOSE\_PILOT} para el limpio.
+\item Sube la evidencia como artefacto \texttt{demo-<batch>-<run\_id>-<attempt>}, con retención de 14 días.
+\end{enumerate}
+
+\begin{nota}[Aislamiento de producción]
+Este workflow no toca producción. Los lotes simulados solo se admiten en \texttt{demo}: \ruta{backend/app/services/ct.py} lanza \texttt{SimulatedBatchForbiddenError} en cualquier otro entorno y \texttt{POST /api/admin/ct/run} responde 403. Un cambio de campeón en producción exige una acción auditada en \texttt{/api/admin/rollout}.
+\end{nota}
+
+La compuerta \emph{champion--challenger} (\ruta{backend/app/mlops/gate.py}) aplica el primer filtro que corresponda, en el orden de la Tabla~\ref{tab:gate}.
+
+\begin{table}[H]\centering\small
+\caption{Filtros de la compuerta \emph{champion--challenger}. Las diferencias se expresan en puntos porcentuales (pp).}\label{tab:gate}
+\begin{tabularx}{\linewidth}{@{}r P{4.2cm} Y P{2.9cm}@{}}\toprule
+\textbf{\#} & \textbf{Filtro} & \textbf{Condición} & \textbf{Veredicto}\\\midrule
+1 & Integridad y evidencia & Integridad $<$ 100\,\% o evidencia incompleta & \textcolor{AlertFg}{\texttt{BLOCK}}\\
+2 & Cuarentena (Isolation Forest) & Fracción contaminada $>$ 0,25, ROC-AUC $<$ 0,98, recall de ataques $<$ 0,95 o FP humanos $>$ 0,02 & \textcolor{AlertFg}{\texttt{REJECT}}\\
+3 & Tamaño muestral & $N <$ 500 & \textcolor{WarmFg}{\texttt{WAIT}}\\
+4 & Peor cuartil temporal & $\Delta <$ $-$2,0 pp & \textcolor{AlertFg}{\texttt{REJECT}}\\
+5 & Desperdicio de almacenamiento offline & $\Delta >$ +1,0 pp & \textcolor{AlertFg}{\texttt{REJECT}}\\
+6 & Regresión global top-5 & $\Delta <$ 0 & \textcolor{AlertFg}{\texttt{REJECT}}\\
+7 & Evidencia estadística & $\Delta$ top-5 $<$ +1,0 pp, límite inferior del IC95 del \emph{bootstrap} pareado $\le$ 0 o McNemar $p \ge$ 0,05 & \textcolor{WarmFg}{\texttt{WAIT}}\\
+8 & Todo aprobado & --- & \textcolor{Teal}{\texttt{PROPOSE\_PILOT}}\\\bottomrule
+\end{tabularx}
+\end{table}
+El máximo automático es \texttt{PROPOSE\_PILOT}; \texttt{PROMOTE} solo se alcanza con una operación autorizada y auditada. Como umbral adicional de calidad del ranking se exige \texttt{SciFact NDCG@5 >= 0.55}.
+
+\subsection{Monitoreo de producción (\texttt{monitoring.yml})}
+\emph{Production monitoring} se ejecuta cada 6 horas y con \texttt{workflow\_dispatch}, solo si \texttt{DEPLOY\_PRODUCTION == 'true'}:
+\begin{enumerate}
+\item \emph{Wake the scale-to-zero API}: hasta 3 reintentos con un margen de 60\,s contra \texttt{/api/health} (commit \sha{44dbcc8}). Sin este paso, el arranque en frío superaría siempre el presupuesto de 3\,s.
+\item \emph{Check API, PWA and release consistency under three seconds}: ejecuta \texttt{smoke.sh} contra los dominios públicos.
+\item Si falla, emite una anotación \texttt{::error::} en la ejecución.
+\end{enumerate}
+Como efecto secundario útil, cada ejecución hace \texttt{SELECT 1} en Supabase a través de \texttt{/api/health}, lo que mantiene la base activa frente a la pausa por 7 días de inactividad del plan gratuito.
+
+% =====================================================================
+\section{Pruebas de funcionamiento del mantenimiento e integración continua}\label{sec:evidencia}
+Todas las ejecuciones de la Tabla~\ref{tab:evidencia} corresponden al 16 de diciembre de 2026 y pueden consultarse en \url{https://github.com/ForLess01/quipu/actions}. Cada identificador es un enlace a la ejecución.
+
+{\small\begin{longtable}{@{}P{2.4cm} P{2.3cm} P{1.35cm} P{2.3cm} P{6.6cm}@{}}
+\caption{Ejecuciones de GitHub Actions que evidencian el funcionamiento de los flujos.}\label{tab:evidencia}\\\toprule
+\textbf{Workflow} & \textbf{Ejecución} & \textbf{Commit} & \textbf{Resultado} & \textbf{Qué demuestra}\\\midrule\endfirsthead
+\toprule\textbf{Workflow} & \textbf{Ejecución} & \textbf{Commit} & \textbf{Resultado} & \textbf{Qué demuestra}\\\midrule\endhead
+\bottomrule\endfoot
+CI & \run{49824316504} & \sha{8b55014} & \fail & CI detiene un cambio defectuoso: una acción no resoluble en \emph{Set up job}\\
+CI & \run{49824525515} & \sha{8b10e02} & \ok & Corrección del caso anterior\\
+CI & \run{49842233937} & \sha{918465d} & \ok & Ambos jobs verdes con la CA de Supabase fijada\\
+Production delivery & \run{49842749000} & \sha{918465d} & \ok{} (\texttt{deploy} omitido) & \texttt{workflow\_dispatch}: imagen y artefacto del primer campeón, sin despliegue\\
+Production delivery & \run{49845212439} & \sha{ec4b39e} & \omitido & Interruptor \texttt{DEPLOY\_PRODUCTION} aún desactivado\\
+Production delivery & \run{49847609673} & \sha{44dbcc8} & intento 1: \fail; intento 2: \ok & Primera entrega automática; diagnóstico y corrección del \emph{subject} OIDC\\
+Production monitoring & \run{49848925316} & \sha{44dbcc8} & \ok & Despertar de la API y \emph{smoke check} de 3\,s\\
+CI & \run{49849465551}, \run{49849870800} & \sha{00d31cd} & \ok & Doble CI por SHA: primero la rama y luego \texttt{main}\\
+Production delivery & \run{49850231996} & \sha{00d31cd} & \ok & Entrega completa: todos los pasos verdes y pasos de reversión omitidos\\
+Demo challenger evaluation & \run{49853897443} & \sha{00d31cd} & \ok & Lote \texttt{clean}: veredicto \texttt{WAIT}, campeón \texttt{ct-champion-6568ffae} sin cambios\\
+Demo challenger evaluation & \run{49853918849} & \sha{00d31cd} & \ok & Lote \texttt{poisoned}: veredicto \texttt{REJECT}, campeón \texttt{ct-champion-6568ffae} sin cambios\\
+\end{longtable}}
+
+\textbf{Lectura de la evidencia.} Las ejecuciones cubren los cuatro comportamientos que un equipo de TI necesita confiar: (1)~CI bloquea un cambio defectuoso y acepta su corrección; (2)~la entrega no despliega mientras el interruptor está apagado y, una vez encendida, se recupera de un fallo de autenticación sin intervención sobre el código; (3)~una entrega completa recorre todos los pasos de verificación sin activar la reversión; y (4)~el entrenamiento continuo rechaza el lote envenenado y espera más evidencia con el lote limpio sin cambiar el campeón.
+
+\textbf{Entrenamiento continuo.} El lote limpio produjo \texttt{WAIT}: el número de aciertos top-5 pasó de 4\,854 a 4\,921 (+0,89 pp), por debajo de los +1,0 pp exigidos por el filtro~7. El lote envenenado produjo \texttt{REJECT}. En ambos casos \texttt{check-gate.sh} confirmó que el campeón activo \texttt{ct-champion-6568ffae} no cambió. Las evidencias (informe del Feature Store, reporte del candidato y registro SQLite aislado) quedan como artefactos de cada ejecución durante 14 días.
+
+% =====================================================================
+\section{Runbook de operación}\label{sec:runbook}
+Variables usadas en los comandos de esta sección:
+\begin{codigo}
+\begin{Verbatim}
+APP=quipu-api; GROUP=rg-quipu; IMAGE=ghcr.io/forless01/quipu-backend
+API_URL=https://quipu-api.ambitiousbay-38f6af96.eastus.azurecontainerapps.io
+WEB_URL=https://quipu-rouge.vercel.app
+\end{Verbatim}
+\end{codigo}
+
+\subsection{Desplegar un cambio}
+Seguir el flujo de la sección~\ref{sec:flujos}. No existe un despliegue manual de rutina: el despliegue es el resultado de un CI verde en \texttt{main}. Comprobación posterior:
+\begin{codigo}
+\begin{Verbatim}
+gh run list --repo ForLess01/quipu --workflow cd.yml --limit 3
+API_URL=$API_URL WEB_URL=$WEB_URL bash .github/scripts/smoke.sh
+\end{Verbatim}
+\end{codigo}
+
+\subsection{Revertir la imagen de la API}
+\texttt{cd.yml} revierte solo si la falla ocurre durante la entrega. Para revertir manualmente después:
+\begin{codigo}
+\begin{Verbatim}
+az containerapp revision list -n $APP -g $GROUP -o table
+az containerapp revision show -n $APP -g $GROUP --revision <revisión anterior> \
+  --query 'properties.template.containers[0].image' -o tsv
+az containerapp update -n $APP -g $GROUP --image "$IMAGE@sha256:<digest anterior>"
+API_URL=$API_URL WEB_URL=$WEB_URL bash .github/scripts/smoke.sh
+\end{Verbatim}
+\end{codigo}
+También debe revertirse el commit en \texttt{main} con \texttt{git revert} y el flujo normal; de lo contrario, la próxima entrega volverá a publicar la versión defectuosa.
+
+\subsection{Revertir la PWA}
+\begin{codigo}
+\begin{Verbatim}
+cd frontend
+pnpm dlx vercel rollback --yes --token "$VERCEL_TOKEN"            # despliegue anterior
+pnpm dlx vercel rollback <url-del-despliegue> --yes --token "$VERCEL_TOKEN"
+\end{Verbatim}
+\end{codigo}
+Tras un \emph{rollback}, Vercel deja de asignar automáticamente los dominios de producción a los despliegues nuevos. La siguiente entrega de \texttt{cd.yml} ejecuta \texttt{vercel promote} de forma explícita y restablece la asignación.
+
+\subsection{Revertir el modelo activo}
+Desde la consola \texttt{/admin} de la PWA o directamente con la API (la clave se lee del gestor de secretos del operador):
+\begin{codigo}
+\begin{Verbatim}
+curl -s -H "X-Admin-Key: $KEY" "$API_URL/api/admin/overview" \
+  | jq '.active_release.release_id, .rollback_target.release_id'
+curl -s -X POST -H "X-Admin-Key: $KEY" -H 'Content-Type: application/json' \
+  "$API_URL/api/admin/rollback" -d '{"target_release_id":"<release anterior>",
+  "expected_active_release":"<release activo>","reason":"<motivo>"}'
+\end{Verbatim}
+\end{codigo}
+\texttt{expected\_active\_release} evita revertir sobre un estado que otro operador ya cambió (responde 409 \texttt{active\_release\_conflict}); un destino no elegible responde 409 \texttt{release\_not\_eligible}. Cada transición queda registrada en \texttt{admin\_audit\_log}. Hoy solo existe \texttt{bootstrap-route-v1}, por lo que todavía no hay destino de reversión.
+
+\subsection{Rotar secretos}
+{\small\begin{longtable}{@{}P{3.6cm} P{12.0cm}@{}}
+\caption{Procedimientos de rotación.}\label{tab:rotacion}\\\toprule
+\textbf{Secreto} & \textbf{Procedimiento}\\\midrule\endfirsthead
+\toprule\textbf{Secreto} & \textbf{Procedimiento}\\\midrule\endhead
+\bottomrule\endfoot
+Clave de administración & Generar una nueva y guardarla en el gestor de secretos; \texttt{az containerapp secret set -n \$APP -g \$GROUP --secrets admin-key=<nueva>}; reiniciar la revisión activa con \texttt{az containerapp revision restart}, porque los secretos no se recargan en revisiones en ejecución; comprobar 401, 403 y 200 en \texttt{/api/admin/overview}.\\
+Contraseña de \texttt{quipu\_api} & Calcular localmente un verificador SCRAM-SHA-256 nuevo; aplicar \texttt{ALTER ROLE quipu\_api PASSWORD '<verificador>';} con \texttt{supabase db query --linked}; actualizar el gestor de secretos y el secreto \texttt{database-url}; reiniciar la revisión y comprobar \texttt{db\_ok: true}. Entre el \texttt{ALTER ROLE} y el reinicio la API no puede abrir conexiones nuevas: hacerlo en una ventana de poco tráfico.\\
+\texttt{VERCEL\_TOKEN} & Crear un token nuevo en el panel de Vercel; \texttt{gh secret set VERCEL\_TOKEN --env production --repo ForLess01/quipu}; revocar el anterior.\\
+\texttt{VERCEL\_AUTOMATION\_ BYPASS\_SECRET} & Regenerarlo con la API de Vercel (\texttt{PATCH /v1/projects/\{id\}/protection-bypass}) y actualizarlo con \texttt{gh secret set ... --env production}.\\
+Azure & No hay secreto que rotar (OIDC). Revisar periódicamente las credenciales federadas del registro de aplicación y su rol limitado a \texttt{rg-quipu}.\\
+\end{longtable}}
+Nunca deben pegarse valores secretos en issues, commits, logs ni conversaciones.
+
+\subsection{Exposición: \texttt{minReplicas: 1} y regreso a cero}\label{sec:runbook-expo}
+\begin{codigo}
+\begin{Verbatim}
+# Antes de la exposición
+az containerapp update -n $APP -g $GROUP --min-replicas 1
+curl -s "$API_URL/api/health" | jq .      # réplica lista y db_ok true
+# Al terminar
+az containerapp update -n $APP -g $GROUP --min-replicas 0
+az containerapp show -n $APP -g $GROUP --query 'properties.template.scale' -o json
+\end{Verbatim}
+\end{codigo}
+Una réplica permanente consume la concesión gratuita de forma continua; debe volverse a cero el mismo día.
+
+\subsection{Ejecutar flujos a demanda}
+\begin{codigo}
+\begin{Verbatim}
+gh workflow run ct_retrain.yml --repo ForLess01/quipu -f batch_type=clean
+gh workflow run ct_retrain.yml --repo ForLess01/quipu -f batch_type=poisoned
+gh workflow run monitoring.yml --repo ForLess01/quipu
+\end{Verbatim}
+\end{codigo}
+
+% =====================================================================
+\section{Problemas conocidos y diagnóstico}\label{sec:problemas}
+{\small\begin{longtable}{@{}P{4.3cm} P{4.6cm} P{6.7cm}@{}}
+\caption{Síntomas conocidos, causa y acción recomendada.}\label{tab:problemas}\\\toprule
+\textbf{Síntoma} & \textbf{Causa} & \textbf{Acción}\\\midrule\endfirsthead
+\toprule\textbf{Síntoma} & \textbf{Causa} & \textbf{Acción}\\\midrule\endhead
+\bottomrule\endfoot
+La primera petición tarda $\approx$15\,s o el \emph{smoke} falla por latencia & Escala a cero & Normal en frío. El monitoreo despierta la API antes de medir; para demostraciones, usar la sección~\ref{sec:runbook-expo}. La estimación de diseño era de 1--3\,s; la medición real es $\approx$14,5\,s.\\
+\texttt{azure/login} falla con \texttt{AADSTS700213} & El \emph{subject} OIDC no coincide con ninguna credencial federada & Confirmar que existe la credencial con el \emph{subject} que usa identificadores numéricos de propietario y repositorio; el formato con nombres legibles ya no basta.\\
+Los jobs de \emph{Production delivery} aparecen como \texttt{skipped} & \texttt{DEPLOY\_PRODUCTION} no es \texttt{true}, el CI no fue un \texttt{push} exitoso o la variable se definió en el entorno y no en el repositorio & Verificar con \texttt{gh variable list --repo ForLess01/quipu}.\\
+El \emph{smoke} del despliegue \emph{staged} devuelve 302 & Vercel Deployment Protection & \texttt{smoke.sh} envía \texttt{x-vercel-protection-bypass} solo al origen web (commit \sha{ec4b39e}); revisar el secreto \texttt{VERCEL\_AUTOMATION\_BYPASS\_SECRET}.\\
+Falla \emph{Reject superseded commits\ldots} & \texttt{main} avanzó mientras corría el CI & Comportamiento esperado: la entrega del commit nuevo reemplaza a esta.\\
+Falla \emph{Require a stable API\ldots} & Alguien cambió la Container App (modo de revisiones, secreto de BD, revisión no lista) & Restaurar la configuración de la Tabla~\ref{tab:aca}.\\
+La API arranca con \emph{Verified TLS is required for non-loopback PostgreSQL connections} & DSN sin \texttt{sslmode=verify-full} & Corregir el secreto \texttt{database-url}.\\
+Error de verificación de certificado contra el \emph{pooler} & Falta \texttt{sslrootcert} o el archivo de la CA & Usar \ruta{/srv/certs/supabase-prod-ca-2021.crt}; si Supabase rota su CA, actualizar el archivo y la huella fijada en \texttt{test\_dockerfile.py} en el mismo commit.\\
+\texttt{/api/health} con \texttt{db\_ok: false} y HTTP 503 & Base pausada, credenciales rotadas sin reinicio o límite de 15 conexiones agotado & Revisar el panel de Supabase; reiniciar la revisión tras una rotación.\\
+\texttt{vercel promote} deja de asignar dominios tras una reversión manual & Comportamiento de Instant Rollback & Ver la sección de reversión de la PWA.\\
+CI falla en \emph{Set up job} & Versión de acción no publicada & Ocurrió en \run{49824316504}; se corrigió en \sha{8b10e02} con una versión publicada de \texttt{astral-sh/setup-uv}.\\
+\end{longtable}}
+
+% =====================================================================
+\section{Limitaciones y pendientes operativos}\label{sec:limitaciones}
+\begin{itemize}
+\item \textbf{Entrenamiento continuo con telemetría real.} El pipeline actual evalúa \emph{challengers} en \texttt{demo} con lotes simulados; la promoción en \texttt{prod} es manual y auditada.
+\item \textbf{Prueba en teléfono físico.} Queda pendiente la verificación con código QR, modo avión, reapertura en frío y consola \texttt{/admin} en un dispositivo real.
+\item \textbf{Alertas.} Las alertas del monitoreo son anotaciones en la ejecución; no hay notificación externa configurada.
+\item \textbf{Plan gratuito de Supabase.} Límite de 500\,MB y pausa por inactividad; el monitoreo cada 6\,h mitiga la pausa.
+\item \textbf{Conexiones.} El \texttt{CONNECTION LIMIT 15} del rol \texttt{quipu\_api} es suficiente para \texttt{maxReplicas: 1}; debe revisarse si se aumentan las réplicas.
+\end{itemize}
+
+% =====================================================================
+\newpage
+\section{Video de la exposición}\label{sec:video}
+\textbf{URL del video:} \videourl
+
+La exposición, de 20 a 25 minutos, sigue el contenido exigido por las indicaciones del curso:
+\begin{enumerate}
+\item Funcionamiento de la aplicación en inglés: búsqueda, planificación de un paquete bajo presupuesto de datos, descarga verificada, lectura sin conexión y consola de administración.
+\item Plataformas de despliegue: Vercel, Azure Container Apps, Supabase y GitHub (Figura~\ref{fig:arquitectura}).
+\item Flujos automatizados de mantenimiento e integración continua: CI, entrega a producción, entrenamiento continuo y monitoreo (Figura~\ref{fig:pipeline}).
+\item Pruebas de funcionamiento de esos flujos: una entrega completa con su \emph{smoke check} y la ejecución de \emph{Demo challenger evaluation} con los lotes \texttt{clean} y \texttt{poisoned} (Tabla~\ref{tab:evidencia}).
+\end{enumerate}
+
+\vfill
+\begin{center}
+\textcolor{Accent}{\rule{.2\linewidth}{1.2pt}}\hspace{2pt}\textcolor{Teal}{\rule{.2\linewidth}{1.2pt}}\hspace{2pt}\textcolor{Gold}{\rule{.2\linewidth}{1.2pt}}\par\vspace{4pt}
+{\small\textcolor{Muted}{Quipu \textperiodcentered\ Grupo 5 \textperiodcentered\ Universidad Nacional del Altiplano \textperiodcentered\ Puno, diciembre de 2026}}
+\end{center}
+\end{document}
