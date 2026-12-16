@@ -7,7 +7,9 @@
 #
 # builder : python:3.11-slim + uv, `uv sync --frozen --no-dev` from backend/pyproject.toml + backend/uv.lock.
 # runtime : python:3.11-slim, non-root user, the venv, backend/app, data/feature_store,
-#           data/snapshots and data/raw/wikispeedia (route model). No tests, docs, caches, .env or keys.
+#           data/snapshots, data/raw/wikispeedia (route model) and the public Supabase root CA
+#           (/srv/certs, referenced by sslrootcert in QUIPU_DATABASE_URL). No tests, docs, caches,
+#           .env or keys.
 # Secrets (QUIPU_ADMIN_KEY, ...) are injected at run time by the platform, never baked in.
 # .dockerignore at the repo root keeps the context free of secrets and local agent state.
 
@@ -43,6 +45,8 @@ COPY --chown=root:root backend/app /srv/backend/app
 COPY --chown=root:root data/feature_store /srv/data/feature_store
 COPY --chown=root:root data/raw/wikispeedia /srv/data/raw/wikispeedia
 COPY --chown=root:root data/snapshots /srv/data/snapshots
+# Public Supabase root CA for sslmode=verify-full (pinned in tests/pipelines/test_dockerfile.py).
+COPY --chown=root:root backend/certs/supabase-prod-ca-2021.crt /srv/certs/supabase-prod-ca-2021.crt
 
 WORKDIR /srv/backend
 USER quipu

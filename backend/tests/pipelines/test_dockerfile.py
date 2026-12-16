@@ -126,6 +126,31 @@ def test_dockerignore_excludes_secrets_caches_and_agent_state() -> None:
     assert any(".pytest_cache" in e for e in entries) and any(".ruff_cache" in e for e in entries)
 
 
+SUPABASE_CA = REPO_ROOT / "backend" / "certs" / "supabase-prod-ca-2021.crt"
+# SHA-256 of the DER "Supabase Root 2021 CA", matched on 2026-12-16 between Supabase's HTTPS
+# download and the root served by aws-0-sa-east-1.pooler.supabase.com.
+SUPABASE_CA_SHA256 = "807025ad50d4ed219d2c9c7d299c004f824eb00cf7f65afef607d07b72e6cafa"
+
+
+def test_bundled_supabase_root_ca_matches_the_pinned_fingerprint() -> None:
+    """verify-full needs Supabase's private root; only the pinned public CA may ship."""
+    import hashlib
+    import ssl
+
+    pem = SUPABASE_CA.read_text(encoding="ascii")
+    assert pem.count("BEGIN CERTIFICATE") == 1
+    assert "PRIVATE KEY" not in pem
+    assert hashlib.sha256(ssl.PEM_cert_to_DER_cert(pem)).hexdigest() == SUPABASE_CA_SHA256
+
+
+def test_runtime_ships_the_supabase_root_ca_for_verified_tls() -> None:
+    copies = [rest for kw, rest in _stage_instructions(1) if kw == "COPY"]
+    expected = (
+        "--chown=root:root backend/certs/supabase-prod-ca-2021.crt /srv/certs/supabase-prod-ca-2021.crt"
+    )
+    assert expected in copies
+
+
 @pytest.mark.parametrize("path", ["backend/pyproject.toml", "backend/uv.lock", "backend/app/main.py"])
 def test_dockerfile_inputs_exist(path: str) -> None:
     assert (REPO_ROOT / path).is_file()
