@@ -1,4 +1,4 @@
-import { screen, waitFor, within } from "@testing-library/react";
+import { act, screen, waitFor, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { describe, expect, it, vi } from "vitest";
 
@@ -83,6 +83,27 @@ describe("Planner", () => {
     expect(c.search).not.toHaveBeenCalled();
     await userEvent.click(screen.getByRole("button", { name: "Save Topic to Pending" }));
     await waitFor(async () => expect((await listPending(db)).length).toBe(1));
+  });
+
+  it("while searching, names the sources of the request and waits 3 s before the slow-source message", async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true, toFake: ["setTimeout", "clearTimeout"] });
+    try {
+      const search = vi.fn(() => new Promise<never>(() => {}));
+      await renderApp("/planner/automation_peru", { client: client({ search }) });
+      expect(await screen.findByText("Finding readings…")).toBeInTheDocument();
+      const sources = (search.mock.calls[0] as unknown as [{ sources: string[] }])[0].sources;
+      expect(sources).toEqual(["wikipedia", "wikibooks", "arxiv", "alicia", "la_referencia", "doaj", "crossref"]);
+      expect(screen.getByText("Asking Wikipedia, Wikibooks, arXiv and 4 more sources")).toBeInTheDocument();
+      expect(screen.queryByText(/Still waiting on slower sources/)).toBeNull();
+      await act(async () => {
+        vi.advanceTimersByTime(3000);
+      });
+      expect(
+        screen.getByText("Still waiting on slower sources. You will get results within 6 seconds, even if some sources do not answer."),
+      ).toBeInTheDocument();
+    } finally {
+      vi.useRealTimers();
+    }
   });
 
   it("rejects an unknown topic id without calling the server", async () => {

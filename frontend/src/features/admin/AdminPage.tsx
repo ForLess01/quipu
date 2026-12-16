@@ -9,6 +9,7 @@ import { StateNotice } from "../../components/StateNotice";
 import { StatusBadge, type Tone } from "../../components/StatusBadge";
 import { describeError, isAdminKeyError } from "../shared/errors";
 import { ForestPlot } from "./ForestPlot";
+import { PageHeader } from "../../components/PageHeader";
 
 type TabId = "telemetry" | "cvc" | "registry" | "pipelines";
 
@@ -268,7 +269,7 @@ export function AdminPage() {
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      <h1 className="text-2xl font-semibold">IT Console</h1>
+      <PageHeader title="IT Console" />
       {key === null || overview === null ? (
         <form onSubmit={(e) => void unlock(e)} className="flex max-w-md flex-col gap-3">
           <label className="flex flex-col gap-1 font-medium">

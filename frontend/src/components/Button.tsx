@@ -4,7 +4,7 @@ import { Link, type LinkProps } from "react-router-dom";
 type Variant = "primary" | "secondary" | "danger";
 
 const BASE =
-  "inline-flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-card px-4 text-base font-medium disabled:cursor-not-allowed disabled:opacity-60";
+  "pressable inline-flex min-h-12 min-w-12 items-center justify-center gap-2 rounded-card px-4 text-base font-medium disabled:cursor-not-allowed disabled:opacity-60";
 
 const VARIANTS: Record<Variant, string> = {
   primary: "bg-brand text-canvas hover:opacity-90",

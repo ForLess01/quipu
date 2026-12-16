@@ -7,6 +7,7 @@ import { useOnlineStatus } from "../../app/useOnlineStatus";
 import { useServices } from "../../app/services";
 import { Button } from "../../components/Button";
 import { Card } from "../../components/Card";
+import { PageHeader } from "../../components/PageHeader";
 import { StateNotice } from "../../components/StateNotice";
 import { StatusBadge } from "../../components/StatusBadge";
 import { enqueue } from "../../offline";
@@ -17,6 +18,7 @@ import { formatBytes, readingMinutes, sourceLabel } from "../shared/format";
 import { planFor } from "../shared/pipeline";
 import { usePackDownload } from "../shared/usePackDownload";
 import { AiInspector } from "./AiInspector";
+import { PlannerLoading } from "./PlannerLoading";
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
 
@@ -40,6 +42,8 @@ function PlannerContent({ topicId }: { topicId: TopicId }) {
   const [inspector, setInspector] = useState(false);
   const [queued, setQueued] = useState(false);
   const planToken = useRef(0);
+  // One request per topic: the loading state names exactly the sources it asks.
+  const request = useMemo(() => ({ topic_id: topicId, ...defaultFilters() }), [topicId]);
 
   useEffect(() => {
     if (!isOnline) {
@@ -50,7 +54,7 @@ function PlannerContent({ topicId }: { topicId: TopicId }) {
     setLoading(true);
     setError(null);
     services.client
-      .search({ topic_id: topicId, ...defaultFilters() } as never)
+      .search(request as never)
       .then(async (result) => {
         if (cancelled) return;
         setSearch(result);
@@ -61,7 +65,7 @@ function PlannerContent({ topicId }: { topicId: TopicId }) {
     return () => {
       cancelled = true;
     };
-  }, [topicId, isOnline, services]);
+  }, [request, isOnline, services]);
 
   async function replan(nextPinned: string[], nextRemoved: string[]) {
     if (!search) return;
@@ -111,7 +115,7 @@ function PlannerContent({ topicId }: { topicId: TopicId }) {
       </StateNotice>
     );
   }
-  if (loading) return <StateNotice kind="loading" title="Finding readings…" />;
+  if (loading) return <PlannerLoading sources={request.sources} />;
   if (error && !search) return <StateNotice kind="error" title="Could not plan this pack">{error}</StateNotice>;
   if (!search || search.docs.length === 0) {
     return <StateNotice kind="empty" title="No readings found for this topic." />;
@@ -194,7 +198,7 @@ function PlannerContent({ topicId }: { topicId: TopicId }) {
           {inspector ? "AI Inspector: ON" : "AI Inspector: OFF"}
         </Button>
 
-        <div className="sticky bottom-2 z-10 rounded-card border border-subtle bg-canvas p-2 lg:static">
+        <div className="sticky bottom-2 z-(--z-sticky) rounded-card border border-subtle bg-canvas p-2 lg:static">
           <DownloadPanel
             state={download.state}
             online={isOnline}
@@ -215,7 +219,7 @@ export function PlannerPage() {
   const { queryId } = useParams();
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      <h1 className="text-2xl font-semibold">Study Pack Planner</h1>
+      <PageHeader title="Study Pack Planner" />
       {isTopicId(queryId, TOPIC_IDS) ? (
         <>
           <h2 className="text-lg font-semibold">{TOPICS[queryId].label}</h2>

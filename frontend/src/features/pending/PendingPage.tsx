@@ -14,6 +14,7 @@ import { describeError } from "../shared/errors";
 import { formatBytes } from "../shared/format";
 import { downloadQueuedDoc, downloadQueuedTopic, RouteRequiredError } from "../shared/pipeline";
 import { useAsyncData } from "../shared/useAsyncData";
+import { PageHeader } from "../../components/PageHeader";
 
 const keyOf = (p: PendingRecord) => `${p.kind}:${p.item_id}`;
 
@@ -69,7 +70,7 @@ export function PendingPage() {
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      <h1 className="text-2xl font-semibold">Pending</h1>
+      <PageHeader title="Pending" lede="Topics and readings that will download when you are back online." />
       {state.status === "loading" && <StateNotice kind="loading" title="Loading your queue…" />}
       {state.status === "error" && <StateNotice kind="error" title="Could not open your queue">{describeError(state.error)}</StateNotice>}
       {state.status === "ready" && items.length === 0 && (

@@ -14,6 +14,7 @@ import { sourceLabel } from "../shared/format";
 import { useAsyncData } from "../shared/useAsyncData";
 import { Markdown } from "./Markdown";
 import { StudyNotes } from "./StudyNotes";
+import { PageHeader } from "../../components/PageHeader";
 
 interface Loaded {
   doc: DocumentRecord;
@@ -137,7 +138,7 @@ export function ReaderPage() {
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      <h1 className="text-2xl font-semibold">Reader</h1>
+      <PageHeader title="Reader" />
       {state.status === "loading" && <StateNotice kind="loading" title="Opening reading…" />}
       {state.status === "error" && <StateNotice kind="error" title="Could not open this reading" />}
       {state.status === "ready" && !state.data && (

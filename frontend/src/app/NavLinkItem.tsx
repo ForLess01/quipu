@@ -15,14 +15,15 @@ export function NavLinkItem({ item, pendingCount, layout }: Props) {
     layout === "bottom"
       ? "flex-1 flex-col justify-center gap-1 text-xs"
       : "gap-3 px-4 text-base";
+  // The active background is the shared NavIndicator pill that glides between items.
 
   return (
     <NavLink
       to={item.to}
       data-nav-item=""
       className={({ isActive }) =>
-        `relative flex min-h-12 min-w-12 items-center rounded-card font-medium ${shape} ${
-          isActive ? "bg-brand/10 text-brand" : "text-muted hover:text-primary"
+        `pressable relative flex min-h-12 min-w-12 items-center rounded-card font-medium ${shape} ${
+          isActive ? "text-brand" : "text-muted hover:text-primary"
         }`
       }
     >

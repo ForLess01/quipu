@@ -11,6 +11,7 @@ import { StatusBadge } from "../../components/StatusBadge";
 import { describeError } from "../shared/errors";
 import { formatBytes } from "../shared/format";
 import { useAsyncData } from "../shared/useAsyncData";
+import { PageHeader } from "../../components/PageHeader";
 
 interface Snapshot {
   packBytes: number;
@@ -69,7 +70,7 @@ export function SettingsPage() {
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      <h1 className="text-2xl font-semibold">Settings</h1>
+      <PageHeader title="Settings" />
       {state.status === "loading" && <StateNotice kind="loading" title="Loading settings…" />}
       {state.status === "error" && <StateNotice kind="error" title="Could not load settings">{describeError(state.error)}</StateNotice>}
       {state.status === "ready" && (

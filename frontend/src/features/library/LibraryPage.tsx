@@ -13,6 +13,7 @@ import { formatBytes, sourceLabel } from "../shared/format";
 import { LocalSearch } from "../shared/LocalSearch";
 import { MyPdfs } from "./MyPdfs";
 import { useAsyncData } from "../shared/useAsyncData";
+import { PageHeader } from "../../components/PageHeader";
 
 interface PackView {
   pack: PackRecord;
@@ -128,7 +129,7 @@ export function LibraryPage() {
 
   return (
     <div className="flex min-w-0 flex-col gap-4">
-      <h1 className="text-2xl font-semibold">Library</h1>
+      <PageHeader title="Library" lede="Everything saved on this device. It opens without a connection." />
       <section aria-labelledby="lib-search" className="flex flex-col gap-2">
         <h2 id="lib-search" className="text-lg font-semibold">Search Local Library</h2>
         <LocalSearch />

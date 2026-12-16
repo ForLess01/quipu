@@ -1,0 +1,240 @@
+/*
+ * "Editorial andino" motion and display primitives (odd/tasks/ui-editorial-polish.md, T1).
+ * Rules: transform / opacity / stroke-dashoffset only; exponential ease-outs from tokens.css;
+ * every animation ends visible and has a prefers-reduced-motion fallback below.
+ */
+
+@layer components {
+  /* ---- Page header: serif title + optional lede ---------------------------------------- */
+  .page-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.6rem + 1.4vw, 2.5rem);
+    font-weight: 560;
+    font-variation-settings: "opsz" 48;
+    line-height: 1.08;
+    letter-spacing: -0.018em;
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .page-lede {
+    margin: 0;
+    max-width: 62ch;
+    color: var(--text-muted);
+    font-size: 1rem;
+    line-height: 1.55;
+    text-wrap: pretty;
+  }
+
+  /* ---- Route change: short crossfade + 8px rise of the content column -------------------- */
+  .route-enter {
+    animation: route-in var(--dur-3) var(--ease-out-quart);
+  }
+
+  /* State notices arrive with a short opacity fade (no movement: they replace content). */
+  .notice-enter {
+    animation: fade-in var(--dur-2) var(--ease-out-quart);
+  }
+
+  /* ---- Pressed feedback on every interactive surface ------------------------------------ */
+  .pressable {
+    transition:
+      transform var(--dur-1) var(--ease-out-quart),
+      background-color var(--dur-2) var(--ease-out-quart),
+      color var(--dur-2) var(--ease-out-quart),
+      border-color var(--dur-2) var(--ease-out-quart),
+      opacity var(--dur-2) var(--ease-out-quart);
+  }
+  .pressable:active:not(:disabled) {
+    transform: scale(0.98);
+  }
+
+  /* ---- Shared active-nav indicator: one pill that glides between destinations ------------ */
+  .nav-indicator {
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: var(--radius-card);
+    background: color-mix(in oklab, var(--brand-primary) 11%, transparent);
+    pointer-events: none;
+    opacity: 0;
+    transition:
+      transform var(--dur-3) var(--ease-out-expo),
+      opacity var(--dur-2) var(--ease-out-quart);
+  }
+  .nav-indicator[data-visible="true"] {
+    opacity: 1;
+  }
+  .nav-indicator[data-instant="true"] {
+    transition: none;
+  }
+  /* In the sidebar a small gold knot marks the active destination: the third cord, used sparingly. */
+  .nav-indicator::after {
+    content: "";
+    position: absolute;
+    width: 6px;
+    height: 6px;
+    border-radius: 9999px;
+    background: var(--cord-3);
+  }
+  .nav-indicator[data-axis="x"]::after {
+    display: none;
+  }
+  .nav-indicator[data-axis="y"]::after {
+    top: 50%;
+    right: 12px;
+    translate: 0 -50%;
+  }
+
+  /* ---- QuipuLoader: three hanging cords whose knots tie on in sequence ------------------- */
+  .quipu-loader {
+    flex: none;
+    overflow: visible;
+  }
+  .quipu-loader .q-main {
+    stroke: var(--text-muted);
+  }
+  .quipu-loader .q-cord-1 {
+    stroke: var(--cord-1);
+  }
+  .quipu-loader .q-cord-2 {
+    stroke: var(--cord-2);
+  }
+  .quipu-loader .q-cord-3 {
+    stroke: var(--cord-3);
+  }
+  .quipu-loader .q-knot-1 {
+    fill: var(--cord-1);
+  }
+  .quipu-loader .q-knot-2 {
+    fill: var(--cord-2);
+  }
+  .quipu-loader .q-knot-3 {
+    fill: var(--cord-3);
+  }
+  .quipu-loader .q-cord {
+    stroke-dasharray: 1;
+    animation: quipu-cord var(--quipu-cycle, 2.2s) var(--ease-out-quart) var(--d, 0ms) infinite both;
+  }
+  .quipu-loader .q-knot {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: quipu-knot var(--quipu-cycle, 2.2s) var(--ease-out-expo) var(--d, 0ms) infinite both;
+  }
+
+  /* ---- Skeleton: quiet placeholder blocks, no shimmer sweep ----------------------------- */
+  .skeleton {
+    display: block;
+    border-radius: var(--radius-card);
+    background: var(--border-subtle);
+    animation: skeleton-breathe 1.8s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes route-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@keyframes fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* Cord draws in, holds while its knots tie, then fades so the loop restarts calmly. */
+@keyframes quipu-cord {
+  0% {
+    stroke-dashoffset: 1;
+    opacity: 1;
+  }
+  16% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  80% {
+    stroke-dashoffset: 0;
+    opacity: 1;
+  }
+  94%,
+  100% {
+    stroke-dashoffset: 0;
+    opacity: 0;
+  }
+}
+
+@keyframes quipu-knot {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  12% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  80% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  94%,
+  100% {
+    opacity: 0;
+    transform: scale(1);
+  }
+}
+
+@keyframes skeleton-breathe {
+  from {
+    opacity: 0.55;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes quipu-rest {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .route-enter,
+  .notice-enter {
+    animation: none;
+  }
+  .pressable,
+  .nav-indicator {
+    transition: none;
+  }
+  .pressable:active:not(:disabled) {
+    transform: none;
+  }
+  .skeleton {
+    animation: none;
+  }
+  /* Static cords with every knot tied; at most a gentle opacity pulse. */
+  .quipu-loader .q-cord,
+  .quipu-loader .q-knot {
+    animation: none;
+    stroke-dashoffset: 0;
+    opacity: 1;
+    transform: none;
+  }
+  .quipu-loader {
+    animation: quipu-rest 1.6s ease-in-out infinite alternate;
+  }
+}

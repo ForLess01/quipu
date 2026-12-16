@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./tokens.css";
+@import "./motion.css";
 
 /* Hover effects only on devices that really hover (docs/13, skill rule). */
 @custom-variant hover {
@@ -22,6 +23,9 @@
   --color-danger: var(--status-danger);
   --font-sans: var(--font-sans);
   --font-reading: var(--font-reading);
+  --font-display: var(--font-display);
+  --ease-out-quart: var(--ease-out-quart);
+  --ease-out-expo: var(--ease-out-expo);
   --radius-card: var(--radius-card);
   --radius-badge: var(--radius-badge);
 }
@@ -39,6 +43,9 @@
     color: var(--text-primary);
     font-family: var(--font-sans);
     -webkit-text-size-adjust: 100%;
+    font-optical-sizing: auto;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
     overflow-x: hidden;
   }
 

@@ -18,6 +18,7 @@ import { LocalSearch } from "../shared/LocalSearch";
 import { queueReading } from "../shared/pipeline";
 import { usePackDownload } from "../shared/usePackDownload";
 import { AddCoursePdf } from "./AddCoursePdf";
+import { PageHeader } from "../../components/PageHeader";
 
 function TopicList() {
   const services = useServices();
@@ -186,7 +187,7 @@ function GuidedRoute() {
 export function ExplorePage() {
   return (
     <div className="flex min-w-0 flex-col gap-6">
-      <h1 className="text-2xl font-semibold">Explore</h1>
+      <PageHeader title="Explore" lede="Search what you saved, pick a topic or plan a route, then keep a light pack for offline study." />
       <section className="flex flex-col gap-3" aria-labelledby="local-heading">
         <h2 id="local-heading" className="text-lg font-semibold">
           Search Local Library

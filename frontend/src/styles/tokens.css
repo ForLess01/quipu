@@ -2,6 +2,8 @@
 :root {
   --q-navy-950: #0b1220;
   --q-sapphire-700: #0f4c81;
+  /* Lighter sapphire for the first cord on dark surfaces (>= 5:1 on #0b1220). */
+  --q-sapphire-400: #5b9bd5;
   --q-teal-600: #0f766e;
   --q-teal-400: #14b8a6;
   --q-gold-600: #d97706;
@@ -26,8 +28,26 @@
   --bottom-nav-height: 64px;
   --sidebar-width: 240px;
 
-  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-  --font-reading: "Newsreader", Georgia, "Times New Roman", serif;
+  /* Self-hosted variable fonts (src/styles/fonts.css); system fallbacks keep metrics close. */
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-reading: "Newsreader Variable", "Newsreader", Georgia, "Times New Roman", serif;
+  /* Page titles and section display share the reading serif ("Editorial andino"). */
+  --font-display: var(--font-reading);
+
+  /* Motion: exponential ease-outs only, no bounce or elastic. */
+  --ease-out-quart: cubic-bezier(0.25, 1, 0.5, 1);
+  --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-1: 120ms;
+  --dur-2: 200ms;
+  --dur-3: 320ms;
+  --dur-4: 480ms;
+
+  /* Semantic stacking scale: never ad-hoc z-index values. */
+  --z-sticky: 10;
+  --z-sticky-nav: 20;
+  --z-overlay: 30;
+  --z-modal: 40;
+  --z-toast: 50;
 
   /* Layer 2: semantic tokens, light mode (default). */
   color-scheme: light;
@@ -40,6 +60,10 @@
   --status-offline-ready: #0f766e;
   --status-pending: #b45309;
   --status-danger: #b91c1c;
+  /* The three quipu cords: the only decorative accents (<= 10% of a screen). */
+  --cord-1: var(--q-sapphire-700);
+  --cord-2: var(--q-teal-600);
+  --cord-3: var(--q-gold-600);
 }
 
 /* Dark mode: follows the OS unless the user forced light via data-theme. */
@@ -55,6 +79,9 @@
     --status-offline-ready: #14b8a6;
     --status-pending: #f59e0b;
     --status-danger: #f87171;
+    --cord-1: var(--q-sapphire-400);
+    --cord-2: var(--q-teal-400);
+    --cord-3: var(--q-gold-400);
   }
 }
 
@@ -69,4 +96,7 @@
   --status-offline-ready: #14b8a6;
   --status-pending: #f59e0b;
   --status-danger: #f87171;
+  --cord-1: var(--q-sapphire-400);
+  --cord-2: var(--q-teal-400);
+  --cord-3: var(--q-gold-400);
 }
