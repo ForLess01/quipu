@@ -156,8 +156,10 @@ jobs:
         working-directory: frontend
         env:
           VERCEL_TOKEN: ${{ secrets.VERCEL_TOKEN }}
+          # Staged deployment URLs are behind Vercel Deployment Protection.
+          VERCEL_AUTOMATION_BYPASS_SECRET: ${{ secrets.VERCEL_AUTOMATION_BYPASS_SECRET }}
         run: |
-          : "${VERCEL_TOKEN:?}"
+          : "${VERCEL_TOKEN:?}" "${VERCEL_AUTOMATION_BYPASS_SECRET:?}"
           url=$(pnpm dlx vercel deploy --prebuilt --prod --skip-domain --yes --token "$VERCEL_TOKEN")
           (cd .. && WEB_URL="$url" bash .github/scripts/smoke.sh)
           pnpm dlx vercel promote "$url" --yes --token "$VERCEL_TOKEN"
