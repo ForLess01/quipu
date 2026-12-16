@@ -7,6 +7,7 @@ permissions:
   contents: read
 jobs:
   availability:
+    if: vars.DEPLOY_PRODUCTION == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

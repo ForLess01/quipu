@@ -26,6 +26,16 @@ graph.html
 graph.json
 GRAPH_REPORT.md
 
+# Project planning, coursework, and local agent instructions
+/skills/
+/docs/
+/Indicaciones y Contenido del Curso/
+/AGENTS.md
+/HANDOFF.md
+/OFFGRID_*.md
+/QUIPU_MASTER_GUIDE.md
+/odd/
+
 # Python / Backend
 __pycache__/
 *.py[cod]
@@ -36,6 +46,7 @@ venv/
 .ruff_cache/
 .mypy_cache/
 *.sqlite
+*.sqlite3
 *.db
 
 # Node / Frontend / Playwright
